@@ -23,8 +23,8 @@ La explicación de cada decisión está en [`docs/hardware/pod-v0-ubicacion-y-ca
 Cada variante trae tres piezas:
 
 - Tapa inferior: cara contra el cuerpo. Lleva los tres postes de la placa, los cuatro tetones de cierre, el bloque de contactos y las guías de la celda.
-- Tapa superior: lado del tackle. Lleva las guías del patch, la cámara del barómetro, la ranura del LED, las marcas en V y el rebaje del logo.
-- Guía de luz: se imprime en material transparente y lleva la luz del LED hasta la ranura.
+- Tapa superior: lado del tackle. Lleva las guías del patch, la cámara del barómetro, la ventana del LED (Ø3 mm, sobre el `LED302`), las marcas en V y el rebaje del logo.
+- Guía de luz: una columna recta con un collar, en material transparente, del LED a la ventana.
 
 ## Medidas
 
@@ -41,7 +41,7 @@ Cada variante trae tres piezas:
 - Tapa inferior: tal como viene, con la cara del cuerpo sobre la cama. No necesita soportes: el borde de apoyo va en chaflán.
 - Tapa superior: tal como viene, con la boca hacia abajo, para que la cara visible salga limpia. Necesita soportes solo por dentro; conviene usar soportes de árbol.
 - Capa de 0,12 a 0,16 mm en la tapa superior, para que la pendiente no quede escalonada. 4 perímetros y relleno del 40 % o más.
-- Guía de luz: PETG transparente, relleno al 100 %, capa de 0,12 mm, con borde de adherencia. Viene parada sobre su cara de atrás y no necesita soportes.
+- Guía de luz: PETG transparente, relleno al 100 %, capa de 0,12 mm, con borde de adherencia. Viene parada con la cara de la ventana sobre la cama, para que salga lisa; el collar queda en voladizo a 1,5 mm de la cama y necesita un soporte chico debajo (no hay orientación sin soportes).
 
 ## Diferencias de la variante de filamento
 
@@ -58,12 +58,17 @@ Cada variante trae tres piezas:
 - Antena LoRa en la placa desde el 15/11/2026 (antena chip KYOCERA AVX M620720 en el borde de abajo, con su despeje de x = 26,7 a 42,7 y de y = 59,05 a 70, girada 180° respecto de la hoja): la carcasa no lleva FPC ni se alarga.
 - Ra-01SH subido al lugar del DWM3000, que salió de la placa: queda de x = 31 a 49,4 (con los pads) y de y = 37 a 54, girado 180°. El U.FL de LoRa queda como puerto de prueba sin montar en (46,8; 62,3), abajo a la derecha. La IMU pasa a (28,5; 36,5).
 - Sensor Hall en (46; 42), en la cara de abajo y fuera de la celda: el imán del chaleco cambia de lugar.
+- LED de estado en la cara del tackle desde el 28/11/2026: el `LED302` en (6; 28,5), bajo la ventana de la tapa superior. Sale la ranura de la pared de la nuca.
+
+## Sistema de coordenadas de los STL
+
+Los campos se calculan en el sistema de la placa, que es de mano izquierda (el de KiCad: visto desde el patch, x a la derecha e y hacia abajo). Al escribir los STL y el visor se espeja y, así la pieza es la del pod real. Hasta el 28/11/2026 los STL salían espejados (el poste del tornillo de abajo en x = 26, las guías de la celda corridas 4 mm y la cámara del barómetro del otro lado); no se había impreso ninguno.
 
 ## Armado
 
 1. Colocar con calor los 3 insertos de bronce en los postes de la tapa inferior.
 2. Pegar los 5 pines de contacto en el bloque de la tapa inferior.
-3. Pegar la guía de luz en la tapa superior, metiéndola desde adentro hasta que la lengua asome por la ranura.
+3. Pegar la guía de luz en la tapa superior, metiéndola desde adentro hasta que el collar apoye en la tapa (la cara queda 0,3 mm hundida en la ventana).
 4. Pegar la membrana en el rebaje de la ventilación y la espuma en el borde de la cámara del barómetro.
 5. Apoyar la celda con su espuma en la tapa inferior y enchufarla a la placa.
 6. Atornillar la placa a los postes con los 3 tornillos M2 × 5.
@@ -85,5 +90,5 @@ Cada variante trae tres piezas:
 - Los herrajes son medidas genéricas: hay que ajustarlas a las partes reales.
 - Falta la altura del escalón del patch (DXF de Taoglas) para sumar el apoyo de presión vertical.
 - Los juegos de la variante de filamento son un punto de partida: se ajustan con la primera impresión.
-- Cuánta luz llega a la ranura depende del material transparente; hay que probarlo con el LED real.
+- Cuánta luz llega a la ventana depende del material transparente; hay que probarlo con el LED real.
 - Los tornillos de las esquinas de abajo quedan cerca de la antena BLE y de la antena LoRa (el de la derecha, a unos 3,7 mm del despeje, del lado de la alimentación): hay que medir con tornillos de acero y de nylon.

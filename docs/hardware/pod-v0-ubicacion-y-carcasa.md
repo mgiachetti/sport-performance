@@ -18,7 +18,7 @@ Los fuentes de la carcasa están en [`hardware/pod-v0/carcasa/`](../../hardware/
 | Programación | **Solo por SWD interno** (Tag-Connect), con la carcasa abierta. No se suman SWDIO y SWDCLK al inserto de contactos | Usuario |
 | Forma de la carcasa | **Cuña** de 55 × 75 mm: 21,1 mm en la nuca y 16,6 mm en el extremo de abajo. El prototipo lo ven usuarios, así que no es una caja | Usuario ("la forma está bastante buena") |
 | Material | Final en **nylon** (PA12). El prototipo se imprime en una FlashForge Adventurer 5M Pro, en ASA o PETG. Sin fibra de carbono, por las antenas | Usuario |
-| LED | **Guía de luz** impresa en PETG transparente, como tercera pieza | Propuesta aceptada |
+| LED | **Un solo LED de estado en la cara del tackle**, el `LED302` en (6; 28,5), bajo una ventana de 3 mm de la tapa superior con una guía de luz recta impresa en PETG transparente. Se ve con el pod parado en la base y en la mano, que son sus usos principales; en la cancha no hace falta. El `LED301` de la esquina de la nuca queda sin montar, como respaldo (hasta el 28/11/2026 era el LED, con una ranura en la pared de la nuca que en la base quedaba dentro de la ranura) | Usuario, 28/11/2026 (ADR 0105, "Registro de decisiones") |
 | Antena LoRa | **Antena chip KYOCERA AVX M620720 en la placa**, al borde de abajo, con su despeje en todas las capas. La FPC Molex 2111400100 sale de la placa y queda en el kit de banco; el U.FL (`J302`) queda como puerto de prueba sin montar detrás de un selector de 0 Ω. La carcasa no se alarga. TX a +14 dBm por defecto, +22 dBm de reserva (secciones 5 y 9) | Usuario, 15/11/2026 (ADR 0105, "Registro de decisiones") |
 | UWB | **Sale el DWM3000** y la zona `UWB_ANTENA`; el banco de UWB (B-911) usa un DWM3000EVB por puntos de prueba | Usuario, 15/11/2026 (ADR 0105, "Registro de decisiones") |
 
@@ -58,8 +58,8 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 | Cadena RF de LoRa | x de 41,3 a 48,3; y de 52,5 a 60,2 | En L1, 0402 (courtyard de 1,86 × 0,94 mm). Centros, rotaciones y redes (15/11/2026, ubicados en KiCad): `C310` (47,31; 54,75) 0°, paralelo de LORA_ANT, sin montar; `R325` (46,8; 56,25) 270°, puente del pasabajos; `C311` (47,31; 57,75) 0°, paralelo de LORA_RF, sin montar; `R326` (45,3; 57,75) 180°, selector a la antena; `R327` (46,8; 59,25) 270°, selector al U.FL, sin montar; `C312` (43,8; 58,75) 270°, paralelo del pi, sin montar; `R328` (42,3; 57,75) **180°**, serie del pi (con 0° su pad de LORA_FEED quedaba entre los de LORA_ANT_CHIP). `C310` y `C311` tienen ahora el pad caliente sobre la línea x = 46,8 (sección 9) y bajaron 0,25 y 0,85 mm para no pisar la serigrafía del módulo; el resto bajó lo mismo. La línea baja del pad 1 por x = 46,8, dobla en y = 57,75 hacia la izquierda y entra al despeje por x = 41,15 (ruteada en la prueba de la sección 9). **Verificado en una copia de la placa** con los footprints reales (el Ra-01SH, los 0402 y el U.FL de KiCad, la M620720 de la librería del pod): el DRC de kicad-cli 10.0.8 no da choques de courtyard, separaciones ni reglas de zona; solo serigrafía de referencias, que se acomoda en el layout. Alimentación de unos 20 mm del pad 1 a la antena (4,8 + 5,7 + 9,7) |
 | U.FL de prueba de LoRa (`J302`, sin montar) | (46,8; 62,85), girado 270° (el pin hacia arriba) | Bajado 0,55 mm el 15/11/2026 con la cadena. Land pattern de KiCad (`U.FL_Hirose_U.FL-R-SMT-1_Vertical`): cobre de 3,15 × 4,0 mm (aquí x de 44,8 a 48,8 e y de 60,8 a 63,95), courtyard de 4,35 × 5,0; su pad de GND queda a 3,7 mm del centro de la muesca. Abajo a la derecha, fuera del despeje (que termina en x = 42,7) y a 0,9 mm de la zona de cobre que deja la muesca del tornillo de cierre (y ≥ 64,4). Para el S11 con el NanoVNA, medidas conducidas y el A/B contra la Molex (sección 5) |
 | Antena LoRa M620720 (`AE301`) | Centro (38,6; 68,65), girada 180°: cuerpo x de 35,6 a 41,6 e y de 67,65 a 69,65; pads y brazo hasta y = 69,7 (cobre a 0,3 mm del borde) | Eje largo a lo largo del borde de abajo. **Girada 180° respecto del dibujo de la hoja, no espejada**: el pin 1 (alimentación) queda a la derecha, en x = 41,15, y el brazo de cobre del pin 3 corre hacia la izquierda por el borde hasta x ≈ 27,2, donde va P1 (`C314`, 3,1 pF, centro (26,95; 69,35), pad de GND en x de 26,2 a 26,7, afuera del despeje). P2 (`C313`, 4,1 pF) en la alimentación, centro (42,45; 66,9), con el pad de GND en la lengua de tierra de la derecha (x de 42,7 a 43,2). Zona `LORA_ANTENA` (sección 4) |
-| LED RGB | (8,5; 2,2) | Borde de la nuca, debajo de la guía de luz. El segundo LED (`LED302`, sin montar) en (8,5; 4,8) |
-| NMOS de los LED (`Q301` a `Q303`) | (4,4; 12,5), (4,4; 16,1) y (6,9; 21,8) | En columna (en fila no entran en los 10 mm a la izquierda de la zona GNSS), con sus resistencias en una columna en x = 8,65 y las tres sin montar del segundo LED en x = 1,3. Fuera del bolsillo de 5 × 5 mm de la guía de luz y de la zona GNSS |
+| LED RGB (`LED302`) | (6; 28,5) | Desde el 28/11/2026, en la franja izquierda entre `Q303` y el LC29H, fuera de la zona del patch, debajo de la ventana de la cara del tackle. Sus resistencias (`R313` a `R315`) en x = 1,3. El `LED301` en (8,5; 2,2), en el borde de la nuca, y sus resistencias (`R310` a `R312`) quedan sin montar |
+| NMOS de los LED (`Q301` a `Q303`) | (4,4; 12,5), (4,4; 16,1) y (6,9; 21,8) | En columna (en fila no entran en los 10 mm a la izquierda de la zona GNSS), con las resistencias del LED de la nuca (R310 a R312, sin montar desde el 28/11/2026) en una columna en x = 8,65 y las de LED302 (R313 a R315, montadas) en x = 1,3. Fuera de la zona GNSS |
 | Buzzer (`BZ301`, sin montar) | (45,05; 27,4) | 8,5 × 8,5 mm (courtyard de 10,1), arriba del Ra-01SH. Con el centro en (44,5; 27) su courtyard entraba 0,5 mm en `GNSS_ANTENA`; en x = 45,05 queda justo afuera, pero sus dos pads mecánicos (3 y 4, sin red) quedan a 0,2 mm del borde derecho. Es la única excepción al mínimo de 0,3 mm de cobre al borde, en una regla propia solo para ese footprint (`hardware/README.md`); a confirmar con PCBWay. Su NMOS (`Q304`), el diodo y la resistencia, debajo, entre él y el Ra-01SH. Si se monta, la tapa superior necesita un agujero de sonido |
 | Barómetro de rescate (`U405`, DPS368, sin montar) | (48; 20) | Al lado del BMP581, bajo la misma cámara |
 | ICM-42688-P (`U402`, sin montar) | (29,2; 41,4) | Debajo de la IMU, en la misma zona |
@@ -96,7 +96,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 |---|---|---|
 | Tornillos de cierre | (2,6; 2,6), (47,4; 2,6), (2,6; 67,4) y (47,4; 67,4) | Uno por esquina |
 | Ventilación del barómetro | Pared derecha, y = 20, z = 7,2 | Con rebaje para una membrana de 4 mm |
-| Ranura del LED | Pared de la nuca, x de 5,5 a 11,5, z de 6,2 a 7,8 | 6 × 1,6 mm |
+| Ventana del LED | Tapa superior, sobre (6; 28,5) | Ø3 mm, con la guía de luz 0,3 mm hundida. Hasta el 28/11/2026 era una ranura de 6 × 1,6 mm en la pared de la nuca |
 
 ## 4. Contorno y fijación de la placa
 
@@ -210,8 +210,8 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 ### Piezas
 
 - **Tapa inferior** (contra el cuerpo): tres postes para la placa con insertos M2, cuatro tetones de cierre, el bloque de contactos con su isla rebajada y las guías de la celda.
-- **Tapa superior** (lado del tackle): cuatro escuadras que sostienen el patch de costado, la cámara del barómetro con su ventilación, la ranura del LED, las marcas en V y el rebaje del logo. No apoya sobre la placa.
-- **Guía de luz:** el cuerpo queda medio milímetro sobre el LED, una cara a 45° desvía la luz y la lengua asoma por la ranura. Se pega desde adentro en la tapa superior.
+- **Tapa superior** (lado del tackle): cuatro escuadras que sostienen el patch de costado, la cámara del barómetro con su ventilación, la ventana del LED, las marcas en V y el rebaje del logo. No apoya sobre la placa.
+- **Guía de luz:** una columna recta de 2,7 mm de diámetro (2,6 mm en la variante de filamento) desde unos 0,25 mm sobre el LED hasta la ventana, con la cara 0,3 mm hundida respecto de la piel para que no reciba los golpes, y un collar que se pega desde adentro contra la tapa superior.
 
 ### Cierre
 
@@ -234,12 +234,13 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 - **Tapas en filamento:** ASA para un acabado mate, o PETG si se busca lo más fácil. PLA solo para una primera prueba de encastre.
 - **Sin fibra de carbono** (PLA-CF, PETG-CF, PA-CF): la fibra conduce y afecta a las antenas. La fibra de vidrio no conduce, pero pide una boquilla endurecida de 0,6 mm o más, y con ese diámetro hay que engrosar las paredes de la unión.
 - **Nylon en la Adventurer 5M Pro:** no figura en la lista oficial (PLA, PETG, TPU, ABS, ASA, PLA-CF y PETG-CF). La boquilla llega a 280 °C y la cama a 110 °C, así que admite nylon sin carga que imprima a 270 °C o menos, con el filamento seco y adhesivo en la cama. La cámara es cerrada pero no calefaccionada.
-- **Guía de luz:** PETG transparente sin color, relleno al 100 %, capa de 0,10 a 0,12 mm. Queda esmerilada. Mejora si se pintan de blanco las caras del cuerpo, menos la de abajo y la lengua.
+- **Guía de luz:** PETG transparente sin color, relleno al 100 %, capa de 0,10 a 0,12 mm. Queda esmerilada. Mejora si se pintan de blanco las caras del cuerpo, menos las dos puntas (la del LED y la de la ventana).
 
 ### Qué se verificó en el modelo
 
 - Las mallas son cerradas y la simplificación no mueve la superficie más de 0,06 mm.
 - Las dos tapas no se pisan entre sí, y la guía de luz no pisa las tapas ni el LED.
+- **Los STL salen en el sistema real** desde el 28/11/2026. El sistema de la placa (el de KiCad: visto desde el patch, x a la derecha e y hacia abajo) es de mano izquierda, y hasta entonces los STL salían espejados: el poste del tornillo de abajo en x = 26 y no en 24, las guías de la celda corridas 4 mm y la cámara del barómetro en la pared izquierda. No se había impreso ninguno. Los campos se siguen calculando en el sistema de la placa y se espeja y al escribir el STL y el visor.
 - Ninguna pieza choca con los componentes de la sección 3, con el contorno de la sección 4 aplicado.
 - No se imprimió ni se armó nada.
 
@@ -296,7 +297,7 @@ Antes del ruteo (sección siguiente). Sobre una copia de la placa ubicada (las p
 
 ### Ruteo en 6 capas (23/11/2026)
 
-**Estado (26/11/2026; ruteada otra vez más prolija el 27/11/2026, y sin vías en los pads el 28/11/2026): ruteada entera. DRC con 0 violaciones, 0 conexiones sin rutear, 0 diferencias con el esquemático y 0 vías en pads**; el CI corre con `--fallar-sin-rutear`. Procedimiento en [`hardware/README.md`](../../hardware/README.md), "Ruteo": desde la placa ubicada, `ubicar.py` (redes del esquemático) → `limpiar` → `criticas --forzar` → `abanico` (vías de GND) → `resto --vueltas 128` → `reparar --margen 0.5` → `planos` → `remate` → `podar` → `rescate` → `podar`, y `retocar` mientras quede algo sin rutear.
+**Estado (26/11/2026; ruteada otra vez más prolija el 27/11/2026, sin vías en los pads el 28/11/2026 y con el LED de estado en la cara del tackle el 29/11/2026): ruteada entera. DRC con 0 violaciones, 0 conexiones sin rutear, 0 diferencias con el esquemático y 0 vías en pads**; el CI corre con `--fallar-sin-rutear`. Procedimiento en [`hardware/README.md`](../../hardware/README.md), "Ruteo": desde la placa ubicada, `ubicar.py` (redes del esquemático) → `limpiar` → `criticas --forzar` → `abanico` (vías de GND) → `resto --vueltas 128` → `reparar --margen 0.5` → `planos` → `remate` → `podar` → `rescate` → `podar`, y `retocar` mientras quede algo sin rutear.
 
 - **Capas**: L1 señales y RF; L2 GND en toda la placa; L3 y L4 señales con relleno de GND (VREG va por pistas de 0,25 mm: el plano de VREG de L4 quedaba en pedazos y la isla debajo de las cargas tampoco cerró; ADR 0105, "Registro de decisiones", 26/11/2026); L5 GND en toda la placa; L6 señales, la alimentación del patch, el par USB y VBUS. Apilado en [`hardware/README.md`](../../hardware/README.md), "Apilado".
 - **Cómo se cerró (24 al 26/11/2026)**: medido siempre con el DRC después de `planos` y `podar`. Las corridas de `resto` desde lo bloqueado pasaron de 31 conexiones sin rutear (24/11) a 8, 6, 4, 3 y 0. Cada vez se arregló lo que dejaba abierto la anterior:
@@ -349,6 +350,7 @@ Antes del ruteo (sección siguiente). Sobre una copia de la placa ubicada (las p
 | Híbrido: pistas de la corrida 3 sobre la placa del repositorio, sacando lo que viola las reglas, después `resto` y `podar` (4 capas) | 110 | 0 | Mejor que las 147 del repositorio, pero lejos de cerrar: VREG (15 pads sin vía al plano), SYS, I2C y el GNSS, alrededor del BMD-340 y del LC29H |
 | **6 capas** (23 al 27/11/2026): `limpiar` → `criticas` → `abanico` → `resto` (96 vueltas, L1, L3, L4 y L6) → `planos` → `remate` → `podar` → `rescate` → `podar` | 0 | 0 | Cerrada después de los arreglos de abajo ("Ruteo en 6 capas"); VREG por pistas y L4 de señales |
 | **6 capas sin vías en los pads** (27 y 28/11/2026): lo mismo con `resto` de 128 vueltas, `reparar --margen 0.5` y `retocar` | 0 | 0 | 0 vías en pads; sin POFV ("Ruteo en 6 capas") |
+| **LED302 en la cara del tackle** (28 y 29/11/2026): `mover LED302` sobre la placa anterior, `ubicar.py` y varias pasadas de `retocar` y `reparar` | 0 | 0 | 0 vías en pads; 601 vías (`hardware/README.md`, "Ruteo") |
 
 Con las franjas de `L3_GND` (ADR 0105, 22/11/2026) el tercio de arriba de L3 queda libre, pero ninguno de los dos routers cierra la placa en 4 capas: el cuello está alrededor del BMD-340. Por eso, desde el 23/11/2026, la placa es de **6 capas** (ADR 0105, "Registro de decisiones"; abajo, "Ruteo en 6 capas"); lo que sigue en esta sección es el ruteo en 4 capas, donde L4 es la cara de abajo (hoy L6) y L3 llevaba GND y VREG.
 

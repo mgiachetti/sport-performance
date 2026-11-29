@@ -130,6 +130,9 @@ MOVES = {
     "R214": (26.78, 42.6, 270, "pull-down del control 2 del LNA 0,18 mm al este: la vía quedaba a 0,02 mm del pad 1"),
     "R215": (27.82, 42.6, 270, "pull-up del control 2 del LNA 0,12 mm al este, junto con R214"),
     "C403": (29.3, 43.5, 0, "100 nF del ICM-42688-P 0,1 mm al este, para que entren R214 y R215 sin que se toquen"),
+    # Status LED (28/11/2026): the second LED, LED302, mounted in place of the one at the nuca corner (LED301, not
+    # mounted from then on), on the tackle face where the pod standing in the dock still shows it.
+    "LED302": (6.0, 28.5, 0, "el LED de estado, bajo la ventana de la cara del tackle, a la vista con el pod en la base"),
     # MAX17048: its BAT pins (2 and 3) are the middle two of the bottom row and C309 (the input capacitor of the
     # LoRa load switch) sat 0.29 mm below them, so they had no way out. C309 goes to the left of the load switch,
     # right above its VREG_LORA pin (pin 1).
@@ -1466,6 +1469,53 @@ def reroute_around(path: Path, step: str, broken: set, areas: list, vueltas: int
     return 0
 
 
+def mover(path: Path, ref: str) -> int:
+    """On a routed board, ``ref`` to its place in ``MOVES``, with the copper that it now touches ripped up: unlocked
+    tracks and vias within 0.25 mm of its pads and vias on its courtyard take their whole net with them (GND only
+    the piece), and so do the nets of its own pads, routed to the old place. ``ubicar.py`` (DNP and fields from the
+    schematic) and ``retocar`` go after it (28/11/2026: the status LED, LED302, to the face of the tackle). The GND
+    copper at the old place and the locked copper of the ripped nets stay (LED302 has neither): a part with a GND pad
+    leaves GND stubs there, to clean up by hand (the DRC flags them)."""
+    sys.path.insert(0, str(TOOLS))
+    import ubicar  # noqa: E402
+    board = pcbnew.LoadBoard(str(path))
+    fp = board.FindFootprintByReference(ref)
+    if fp is None or ref not in MOVES:
+        raise SystemExit(f"mover: {ref} no está en la placa o no tiene lugar en MOVES")
+    x, y, angle = MOVES[ref][:3]
+    fp.SetPosition(pt(x, y))
+    fp.SetOrientationDegrees(angle)
+    rip = {p.GetNetname() for p in fp.Pads() if p.GetNetname() and p.GetNetname() != "GND"}
+    courtyard = fp.GetCourtyard(pcbnew.F_Cu if not fp.IsFlipped() else pcbnew.B_Cu)
+    side = pcbnew.B_Cu if fp.IsFlipped() else pcbnew.F_Cu
+    gone, locked = 0, []
+    for t in list(board.GetTracks()):
+        via = t.Type() == pcbnew.PCB_VIA_T
+        hit = via and courtyard.Collide(t.GetEffectiveShape(side), mm(0.15))
+        if not hit and (via or t.GetLayer() == side):
+            hit = any(t.GetEffectiveShape(side).Collide(p.GetEffectiveShape(side), mm(0.25)) for p in fp.Pads())
+        if not hit:
+            continue
+        if t.IsLocked():
+            locked.append(t.GetNetname())
+        elif t.GetNetname() == "GND":
+            board.Delete(t)
+            gone += 1
+        else:
+            rip.add(t.GetNetname())
+    for t in list(board.GetTracks()):
+        if not t.IsLocked() and t.GetNetname() in rip:
+            board.Delete(t)
+            gone += 1
+    if locked:
+        raise SystemExit(f"mover: {ref} pisa pistas bloqueadas de {sorted(set(locked))}: no se guarda")
+    ubicar.place_references(board, {ref})
+    fill(board)
+    save(board, path)
+    print(f"mover: {ref} en ({x}; {y}); se levantan {len(rip)} redes ({gone} pistas y vías): {sorted(rip)}")
+    return 0
+
+
 def retocar(path: Path, radio: float = 1.5, vueltas: int = 24) -> int:
     """After ``podar``, for the few connections left: like ``reparar``, but only the nets with copper within
     ``radio`` mm of the two ends of each one are ripped up (28/11/2026: ``reparar``'s corridor along a 30 mm
@@ -1624,6 +1674,8 @@ def main(argv: list[str]) -> int:
     if len(argv) > 1 and argv[1] == "reparar":
         return reparar(path, int(argv[argv.index("--vueltas") + 1]) if "--vueltas" in argv else 24,
                        float(argv[argv.index("--margen") + 1]) if "--margen" in argv else 1.0)
+    if len(argv) > 2 and argv[1] == "mover":
+        return mover(path, argv[2])
     if len(argv) > 1 and argv[1] == "retocar":
         return retocar(path, float(argv[argv.index("--radio") + 1]) if "--radio" in argv else 1.5,
                        int(argv[argv.index("--vueltas") + 1]) if "--vueltas" in argv else 24)

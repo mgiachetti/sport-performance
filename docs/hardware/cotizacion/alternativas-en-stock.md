@@ -173,7 +173,7 @@ Todo cumple la regla hoy en LCSC (stock re-leído el 09/11/2026), la mayoría co
 | BMP581 (`U404`) | 9.293 ([C5362283](https://www.lcsc.com/product-detail/C5362283.html)) | 0 | DPS368 (LCSC 11.363, 3,12: más cara) | Cumple |
 | DRV5032FA (`U406`) | 47.200 ([C140921](https://www.lcsc.com/product-detail/C140921.html)) | 2.156 | — | Cumple |
 | Cristal CM8V-T1A (`Y301`) | 8.764 | 120.722 | ABS06 (alternativa aprobada) | Cumple |
-| LED XL-1615RGBC-RF (`LED301`) | 693.500 | — | — | Cumple |
+| LED XL-1615RGBC-RF (`LED302`) | 693.500 | — | — | Cumple |
 | JST SM03B-GHS-TB (`J101`) | 25.395 | 0 | — | Cumple |
 | JST SM04B-SRSS-TB (`J201`, salió el 25/11/2026) | 71.715 | 104.820 | — | Cumple |
 | U.FL-R-SMT-1 (`J202`, `J302`) | 17.465 | 332.838 | — | Cumple |

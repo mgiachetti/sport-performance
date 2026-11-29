@@ -332,10 +332,10 @@
     <fieldset class="grupo">
       <legend>Vista</legend>
       <div class="fila" id="vistas">
-        <button class="op" type="button" data-yaw="-0.55" data-pitch="0.28">Tackle</button>
-        <button class="op" type="button" data-yaw="2.6" data-pitch="0.28">Cuerpo</button>
-        <button class="op" type="button" data-yaw="-1.5708" data-pitch="0.06">Perfil</button>
-        <button class="op" type="button" data-yaw="-0.35" data-pitch="1.15">Nuca</button>
+        <button class="op" type="button" data-yaw="0.55" data-pitch="0.28">Tackle</button>
+        <button class="op" type="button" data-yaw="-2.6" data-pitch="0.28">Cuerpo</button>
+        <button class="op" type="button" data-yaw="1.5708" data-pitch="0.06">Perfil</button>
+        <button class="op" type="button" data-yaw="0.35" data-pitch="1.15">Nuca</button>
       </div>
     </fieldset>
     <div class="grupo">
@@ -501,7 +501,7 @@ void main(){
       RADIO = DATOS.escala;
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const est = {
-      yaw: -0.55,
+      yaw: 0.55,
       pitch: 0.28,
       zoom: 1,
       sep: 0,
@@ -567,8 +567,9 @@ void main(){
         sy = Math.sin(est.yaw),
         cp = Math.cos(est.pitch),
         sp = Math.sin(est.pitch);
-      // R = Rx(pitch) * Ry(yaw) * B, con B = diag(-1, -1, 1): la nuca queda arriba y el lado del tackle mira a la camara
-      const R = new Float32Array([-cy, -sp * sy, cp * sy, 0, -cp, -sp, sy, -sp * cy, cp * cy]);
+      // R = Rx(pitch) * Ry(yaw): las piezas vienen en el sistema real (y hacia la nuca), asi que la nuca queda arriba
+      // y el lado del tackle mira a la camara
+      const R = new Float32Array([cy, sp * sy, -cp * sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
       gl.viewport(0, 0, lienzo.width, lienzo.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
