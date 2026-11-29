@@ -281,8 +281,8 @@ Un **LED RGB discreto** que da devolución sin abrir la app: en la base, al arra
 - **Pull-down de unos 100 kΩ en el gate de cada NMOS** (los tres del LED y el del buzzer): durante el reset, el arranque y la DFU los pines del nRF quedan flotando, y sin pull-down el LED o el buzzer se prenderían solos.
 - **El brillo depende de la batería**: la corriente de cada color cambia con SYS (unos 3,0–4,2 V con batería). El firmware **escala el PWM según VBAT** leído del MAX17048, para que el brillo se vea parejo (B-904).
 - **Brillo**: las resistencias se ajustan en el banco (empezar por unos 1 kΩ, **no verificado**) para unos 1–2 mA por color; el PWM baja el resto. Consumo despreciable frente al GNSS.
-- **Guía de luz** (light pipe) en el **borde de la nuca** (el borde superior con el chaleco puesto), para que se vea por encima del chaleco sin abrir la carcasa. La carcasa (B-909) lleva el agujero y la guía.
-- **Rescates**: 0 Ω para tomar el ánodo de VREG en lugar de SYS; un **segundo LED sin montar** en paralelo, en el borde de los pads de la base, para verlo con el pod en la base; un **buzzer SMD sin montar** con su NMOS en P0.04, para "buscar mi pod" con sonido.
+- **Guía de luz** (light pipe) recta, en una **ventana de 3 mm de la cara del tackle** sobre LED302, a la vista con el pod en la base y en la mano; con el chaleco puesto no se ve (desde el 28/11/2026; antes estaba en el borde de la nuca). La carcasa (B-909) lleva la ventana y la guía.
+- **Rescates**: 0 Ω para tomar el ánodo de VREG en lugar de SYS; el **LED de la nuca (LED301) sin montar**, en paralelo con el montado, como respaldo; un **buzzer SMD sin montar** con su NMOS en P0.04, para "buscar mi pod" con sonido.
 
 **Estados.** **Cada estado tiene un patrón que no se repite**: se distinguen sin ver el color (daltonismo, sol de frente). El color refuerza, no define.
 

@@ -1473,7 +1473,9 @@ def mover(path: Path, ref: str) -> int:
     """On a routed board, ``ref`` to its place in ``MOVES``, with the copper that it now touches ripped up: unlocked
     tracks and vias within 0.25 mm of its pads and vias on its courtyard take their whole net with them (GND only
     the piece), and so do the nets of its own pads, routed to the old place. ``ubicar.py`` (DNP and fields from the
-    schematic) and ``retocar`` go after it (28/11/2026: the status LED, LED302, to the face of the tackle)."""
+    schematic) and ``retocar`` go after it (28/11/2026: the status LED, LED302, to the face of the tackle). The GND
+    copper at the old place and the locked copper of the ripped nets stay (LED302 has neither): a part with a GND pad
+    leaves GND stubs there, which ``podar`` cleans up."""
     sys.path.insert(0, str(TOOLS))
     import ubicar  # noqa: E402
     board = pcbnew.LoadBoard(str(path))

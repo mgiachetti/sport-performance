@@ -71,7 +71,7 @@ GALONES = [(25.0, 37.0), (25.0, 42.5)]  # vertices de las dos marcas en V (apunt
 GALON_BRAZO, GALON_ANCHO, GALON_PROF = (13.0, 7.0), 1.3, 0.4
 LOGO = (25.0, 56.5, 7.0, 0.4)     # rebaje redondo para el logo del club (x, y, radio, prof.)
 
-J_GUIA = 0.15                     # juego de la guia de luz dentro de la ranura
+J_GUIA = 0.15                     # juego radial de la guia de luz en la ventana
 CHAFLAN = 0.0                     # si es mayor que 0, el borde de la cara del cuerpo va en chaflan a 45 grados
 
 # ---------- variante para impresora de filamento (--fdm) ----------
@@ -350,7 +350,7 @@ if __name__ == "__main__":
         v, f = v * np.array([1.0, -1.0, 1.0]), f[:, ::-1]   # del sistema de la placa (mano izquierda) al real
         if girar == "x":      # giro de 180 grados sobre x: la cara de afuera queda sobre la cama
             v = v * np.array([1.0, -1.0, -1.0])
-        elif girar == "guia":  # el collar sobre la cama y la columna hacia arriba
+        elif girar == "guia":  # la cara de la ventana sobre la cama (sale lisa); el collar pide un soporte chico
             v = v * np.array([1.0, -1.0, -1.0])
         v -= v.min(axis=0)
         guardar_stl(nombre, v, f)

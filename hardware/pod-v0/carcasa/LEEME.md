@@ -41,7 +41,7 @@ Cada variante trae tres piezas:
 - Tapa inferior: tal como viene, con la cara del cuerpo sobre la cama. No necesita soportes: el borde de apoyo va en chaflán.
 - Tapa superior: tal como viene, con la boca hacia abajo, para que la cara visible salga limpia. Necesita soportes solo por dentro; conviene usar soportes de árbol.
 - Capa de 0,12 a 0,16 mm en la tapa superior, para que la pendiente no quede escalonada. 4 perímetros y relleno del 40 % o más.
-- Guía de luz: PETG transparente, relleno al 100 %, capa de 0,12 mm, con borde de adherencia. Viene parada sobre su cara de atrás y no necesita soportes.
+- Guía de luz: PETG transparente, relleno al 100 %, capa de 0,12 mm, con borde de adherencia. Viene parada con la cara de la ventana sobre la cama, para que salga lisa; el collar queda en voladizo a 1,5 mm de la cama y necesita un soporte chico debajo (no hay orientación sin soportes).
 
 ## Diferencias de la variante de filamento
 
@@ -90,5 +90,5 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 - Los herrajes son medidas genéricas: hay que ajustarlas a las partes reales.
 - Falta la altura del escalón del patch (DXF de Taoglas) para sumar el apoyo de presión vertical.
 - Los juegos de la variante de filamento son un punto de partida: se ajustan con la primera impresión.
-- Cuánta luz llega a la ranura depende del material transparente; hay que probarlo con el LED real.
+- Cuánta luz llega a la ventana depende del material transparente; hay que probarlo con el LED real.
 - Los tornillos de las esquinas de abajo quedan cerca de la antena BLE y de la antena LoRa (el de la derecha, a unos 3,7 mm del despeje, del lado de la alimentación): hay que medir con tornillos de acero y de nylon.
