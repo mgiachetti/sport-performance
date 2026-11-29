@@ -90,10 +90,8 @@ for nombre, sdf, grupo in (('inferior', inf, 0), ('superior', sup, 1)):
 zi = g.ZB + g.ISLA[4]
 pines = unir([cilindro((x, g.PINES_Y, zi + 0.55), (x, g.PINES_Y, zi + 0.05), 1.22) for x in g.PINES_X])
 partes.append(dict(nombre='pines', grupo=0, mat=1, p=pines[0], n=pines[1], i=pines[2]))
-r = g.LED_ALTO / 2 - 0.04
-luz = unir([caja(g.LED_X - g.LED_ANCHO / 2 + r, g.LED_X + g.LED_ANCHO / 2 - r, g.Y0 + 0.12, g.CY0, g.LED_Z - r, g.LED_Z + r),
-            cilindro((g.LED_X - g.LED_ANCHO / 2 + r + 0.04, g.Y0 + 0.12, g.LED_Z), (g.LED_X - g.LED_ANCHO / 2 + r + 0.04, g.CY0, g.LED_Z), r),
-            cilindro((g.LED_X + g.LED_ANCHO / 2 - r - 0.04, g.Y0 + 0.12, g.LED_Z), (g.LED_X + g.LED_ANCHO / 2 - r - 0.04, g.CY0, g.LED_Z), r)])
+lx, ly = g.LED_XY
+luz = cilindro((lx, ly, g.ZT - g.HUNDIDO - 0.02), (lx, ly, g.Z_TECHO - 1.0), g.R_VENTANA - g.J_GUIA)
 partes.append(dict(nombre='guia de luz', grupo=1, mat=2, p=luz[0], n=luz[1], i=luz[2]))
 cab = unir([cilindro((x, y, g.Z_ASIENTO - 0.02), (x, y, g.Z_ASIENTO - 1.3), 1.75) for x, y in g.CIERRE])
 partes.append(dict(nombre='tornillos de cierre', grupo=0, mat=4, p=cab[0], n=cab[1], i=cab[2]))
@@ -101,8 +99,12 @@ xm = g.X1 - g.PROF_MEMBRANA
 mem = cilindro((xm - 0.05, g.BARO[1], g.Z_VENT), (xm + 0.18, g.BARO[1], g.Z_VENT), g.R_MEMBRANA - 0.1)
 partes.append(dict(nombre='membrana', grupo=1, mat=3, p=mem[0], n=mem[1], i=mem[2]))
 
+# Del sistema de la placa (mano izquierda, como KiCad) al real: se espeja y, como en los STL.
+for d in partes:
+    d['p'] = d['p'] * np.array([1.0, -1.0, 1.0]); d['n'] = d['n'] * np.array([1.0, -1.0, 1.0])
+    d['i'] = d['i'].reshape(-1, 3)[:, ::-1].reshape(d['i'].shape).copy()
 todo = np.concatenate([d['p'] for d in partes]); lo, hi = todo.min(0), todo.max(0)
-centro = (np.array([g.X0, g.Y0, g.ZB]) + np.array([g.X1, g.Y1, g.Z_TECHO + g.TECHO])) / 2
+centro = (np.array([g.X0, -g.Y1, g.ZB]) + np.array([g.X1, -g.Y0, g.Z_TECHO + g.TECHO])) / 2
 escala = float(np.abs(todo - centro).max() * 1.001)
 b64 = lambda a: base64.b64encode(a.tobytes()).decode()
 datos = dict(escala=escala, partes=[dict(nombre=d['nombre'], grupo=d['grupo'], mat=d['mat'],

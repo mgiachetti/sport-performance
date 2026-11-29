@@ -30,10 +30,10 @@ comp={
  'C301 y C302 (VREG del BMD-340)':(16.09,18.68,53.97,57.03,1.6,2.5),'C309 (VREG_LORA)':(26.34,28.25,51.25,52.25,1.6,2.2),'Ra-01SH':(31,49.4,37,54,1.6,4.8),'U.FL de prueba LoRa enchufado':(44.8,48.8,60.75,63.95,1.6,4.1),
  'antena LoRa':(35.5,41.7,67.6,69.7,1.6,2.68),
  'buzzer (sin montar)':(40.8,49.3,23.15,31.65,1.6,4.6),
- 'LED':(7.7,9.3,1.45,2.95,1.6,2.2),'celda (max)':(12,42,14,62,-6.2,-1.0),'Hall':(44.35,47.65,40.5,43.5,-1.1,0),
+ 'LED301 (sin montar desde el 28/11/2026)':(7.7,9.3,1.45,2.95,1.6,2.2),'celda (max)':(12,42,14,62,-6.2,-1.0),'Hall':(44.35,47.65,40.5,43.5,-1.1,0),
  'J101':(8.9,16.3,63.8,68.2,-2.1,0),'ficha de J101 enchufada (estimada)':(9.3,15.9,60.0,63.8,-2.1,0),
  'C405 (junto a la camara del barometro)':(41.1,42.1,19.1,20.1,1.6,2.15),
- 'DPS368 (sin montar)':(46.96,49.04,18.71,21.29,1.6,2.33),'LED302 (sin montar)':(7.7,9.3,4.05,5.55,1.6,2.2),
+ 'DPS368 (sin montar)':(46.96,49.04,18.71,21.29,1.6,2.33),'LED302 (el LED, bajo la ventana)':(5.2,6.8,27.75,29.25,1.6,2.15),
  'driver del buzzer (Q304, D301, R319)':(40.15,47.85,32.5,36.7,1.6,2.7),'resortes inserto':(17,33,6,8,-2.5,0),
  'ESD de USB (abajo, TPD2E2U06 DRL)':(18.95,20.55,11.5,13.1,-0.6,0),'TVS, eFuse y divisores (abajo)':(33.6,40.7,3.8,14.8,-1.1,0),
  'traductores, LDO y bias-T (abajo)':(0.4,11.9,11.0,47.3,-1.45,0),
@@ -62,7 +62,8 @@ edt=distance_transform_edt(ext<0)*P; borde=(cav<0)&(cav>-P)
 i=np.argmin(np.where(borde,edt,99)); ii=np.unravel_index(i,edt.shape)
 print('espesor minimo de la cascara: %.2f mm en x=%.1f y=%.1f z=%.1f'%(edt[ii],xs[ii[0]],ys[ii[1]],zs[ii[2]]))
 from scipy.ndimage import label
-guia=d['guia']; print('guia de luz: piezas sueltas =',label(guia<0)[1],'| choque con las tapas (vox):',int(((guia<-0.02)&(caso<-0.02)).sum()),'| choque con el LED (vox):',int(((guia<0)&(X>7.7)&(X<9.3)&(Y>1.45)&(Y<2.95)&(Z>1.6)&(Z<2.2)).sum()),'| luz sobre el LED: %.2f mm'%(zs[np.argmax((guia<0)[np.argmin(abs(xs-8.5)),np.argmin(abs(ys-2.2))])]-2.2))
+guia=d['guia']; lx_,ly_=g.LED_XY
+print('guia de luz: piezas sueltas =',label(guia<0)[1],'| choque con las tapas (vox):',int(((guia<-0.02)&(caso<-0.02)).sum()),'| choque con el LED (vox):',int(((guia<0)&(X>lx_-0.8)&(X<lx_+0.8)&(Y>ly_-0.75)&(Y<ly_+0.75)&(Z>1.6)&(Z<2.15)).sum()),'| luz sobre el LED: %.2f mm'%(zs[np.argmax((guia<0)[np.argmin(abs(xs-lx_)),np.argmin(abs(ys-ly_))])]-2.15))
 print('alto exterior: nuca %.1f mm, extremo de abajo %.1f mm'%(g.Z_TECHO+g.TECHO-g.ZB, g.Z_TECHO_BAJO+g.TECHO-g.ZB))
 for nom,sdf in (('inf',inf),('sup',sup)):
     v,f=g.malla(sdf); v2,f2=g.simplificar(v,f)
@@ -88,7 +89,24 @@ corte(ax[0],'x',25,'Corte a lo largo por x = 25: cuña, patch, inserto de contac
 corte(ax[1],'y',67.4,'Corte por y = 67,4: los dos tornillos de cierre de abajo, con su teton en cada tapa')
 corte(ax[2],'y',20,'Corte por y = 20: cámara y ventilación del barómetro, y encastre a presión')
 plt.tight_layout(); plt.savefig(out+'/cortes.png',dpi=130); plt.close()
-# vistas en perspectiva: marco de vista (derecha, arriba, hacia el observador), sin espejar
+# corte por el LED: la guia de luz de la ventana de la cara del tackle (desde el 28/11/2026)
+from matplotlib.patches import FancyArrowPatch
+guia=d['guia']; lx_,ly_=g.LED_XY; i=np.argmin(abs(xs-lx_))
+fig,a=plt.subplots(figsize=(7.5,6.2))
+for sdf,colr in ((inf,'#5F5E5A'),(sup,'#2E3138'),(guia,'#9FD9EE')):
+    a.contourf(ys,zs,sdf[i].T,levels=[-99,0],colors=[colr])
+a.add_patch(Rectangle((ly_-12,0),24,1.6,fc='#1F9E77',ec='none')); a.text(ly_+6.5,0.55,'placa',color='white',fontsize=10)
+a.add_patch(Rectangle((ly_-0.75,1.6),1.5,0.55,fc='#F2C744',ec='#8a6d00')); a.text(ly_+1.1,1.6,'LED302',fontsize=9)
+a.add_artist(FancyArrowPatch((ly_,2.4),(ly_,g.ZT+2.2),arrowstyle='-|>',mutation_scale=14,color='#D85A30',lw=1.6))
+a.text(ly_+0.6,g.ZT+1.4,'la luz sale por la cara del tackle',color='#993C1D',fontsize=10)
+a.text(ly_+2.3,6.2,'guia de luz',color='#1b5f78',fontsize=10)
+a.text(ly_-11.5,g.Z_TECHO+0.6,'tapa superior',color='white',fontsize=9); a.text(ly_-11.5,g.ZB+0.5,'tapa inferior',color='white',fontsize=9)
+a.set_xlim(ly_-12,ly_+12); a.set_ylim(g.ZB-1,g.ZT+3); a.set_aspect('equal')
+a.set_xlabel('y (mm), nuca a la izquierda'); a.set_ylabel('z (mm)')
+a.set_title('Corte por el LED (x = %.1f): guía de luz de la ventana'%lx_,fontsize=11)
+plt.tight_layout(); plt.savefig(out+'/guia.png',dpi=130); plt.close()
+# vistas en perspectiva: marco de vista (derecha, arriba, hacia el observador). Los campos estan en el sistema de
+# la placa, que es de mano izquierda: la imagen se da vuelta de izquierda a derecha para mostrar el pod real.
 def rot(ax_,deg):
     a=np.radians(deg); c,s=np.cos(a),np.sin(a)
     return {'x':np.array([[1,0,0],[0,c,-s],[0,s,c]]),'y':np.array([[c,0,s],[0,1,0],[-s,0,c]]),'z':np.array([[c,-s,0],[s,c,0],[0,0,1]])}[ax_]
@@ -109,10 +127,10 @@ def vista(R,a):
     col=np.where(quien[...,None]==1,np.array([0.17,0.19,0.22]),np.array([0.93,0.43,0.16]))
     img=col*(0.38+0.72*dif[...,None])+0.30*esp[...,None]
     img=np.where(hay[...,None],np.clip(img,0,1),1.0)
-    img=np.transpose(img,(1,0,2))[::-1]; hy=hay.T[::-1]; r_,c_=np.where(hy)
+    img=np.transpose(img,(1,0,2))[::-1,::-1]; hy=hay.T[::-1,::-1]; r_,c_=np.where(hy)
     a.imshow(img[r_.min()-6:r_.max()+7, c_.min()-6:c_.max()+7],interpolation='bicubic'); a.axis('off')
 fig,ax=plt.subplots(1,3,figsize=(15,6.2),gridspec_kw={'width_ratios':[1,1.15,1]})
-vista(rot('x',30)@rot('y',24)@rot('z',180),ax[0]); ax[0].set_title('Lado del tackle: ranura del LED en la nuca',fontsize=12)
-vista(rot('x',14)@np.array([[0,1.,0],[0,0,1.],[1.,0,0]]),ax[1]); ax[1].set_title('Perfil derecho: nuca a la izquierda',fontsize=12)
+vista(rot('x',30)@rot('y',24)@rot('z',180),ax[0]); ax[0].set_title('Lado del tackle: ventana del LED',fontsize=12)
+vista(rot('x',14)@np.array([[0,1.,0],[0,0,1.],[1.,0,0]]),ax[1]); ax[1].set_title('Perfil derecho: nuca a la derecha',fontsize=12)
 vista(rot('x',-30)@rot('y',-24)@rot('x',180),ax[2]); ax[2].set_title('Cara del cuerpo, con los cinco contactos',fontsize=12)
 plt.tight_layout(); plt.savefig(out+'/vistas.png',dpi=120); plt.close()

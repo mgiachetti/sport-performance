@@ -8,6 +8,9 @@ y marching cubes. Solo necesita numpy y scikit-image.
 
 Sistema de la placa: x de 0 a 50, y de 0 a 70 (y = 0 es el borde de la nuca),
 z = 0 en la cara de abajo de la placa y +z hacia el patch (lado del tackle).
+Ese sistema es de mano izquierda (el de KiCad: visto desde el patch, x a la derecha e y hacia abajo):
+los campos se calculan en el, y al escribir el STL se espeja y para que la pieza sea la del pod real
+y no su imagen en un espejo (hasta el 28/11/2026 los STL salian espejados).
 Todas las medidas en mm. Cambiar los parametros de abajo y volver a correr.
 """
 import os, struct, sys
@@ -58,7 +61,11 @@ BARO = (45.0, 20.0)               # BMP581
 Z_VENT, R_VENT = 7.2, 0.75
 R_MEMBRANA, PROF_MEMBRANA = 2.1, 0.9  # rebaje de asiento plano para una membrana adhesiva de 4 mm
 
-LED_X, LED_Z, LED_ANCHO, LED_ALTO = 8.5, 7.0, 6.0, 1.6  # ranura de luz en la pared de la nuca
+LED_XY = (6.0, 28.5)              # LED302, el unico montado (desde el 28/11/2026): sale por la cara del tackle
+R_VENTANA = 1.5                    # ventana de 3 mm en la tapa superior, sobre el LED
+HUNDIDO = 0.3                      # la cara de la guia queda 0,3 mm adentro de la piel: no recibe los golpes
+R_COLLAR, H_COLLAR = 2.6, 1.0      # collar de la guia, pegado desde adentro contra la tapa
+Z_GUIA_LED = 2.4                   # la guia empieza 0,25 mm sobre el LED (XL-1615, 0,55 mm de alto)
 
 GALONES = [(25.0, 37.0), (25.0, 42.5)]  # vertices de las dos marcas en V (apuntan a la nuca)
 GALON_BRAZO, GALON_ANCHO, GALON_PROF = (13.0, 7.0), 1.3, 0.4
@@ -207,9 +214,8 @@ def construir():
         sup = I(sup, -cilz(x, y, R_PILOTO, Z_TETON_SUP - 1, Z_PILOTO))
     sup = I(sup, -cilx(by, Z_VENT, R_VENT, CX1 - 1.5, X1 + 1))
     sup = I(sup, -cilx(by, Z_VENT, R_MEMBRANA, X1 - PROF_MEMBRANA, X1 + 1))
-    r = LED_ALTO / 2                                 # ranura de luz: dos semicirculos y un tramo recto
-    ranura = np.hypot(np.maximum(np.abs(X - LED_X) - (LED_ANCHO / 2 - r), 0), Z - LED_Z) - r
-    sup = I(sup, -I(ranura, Y0 - 1 - Y, Y - (CY0 + 1.5)))
+    lx_, ly_ = LED_XY                                # ventana de luz en la cara del tackle, sobre el LED
+    sup = I(sup, -cilz(lx_, ly_, R_VENTANA, Z_TECHO - 1.0, ZT + 2.0))
     piel = (techo + TECHO - GALON_PROF) - Z          # negativo por encima de la piel de arriba
     for gx, gy in GALONES:
         for sx in (1, -1):
@@ -217,12 +223,10 @@ def construir():
     lx, ly, lr, lp = LOGO
     sup = I(sup, -I(np.hypot(X - lx, Y - ly) - lr + 0 * Z, (techo + TECHO - lp) - Z))
 
-    # ----- guia de luz: entra por dentro en la ranura y baja hasta quedar sobre el LED -----
-    lengua = I(np.hypot(np.maximum(np.abs(X - LED_X) - (LED_ANCHO / 2 - r), 0), Z - LED_Z) - (r - J_GUIA),
-               Y0 - 1 - Y, Y - 1.0, exterior + 0.1)
-    cuerpo = I(caja(LED_X - 2.8, LED_X + 1.9, CY0 - 1.0, 3.6, PCB_T + 1.1, LED_Z + r + 1.2),
-               cavidad + J_GUIA, (Y + Z - 8.6) * 0.7071)     # cara de atras a 45 grados, que manda la luz a la ranura
-    guia = U(lengua, cuerpo)
+    # ----- guia de luz: una columna recta del LED a la ventana, con un collar que se pega desde adentro -----
+    columna = I(cilz(lx_, ly_, R_VENTANA - J_GUIA, Z_GUIA_LED, ZT + 1.0), exterior + HUNDIDO)
+    collar = I(cilz(lx_, ly_, R_COLLAR, Z_TECHO - H_COLLAR, Z_TECHO), cavidad + J_GUIA)
+    guia = U(columna, collar)
     return inf, sup, guia
 
 def malla(sdf):
@@ -343,10 +347,11 @@ if __name__ == "__main__":
         if "--sin-simplificar" not in sys.argv:
             v, f = simplificar(v, f)
             assert abs(volumen(v, f) - vol0) < 1e-3 * abs(vol0), "la simplificacion cambio el volumen"
+        v, f = v * np.array([1.0, -1.0, 1.0]), f[:, ::-1]   # del sistema de la placa (mano izquierda) al real
         if girar == "x":      # giro de 180 grados sobre x: la cara de afuera queda sobre la cama
             v = v * np.array([1.0, -1.0, -1.0])
-        elif girar == "guia":  # la cara de atras sobre la cama y la lengua hacia arriba
-            v = np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1)
+        elif girar == "guia":  # el collar sobre la cama y la columna hacia arriba
+            v = v * np.array([1.0, -1.0, -1.0])
         v -= v.min(axis=0)
         guardar_stl(nombre, v, f)
         d = v.max(axis=0)

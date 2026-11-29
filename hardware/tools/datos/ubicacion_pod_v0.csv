@@ -138,8 +138,8 @@ H304,44,8,0,F,sí,
 H305,24,66,0,F,sí,
 J301,47,14.2,90,F,sí,Tag-Connect
 J302,46.8,62.85,270,F,no,
-LED301,8.5,2.2,0,F,no,bajo la guía de luz
-LED302,8.5,4.8,0,F,no,sin montar
+LED301,8.5,2.2,0,F,no,"sin montar desde el 28/11/2026 (respaldo): en la base quedaba dentro de la ranura"
+LED302,6.0,28.5,0,F,no,"movida al rutear (28/11/2026): el LED de estado, bajo la ventana de la cara del tackle, a la vista con el pod en la base"
 Q301,4.4,12.5,0,F,no,
 Q302,4.4,16.1,0,F,no,
 Q303,6.9,21.8,0,F,no,

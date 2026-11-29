@@ -327,3 +327,14 @@ Pedido del usuario del 27/11/2026 ("arrancá el re-ruteo sin vías en pads como 
    - **Alimentación:** VREG del pad 65 y VBUS del pad 66 salen con 0,2 mm. Solo VREG del pad 17 sale con una de 0,12 mm, de 0,55 mm de largo: con los 15 mA que toma el módulo como máximo, la caída es despreciable.
    - **El mínimo de pista de 0,12 mm y el puente de máscara entre vía y pad** quedan para confirmar con PCBWay.
    - **El pedido W237290AS5P2** se hizo con los archivos de antes, con POFV. Cambiarlo por esta placa lo decide el usuario.
+
+### 2026-11-28: LED de estado en la cara del tackle
+
+Decisión del usuario del 28/11/2026, al pensar la base de carga (B-907): el LED se usa sobre todo con el pod en la base y en la mano; en la cancha no hace falta verlo ("una vez que está puesto, si lo querés ver tenés que sacarlo"). Reemplaza al "LED RGB de estado con guía de luz en el borde de la nuca" de "Decisión" en lo que toca al lugar.
+
+1. **Por qué:** los pines del inserto están cerca de la nuca, así que el pod entra en la ranura de la base con la nuca para abajo, y la ranura tapa unos 15–18 mm desde esa punta. El LED de la esquina de la nuca, con su ranura en esa pared, quedaba dentro, sin verse mientras carga o descarga.
+2. **Un solo LED, en la cara del tackle:** el `LED302`, que ya estaba en el esquemático sin montar, en (6; 28,5). Está en la franja izquierda, entre los transistores de los LED y el LC29H, fuera de la zona del patch, y en la base queda unos 15 mm sobre el borde de la ranura, mirando al frente. Va con sus resistencias (`R313` a `R315`). El `LED301` de la nuca y sus resistencias quedan sin montar, como respaldo si la ventana en la cara del tackle no funciona. Los dos LED comparten los transistores, así que el firmware no cambia.
+3. **Carcasa:** sale la ranura de la pared de la nuca y entra una ventana de 3 mm en la tapa superior, con una guía de luz recta y la cara hundida 0,3 mm para que no reciba los golpes. Es una abertura menos en la pared y la guía es más simple.
+4. **Descartado:**
+   - **Mover los pines al extremo de abajo** (para que el pod entre con la nuca para arriba). No entran sin mover el conector de la batería, el cargador y un tornillo. Quedarían pines y láminas de metal junto al despeje de la antena LoRa, en la punta más fina y con más sudor. Además pedía otro ruteo completo.
+   - **Un LED por lugar en la base:** sigue siendo posible, pero no hace falta para ver el estado de cada pod.

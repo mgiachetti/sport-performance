@@ -38,7 +38,7 @@ Por defecto **solo agrega y ubica las partes que faltan** (por ejemplo, después
 
 ## Ruteo (`tools/rutear.py`)
 
-La placa está **ruteada entera** desde el 26/11/2026: 0 conexiones sin rutear, 0 violaciones y 0 diferencias con el esquemático. Desde el 28/11/2026 **no tiene vías en los pads**, así que no necesita relleno de resina (ADR 0105, "Registro de decisiones"). Se ruteó por script en 4 capas el 15 y 16/11/2026, en parte (quedaron 147 conexiones en 55 redes); después de tres corridas de Quilter y del router propio que no la cerraron, desde el 23/11/2026 es de **6 capas** (ADR 0105, "Registro de decisiones"), y la versión del repositorio sale de una corrida completa desde la placa ubicada (detalle en [`pod-v0-ubicacion-y-carcasa.md`](../docs/hardware/pod-v0-ubicacion-y-carcasa.md), sección 9, "Ruteo"). Como `ubicar.py`, es un procedimiento **de una sola vez**: desde ahí la fuente es la placa y los cambios siguen a mano en KiCad (las pistas de `criticas` quedan bloqueadas). **No hay que volver a correrlo sobre la placa del repositorio**: se corre en una copia (`--placa`) y la placa nueva reemplaza a la otra solo si el DRC del CI pasa entero. Cada paso corre en la imagen de KiCad del CI. Lleva unas 14 h en total, casi todo `resto`: sin vías en los pads, cada vuelta tarda unos 6 min.
+La placa está **ruteada entera** desde el 26/11/2026: 0 conexiones sin rutear, 0 violaciones y 0 diferencias con el esquemático. Desde el 28/11/2026 **no tiene vías en los pads**, y desde el 29/11/2026 el LED de estado está en la cara del tackle (abajo), así que no necesita relleno de resina (ADR 0105, "Registro de decisiones"). Se ruteó por script en 4 capas el 15 y 16/11/2026, en parte (quedaron 147 conexiones en 55 redes); después de tres corridas de Quilter y del router propio que no la cerraron, desde el 23/11/2026 es de **6 capas** (ADR 0105, "Registro de decisiones"), y la versión del repositorio sale de una corrida completa desde la placa ubicada (detalle en [`pod-v0-ubicacion-y-carcasa.md`](../docs/hardware/pod-v0-ubicacion-y-carcasa.md), sección 9, "Ruteo"). Como `ubicar.py`, es un procedimiento **de una sola vez**: desde ahí la fuente es la placa y los cambios siguen a mano en KiCad (las pistas de `criticas` quedan bloqueadas). **No hay que volver a correrlo sobre la placa del repositorio**: se corre en una copia (`--placa`) y la placa nueva reemplaza a la otra solo si el DRC del CI pasa entero. Cada paso corre en la imagen de KiCad del CI. Lleva unas 14 h en total, casi todo `resto`: sin vías en los pads, cada vuelta tarda unos 6 min.
 
 ```sh
 K="docker run --rm -e HOME=/tmp -v $PWD:/work -w /work kicad/kicad:10.0.8@sha256:3f4a…"
@@ -63,6 +63,16 @@ $K python3 hardware/tools/rutear.py retocar $P --radio 2.25
 - `reparar --margen 0.5` dejó una sola conexión sin rutear.
 - El escape de `BAT_NTC` y la vía de GND del eFuse de `pads_encerrados` se agregaron sobre esa placa con un script de una sola vez, que tiene las mismas pistas que `criticas`. Cada uno levantó y volvió a rutear las redes con las que chocaba.
 - Después hubo dos pasadas de `retocar`: con 2 mm de radio quedaron 2 conexiones, y con 2,25 mm, 0.
+
+**El LED de estado en la cara del tackle (28 y 29/11/2026).** LED302 pasó a (6; 28,5) sobre la placa ruteada, sin correr todo otra vez:
+
+```sh
+$K python3 hardware/tools/rutear.py mover LED302 $P  # a su lugar de MOVES; levanta el cobre que pisa y sus redes
+$K python3 hardware/tools/ubicar.py $P               # DNP y campos desde el esquemático
+# después, retocar (y reparar) con planos, remate, podar, rescate y podar, hasta 0
+```
+
+`mover` levantó 8 redes (las tres del LED, `LED_A` y cuatro del GNSS que bajaban por ese corredor). Para cerrarlas hicieron falta muchas pasadas, cada una desde la mejor placa hasta ahí: `retocar` con 1 mm (4 conexiones), con 1,4, 1,3 y 1,55 mm (2, cada vez otras), con 0,95 mm (1, LORA_MOSI), `reparar --margen 0.4` (1, VBAT_ADC) y `retocar --radio 1.0` (0). Las otras pasadas dejaron entre 2 y 16. Una corrida desde cero con el LED en su lugar no hizo falta.
 
 Una corrida desde cero ya trae las dos cosas en `criticas`, pero no da la misma placa: el router depende del camino, y con la misma entrada cada vuelta sale igual, pero un cambio chico lleva a otra placa.
 
@@ -104,7 +114,7 @@ No corre sobre una placa que ya tiene pistas (`--forzar` en una copia).
 7. **`reparar`** (después de `resto`) levanta las redes sin terminar y todas las que tienen cobre a menos de `--margen` mm de la recta de cada conexión que falta, y las rutea otra vez juntas. Con 0,5 mm se levantaron 8 redes y quedó una conexión. Con 1 o 2 mm, una conexión de 30 mm se lleva unas 40 redes y quedan más sin terminar.
 8. **`retocar`** (después de `podar`) es igual, pero levanta solo lo que tiene cobre a menos de `--radio` mm de los dos extremos de cada conexión que falta. Después van `planos`, `remate`, `podar`, `rescate` y `podar`. El resultado cambia mucho con el radio: con 2,25 mm cerró, y con 1,25 y 1,75 quedaban 2 y 5.
 
-**La placa del repositorio** (28/11/2026): 611 vías, 4,98 m de pistas y 108 de 2.911 segmentos fuera de 45°, todos en L1 y L6. La de antes tenía 621 vías, 4,68 m y 91 de 2.948.
+**La placa del repositorio** (29/11/2026, con el LED en la cara del tackle): 601 vías, 4,79 m de pistas y 106 de 2.958 segmentos fuera de 45°, todos en L1 y L6. La del 28/11/2026, sin vías en los pads, tenía 611 vías, 4,98 m y 108 de 2.911.
 
 Pasos que se probaron y quedan en la herramienta para reproducir las pruebas, sin usarse en la placa: `isla` (isla de VREG en L4), `rieles` (las alimentaciones solas antes que las señales), `especiales` y `bloquear` (para Quilter), `dsn` y `ses` (Freerouting).
 
