@@ -85,9 +85,9 @@ El relevamiento de partes, precios, regulación y RAMSAC, con sus fuentes, está
   - Una sesión de 3 h son unos 27 MB sin las mediciones crudas del GNSS, y unos 49 MB con crudo a 1 Hz (con el barómetro). Con los registros del formato v1 del log ([ADR 0106](0106-sistema-del-pod-flota-ubicacion-protocolo-seguridad-y-datos.md)), unos 2,9 kB/s y 4,9 kB/s.
   - En 2 Gbit (256 MB, 2048 bloques) entran **8 sesiones de 3 h** sin crudo y 4 con crudo, después del índice y de los bloques malos que admite la hoja.
   - La **W25N04KV de 4 Gbit** entra en el mismo lugar con el mismo driver (16 sesiones, 9 con crudo) para una variante de más capacidad; cuesta unos US$ 6,78 más por placa a 100.
-- **Batería: LiPo de 500–600 mAh** (decisión del usuario), protegida, de un proveedor con informe UN38.3 e IEC 62133, con NTC y conector con llave. Objetivo de 4–5 h de sesión. Cargador BQ25180 a 300–350 mA (es lineal, dentro de una carcasa cerrada) y medidor de carga MAX17048.
+- **Batería: LiPo de 500–600 mAh** (decisión del usuario; **desde el 30/11/2026, celda de 30 × 40 mm con la 603040 de unos 800 mAh como preferida y el NTC en la placa**, ver "Registro de decisiones"), protegida, de un proveedor con informe UN38.3 e IEC 62133, con NTC y conector con llave. Objetivo de 4–5 h de sesión. Cargador BQ25180 a 300–350 mA (es lineal, dentro de una carcasa cerrada) y medidor de carga MAX17048.
   - El consumo estimado era de unos 50–60 mA en actividad con la Taoglas: la rama del GNSS con el LNA de la antena son unos 42–48 mA, más el nRF52840, la IMU, la NAND y unos pocos mA de promedio de LoRa. Con el patch pasivo, el LNA de la placa toma 2,3 mA en modo estándar contra unos 18 mA del de la Taoglas: unos 15 mA menos (estimación, se mide en el banco).
-  - Con 500–600 mAh eso da unas 8–12 h: de 1,6 a 3 veces la sesión, con margen para frío y envejecimiento (se mide en el banco).
+  - Con 500–600 mAh eso da unas 8–12 h: de 1,6 a 3 veces la sesión, con margen para frío y envejecimiento (se mide en el banco). Con la 603040 de unos 800 mAh (30/11/2026), unas 13–23 h según la antena (`pod-v0.md`).
 - **Conexión externa: solo los contactos de la base** (decisión del usuario): pads planos dorados en el pod (VBUS, D+, D−, GND y DETECT; los resortes van en la base, que da VBUS solo con un pod asentado), con llave mecánica e imanes polarizados, switch de entrada con OVP y ESD de ±8 kV por contacto. Sin USB-C, la carcasa queda estanca y no hay dos fuentes de VBUS en paralelo.
 - **UWB opcional para deportes bajo techo** (Qorvo DW3110 o su sucesor QM33, canales 5 y 9):
   - La placa lleva **el lugar para el chip, su antena y su cristal**, sin montar en la tanda de 100. Montarlo después no obliga a rediseñar la placa **siempre que el lugar se haya probado**: algunos prototipos de B-909 lo llevan montado para validar el diseño de RF a 6,5–8 GHz.
@@ -250,7 +250,7 @@ Decisiones de la sesión de mecánica ([`pod-v0-ubicacion-y-carcasa.md`](../hard
    | Precio y stock | El de referencia; DigiKey 895 | US$ 4,75 más; DigiKey 271, 16 semanas: no cumple la regla de stock |
 
    El GVLB208.A ahorra solo 1,5 g a cambio de unos 3 dB de ganancia pico en las dos bandas. Para bajar peso quedan abiertas otras palancas: paredes de 1,5 mm (unos 6 g, pendiente del usuario) y el **Kyocera AVX 1005620** (25 × 25 × 4,16 mm, 9,6 g, L1 centrada en 1584 ± 2 MHz; DigiKey 56, 12 semanas), del que se compran 5 para compararlo en el banco con QGNSS. Tiene la misma base pero el pin en otro lugar (1,8 mm del centro), así que necesitaría su propio agujero en la placa. Las antenas chip de L1 y L5 solo si se reabre la decisión del patch apilado. El peso estimado del pod es de unos 74–76 g contra la meta de 50 g (`pod-mecanica-produccion.md`).
-2. **Batería: celda 503048** (5 × 30 × 48 mm, unos 720 mAh, con PCM y NTC) en lugar de la de 500–600 mAh: el mismo espesor de 5 mm y unas 16–20 h en Activo con el patch (estimación, `pod-v0.md`). Capacidad y medidas de una lista genérica de modelos, a confirmar con el proveedor (UN38.3, IEC 62133).
+2. **Batería: celda 503048** (reemplazada el 30/11/2026 por la celda de 30 × 40 mm, ver abajo) (5 × 30 × 48 mm, unos 720 mAh, con PCM y NTC) en lugar de la de 500–600 mAh: el mismo espesor de 5 mm y unas 16–20 h en Activo con el patch (estimación, `pod-v0.md`). Capacidad y medidas de una lista genérica de modelos, a confirmar con el proveedor (UN38.3, IEC 62133).
 3. **Contactos de la base por un inserto**: cinco pines de oro duro sellados en la tapa inferior, bajo el patch, unidos a la placa por resortes internos (en orden físico D+, D−, GND, DETECT y VBUS, a 3,5 mm de paso, para que el par USB y VBUS salgan hacia lados opuestos en L4). El oro duro pasa al inserto y los pads de la placa quedan en ENIG. **Base con el pod parado** en una ranura, con contactos de lámina que rozan, la ranura como llave y sin imanes en el pod; el orden de contacto (GND primero, DETECT último) se mantiene con el largo de las láminas (B-907). Reemplaza a "pads planos dorados en el pod con resortes pogo en la base, imanes polarizados" de "Conexión externa".
 4. **Placa de 50 × 70 mm** con esquinas de radio 5 mm, una muesca de radio 2,7 mm en cada esquina para el tornillo de cierre y tres tornillos M2 metalizados a GND; ya están en la placa de KiCad con las zonas de antena.
 
@@ -338,3 +338,33 @@ Decisión del usuario del 28/11/2026, al pensar la base de carga (B-907): el LED
 4. **Descartado:**
    - **Mover los pines al extremo de abajo** (para que el pod entre con la nuca para arriba). No entran sin mover el conector de la batería, el cargador y un tornillo. Quedarían pines y láminas de metal junto al despeje de la antena LoRa, en la punta más fina y con más sudor. Además pedía otro ruteo completo.
    - **Un LED por lugar en la base:** sigue siendo posible, pero no hace falta para ver el estado de cada pod.
+
+### 2026-11-30: celda de 30 × 40 mm, hueco de 6 mm y NTC en la placa
+
+Decisión del usuario del 30/11/2026, después de la revisión previa a producir (Codex y Fable). Reemplaza a la celda 503048 de la sesión de mecánica (punto 2) y a la "LiPo de 500–600 mAh con NTC" de la sección "Batería".
+
+1. **Por qué:** la 503048 llegaba hasta y = 62. Pisaba unos 3 mm del despeje de la antena LoRa (desde y = 59,05) y chocaba con la ficha de `J101` enchufada (de y = 60 a 63,8) en el modelo de la carcasa.
+2. **Celda de 30 × 40 mm**, de x = 12 a 42 y de y = 14 a 54. Queda 5 mm antes del despeje de la LoRa y de la ficha de `J101`.
+   - Preferida: **603040**, de 6 × 30 × 40 mm y unos 800 mAh.
+   - También entran la 503040 (unos 600 mAh) y la 423040 (unos 480 mAh), con 1 mm más de espuma.
+   - Capacidades de listas genéricas, **no verificadas** con un proveedor.
+3. **Hueco de 6 mm:** el piso interno de la carcasa baja de z = −7 a −8 (1 mm de despeje, celda de 6,2 mm como máximo y 0,8 mm de espuma). El pod suma 1 mm: queda en unos 20–22 mm.
+4. **NTC en la placa, en todos los pods:** `R101` pasa a ser un NTC de 10 kΩ B 3380 montado (Murata NCP15XH103F03RC) entre TS y GND. Queda en la cara de abajo, en (44; 52), al costado del hueco de la celda.
+   - **Una sola regla: el NTC va siempre en la placa y el pin 3 de `J101` nunca se cablea.** La celda es de 2 cables (BAT y GND). Si un proveedor solo tiene celdas de 3 cables, el cable del NTC queda fuera de la ficha.
+   - **Por qué no se mezcla** (hoja SLUSE99C, secciones 7.5 y 8.3.13; TS se polariza con 38 µA):
+     - Con dos NTC en paralelo, el cargador lee unos 5 kΩ a 25 °C (0,19 V) y **carga igual**. El corte por calor baja a unos 38 °C reales y el de frío a unos −13 °C: se pierde la protección contra el frío.
+     - Con TS abierto, el pin queda en unos 2,8 V. Con los valores típicos (V_TS_ENZ de 2,1 V) **el cargador desactiva el control de temperatura y carga sin ventana**. Solo marca `TS_OPEN_STAT`.
+   - **Lo que lo cubre:**
+     - El firmware lee `TS_OPEN_STAT` (STAT0) y, si está en 1, pone `CHARGE_DISABLE`.
+     - Lleva el umbral de frío (`TS_COLD`) a la opción de 5 °C.
+     - La prueba de fin de línea mide unos 10 kΩ entre TS y GND con la celda enchufada, y no 5 kΩ ni circuito abierto.
+   - **Qué mide:** el NTC de la placa mide el aire del hueco, no la celda.
+     - Del lado caliente, durante la carga lee algo más caliente que la celda y corta antes.
+     - Del lado frío no: un pod que llega de una cancha fría a una base en interiores calienta antes la placa y el aire que la celda, y podría empezar a cargar con la celda todavía bajo el límite. Por eso el umbral de frío de 5 °C. Como opción, el firmware puede esperar un rato antes de cargar si la última temperatura de la IMU o del barómetro fue menor que unos 10 °C.
+5. **Compra:**
+   - Prototipos: celdas de 2 cables de stock local, con el conector cambiado a mano por el JST GH.
+   - Serie: celda de un fabricante con UN38.3, IEC 62133 y MSDS, de 2 cables (o de 3 con el cable del NTC fuera de la ficha), comprada directo o a un importador local (pedido de cotización en [`cotizacion/consultas.md`](../hardware/cotizacion/consultas.md)).
+6. **Descartado:**
+   - **503045:** encaja justo, pero no se consigue en Argentina.
+   - **503048 con `J101` movido:** pedía otro ruteo y la celda seguía pisando el despeje de la LoRa.
+   - **Resistencia fija de 10 kΩ en TS en los pods que se usan:** el cargador quedaría sin ventana de temperatura. Queda solo para el banco sin celda, y ya no hace falta porque el NTC de la placa da 10 kΩ a 25 °C.

@@ -26,7 +26,7 @@ TECHO = 1.8                      # espesor de la cara de arriba y de la de abajo
 Z_TECHO = 10.5                   # cara interna de arriba sobre el patch (1,6 + 8,12 + 0,4 de tolerancia)
 Z_TECHO_BAJO = 6.0               # cara interna de arriba en el extremo de abajo (Ra-01SH: 4,8)
 Y_CUNA = (31.0, 62.0)            # tramo de y donde el techo baja de un valor al otro
-Z_PISO = -7.0                    # cara interna de abajo (1 de despeje + celda de 5,2 + 0,8 de espuma)
+Z_PISO = -8.0                    # cara interna de abajo (1 de despeje + celda de 6,2 como maximo + 0,8 de espuma)
 R_ESQ, R_ESQ_INT = 7.5, 5.5      # radio de las esquinas verticales (afuera, adentro); la placa lleva radio 5
 K_ARRIBA = (6.5, 2.6)            # redondeo del borde de arriba: en la nuca y en el extremo de abajo
 K_ABAJO, K_ABAJO_INT = 3.5, 1.5  # redondeo del borde de la cara del cuerpo
@@ -51,7 +51,7 @@ R_PILOTO, Z_PILOTO = 0.85, 6.6                  # agujero de 1,7 para tornillo a
 Z_BLOQUE = -2.5                   # 2,5 mm hasta la placa: alto de trabajo de los pogo CPG-03-SMT-TR (2,20 a 3,30)
 ISLA = (14.5, 35.5, 4.8, 9.2, 0.3)  # rebaje alrededor de los pines en la cara del cuerpo (x0, x1, y0, y1, prof.)
 
-CELDA = (12.0, 42.0, 14.0, 62.0)  # 503048: 5 x 30 x 48
+CELDA = (12.0, 42.0, 14.0, 54.0)  # 30 x 40: 603040 (6 mm), o 503040 / 423040 con 1 mm mas de espuma (30/11/2026)
 J_CELDA, H_GUIA = 0.4, 1.5
 
 PATCH_C, PATCH_HUECO = (25.0, 17.0), 26.2  # GVLB258.A de 25 x 25 +/- 0,4

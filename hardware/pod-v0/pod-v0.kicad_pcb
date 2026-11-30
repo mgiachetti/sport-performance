@@ -33759,7 +33759,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "LiPo 500–600 mAh"
+		(property "Value" "LiPo 30 × 40 mm (603040)"
 			(at 0 -3.9 180)
 			(layer "B.Fab")
 			(uuid "692e7f16-5603-46d3-aed6-112e4bd4be0a")
@@ -45259,7 +45259,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "NTC 10k"
 			(at 0 -1.17 180)
 			(layer "B.Fab")
 			(uuid "3ae46c2f-ae74-4078-95ed-bfd055e2bc39")
@@ -45310,7 +45310,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "0402WGF1002TCE"
+		(property "MPN" "NCP15XH103F03RC"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -45323,7 +45323,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C25744"
+		(property "LCSC" "C77131"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -45336,7 +45336,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Fabricante" "UNI-ROYAL"
+		(property "Fabricante" "Murata"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -45362,7 +45362,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Nota" "Arranque sin batería: 10 kΩ en TS para que no vea falla de temperatura"
+		(property "Nota" "NTC de la celda en la placa, en todos los pods: 10 kΩ B 3380, en la cara de abajo al costado del hueco de la celda. La celda es de 2 cables y el pin 3 de J101 nunca se cablea (ADR 0105, 30/11/2026)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -45378,7 +45378,7 @@
 		(path "/a8b027db-a638-4a19-8af7-d95ea6b80abd/9cc7b2a7-74de-5b9d-808c-be213152291e")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
-		(attr smd dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.153641 -0.38)
@@ -90936,6 +90936,51 @@
 		(uuid "f31b04c4-b90f-412d-b9cd-003f2fc3ab28")
 	)
 	(segment
+		(start 121.2 114.45)
+		(end 120.7 114.89)
+		(width 0.25)
+		(locked yes)
+		(layer "B.Cu")
+		(net "/usb_dock/DOCK_D_N")
+		(uuid "025d6341-9564-444f-8120-b8701aed9b3a")
+	)
+	(segment
+		(start 121.2 112.8)
+		(end 121.2 114.45)
+		(width 0.25)
+		(locked yes)
+		(layer "B.Cu")
+		(net "/usb_dock/DOCK_D_N")
+		(uuid "2a873962-4ed7-4c10-9bbb-33bb3bdde858")
+	)
+	(segment
+		(start 121.2 112.8)
+		(end 120.65 112.8)
+		(width 0.25)
+		(locked yes)
+		(layer "B.Cu")
+		(net "/usb_dock/DOCK_D_N")
+		(uuid "44498e52-cdf5-4c90-8a0d-5eac13b5f030")
+	)
+	(segment
+		(start 121.5 107.95)
+		(end 121.2 108.25)
+		(width 0.25)
+		(locked yes)
+		(layer "B.Cu")
+		(net "/usb_dock/DOCK_D_N")
+		(uuid "656a7c19-6f35-4a13-ae01-fc432c87ff5b")
+	)
+	(segment
+		(start 121.2 108.25)
+		(end 121.2 112.8)
+		(width 0.25)
+		(locked yes)
+		(layer "B.Cu")
+		(net "/usb_dock/DOCK_D_N")
+		(uuid "eb5a7bb6-ea6d-44b1-b977-2245835cebd1")
+	)
+	(segment
 		(start 139.15 109.2)
 		(end 139.9 108.45)
 		(width 0.15)
@@ -91142,51 +91187,6 @@
 		(layer "B.Cu")
 		(net "/power/VGNSS_SW")
 		(uuid "f1f07d61-fe36-4d41-951e-efff5ee95d46")
-	)
-	(segment
-		(start 121.2 114.45)
-		(end 120.7 114.89)
-		(width 0.25)
-		(locked yes)
-		(layer "B.Cu")
-		(net "/usb_dock/DOCK_D_N")
-		(uuid "025d6341-9564-444f-8120-b8701aed9b3a")
-	)
-	(segment
-		(start 121.2 112.8)
-		(end 121.2 114.45)
-		(width 0.25)
-		(locked yes)
-		(layer "B.Cu")
-		(net "/usb_dock/DOCK_D_N")
-		(uuid "2a873962-4ed7-4c10-9bbb-33bb3bdde858")
-	)
-	(segment
-		(start 121.2 112.8)
-		(end 120.65 112.8)
-		(width 0.25)
-		(locked yes)
-		(layer "B.Cu")
-		(net "/usb_dock/DOCK_D_N")
-		(uuid "44498e52-cdf5-4c90-8a0d-5eac13b5f030")
-	)
-	(segment
-		(start 121.5 107.95)
-		(end 121.2 108.25)
-		(width 0.25)
-		(locked yes)
-		(layer "B.Cu")
-		(net "/usb_dock/DOCK_D_N")
-		(uuid "656a7c19-6f35-4a13-ae01-fc432c87ff5b")
-	)
-	(segment
-		(start 121.2 108.25)
-		(end 121.2 112.8)
-		(width 0.25)
-		(locked yes)
-		(layer "B.Cu")
-		(net "/usb_dock/DOCK_D_N")
-		(uuid "eb5a7bb6-ea6d-44b1-b977-2245835cebd1")
 	)
 	(via
 		(at 107.9 128.199999)

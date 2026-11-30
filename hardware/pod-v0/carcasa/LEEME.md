@@ -28,10 +28,11 @@ Cada variante trae tres piezas:
 
 ## Medidas
 
-- Exterior: 55 × 75 mm. Espesor de 21,1 mm en la nuca y 16,6 mm en el extremo de abajo.
+- Exterior: 55 × 75 mm. Espesor de 22,1 mm en la nuca y 17,6 mm en el extremo de abajo (1 mm más desde el 30/11/2026, por el hueco de 6 mm de la celda).
 - Esquinas de radio 7,5 mm y bordes redondeados.
 - Pared mínima de 1,8 mm.
-- Las dos tapas suman unos 23,3 cm³: unos 24 g en PA12, unos 30 g en PETG y unos 25 g en ASA (estimado con relleno al 100 %).
+- Hueco de la celda de 30 × 40 mm y 6 mm (de x = 12 a 42 y de y = 14 a 54): entra la 603040, o una 503040 o 423040 con 1 mm más de espuma.
+- Las dos tapas suman unos 24,0 cm³: unos 25 g en PA12, unos 31 g en PETG y unos 26 g en ASA (estimado con relleno al 100 %).
 
 ## Imprimir en una impresora de filamento (FlashForge Adventurer 5M Pro)
 
@@ -70,7 +71,7 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 2. Pegar los 5 pines de contacto en el bloque de la tapa inferior, con la punta al ras de la cara de arriba del bloque.
 3. Pegar la guía de luz en la tapa superior, metiéndola desde adentro hasta que el collar apoye en la tapa (la cara queda 0,3 mm hundida en la ventana).
 4. Pegar la membrana en el rebaje de la ventilación y la espuma en el borde de la cámara del barómetro.
-5. Apoyar la celda con su espuma en la tapa inferior y enchufarla a la placa.
+5. Apoyar la celda con su espuma en la tapa inferior y enchufarla a la placa. La espuma es de 0,8 mm con la 603040 y de 1,8 mm con una celda de 5 mm (503040) o de 4,2 mm (423040, unos 2,6 mm).
 6. Atornillar la placa a los postes con los 3 tornillos M2 × 5.
 7. Cerrar con los 4 tornillos M2 × 12 desde la cara del cuerpo. Roscan 4 mm en la tapa superior.
 
@@ -78,7 +79,7 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 
 - 3 tornillos M2 × 5 y 3 insertos de bronce M2 para agujero de 3,2 mm, para la placa.
 - 4 tornillos M2 × 12 autorroscantes para plástico, de cabeza botón, para el cierre.
-- 5 pines de contacto con vástago de 1,5 mm y cabeza de 2,5 mm, a 3,5 mm de paso: la cabeza de 0,6 mm (la profundidad de su alojamiento) y un vástago de 5,4 mm debajo de la cabeza, del asiento (z = −7,9) a la cara de arriba del bloque (z = −2,5). Punta plana o con un chaflán chico.
+- 5 pines de contacto con vástago de 1,5 mm y cabeza de 2,5 mm, a 3,5 mm de paso: la cabeza de 0,6 mm (la profundidad de su alojamiento) y un vástago de 6,4 mm debajo de la cabeza, del asiento (z = −8,9) a la cara de arriba del bloque (z = −2,5). Era de 5,4 mm hasta el hueco de 6 mm de la celda (30/11/2026). Punta plana o con un chaflán chico.
 - 5 pogo pins en la placa (Same Sky CPG-03-SMT-TR, `J601` a `J605`): 2,5 mm de alto de trabajo, la mitad de su carrera (25–65 gf). La punta de cada pin tiene que quedar al ras de la cara de arriba del bloque, a 2,5 mm de la placa, con **+0,3 / −0,2 mm**: a 2,2 mm el pogo llega al tope y empuja la soldadura, y a 3,3 mm ya no hace fuerza. El émbolo tiene la punta redondeada y apoya en el vástago de Ø1,5: con la punta plana admite más de 0,5 mm de corrimiento.
 - Membrana adhesiva de ePTFE de 4 mm para la ventilación del barómetro.
 - Si los tornillos de acero desafinan las antenas, se pueden cambiar por tornillos M2 de nylon.

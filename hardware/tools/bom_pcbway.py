@@ -69,7 +69,6 @@ EXTRAS = [
     ("LQW15AN10NG00D", 2, "Kit de banco: L de entrada del LNA en alta ganancia"),
     ("LQW15AN12NG00D", 2, "Kit de banco: L de entrada del LNA en bajo consumo"),
     ("0402WGF374JTCE", 2, "Kit de banco: serie del atenuador de 6 dB con la Taoglas"),
-    ("NCP15XH103F03RC", 2, "Kit de banco: NTC de 10 kΩ para el TS sin la celda"),
     ("PESD5V0F1BL,315", 2, "Kit de banco: ESD de silicio de 0,4 pF para el nodo del U.FL"),
 ]
 
