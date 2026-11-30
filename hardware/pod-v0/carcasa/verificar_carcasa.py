@@ -36,7 +36,8 @@ comp={
  'DPS368 (sin montar)':(46.96,49.04,18.71,21.29,1.6,2.33),'LED302 (el LED, bajo la ventana)':(5.2,6.8,27.75,29.25,1.6,2.15),
  'driver del buzzer (Q304, D301, R319)':(40.15,47.85,32.5,36.7,1.6,2.7),'resortes inserto':(17,33,6,8,-2.5,0),
  'ESD de USB (abajo, TPD2E2U06 DRL)':(18.95,20.55,11.5,13.1,-0.6,0),'TVS, eFuse y divisores (abajo; sin el pad de prueba TP601, que es plano)':(33.6,40.7,3.8,12.6,-1.1,0),
- 'traductores, LDO y bias-T (abajo)':(0.4,11.9,11.0,47.3,-1.45,0),
+ 'traductores, LDO y bias-T (abajo; los SOT-23 terminan en x = 10,1)':(0.4,10.1,11.0,47.3,-1.45,0),'0402 al oeste de la celda (abajo)':(10.1,11.9,11.0,47.3,-0.45,0),
+ 'pin del patch cortado, su soldadura y el escudo (abajo)':(23.5,26.5,18.0,21.0,-0.7,0),
  'botón SW301 (abajo)':(43.35,49.45,26.2,34.8,-2.6,0),'reset SW101 (abajo, sin montar)':(43.25,49.35,54.2,62.8,-2.6,0),
  'C308 y Q101 (abajo, sin montar)':(43.2,49.15,46.15,54.2,-1.8,0),'C306 y C307 (abajo)':(46.7,49.7,47.0,50.0,-1.0,0),
  'grilla de 0402 (abajo, paradas)':(17.39,26.42,49.22,55.38,-0.4,0),'R501 (abajo)':(9.42,11.38,46.94,47.97,-0.4,0),
@@ -59,6 +60,7 @@ for n,(x0,x1,y0,y1,z0,z1) in comp.items():
 sueltas=[n for n in comp if n.startswith(('celda','ficha'))]
 for n1 in sueltas:
     a=comp[n1]
+    if n1.startswith('celda'): j=g.J_CELDA; a=(a[0]-j,a[1]+j,a[2]-j,a[3]+j,a[4],a[5])  # la celda se corre dentro de sus guias
     for n2,b in comp.items():
         if n2==n1 or b[5]>0 or (n2 in sueltas and n2<n1): continue
         dx=min(a[1],b[1])-max(a[0],b[0]); dy=min(a[3],b[3])-max(a[2],b[2]); dz=min(a[5],b[5])-max(a[4],b[4])

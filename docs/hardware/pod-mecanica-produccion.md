@@ -83,7 +83,7 @@ Una celda de hobby no sirve: sin informes, el courier no la acepta y la polarida
 
 - Informe **UN38.3** e **IEC 62133** de la celda, y hoja de seguridad (MSDS).
 - **PCM** (protección de la celda) incluido y verificado.
-- **NTC de 10 kΩ** en la celda, cableado al TS del BQ25180.
+- **NTC de 10 kΩ** en la celda, cableado al TS del BQ25180. **Desde el 30/11/2026 el NTC va en la placa (`R101`)**: la celda es de 2 cables y el pin 3 del conector no se cablea (ADR 0105).
 - **Conector con clave y polaridad definida** por escrito: el BAT del BQ25180 y el LC29H no se protegen contra tensión invertida.
 - Capacidad (603040, unos 800 mAh, desde el 30/11/2026), medidas y tolerancias para el hueco de hinchazón.
 

@@ -87,7 +87,7 @@ El relevamiento de partes, precios, regulación y RAMSAC, con sus fuentes, está
   - La **W25N04KV de 4 Gbit** entra en el mismo lugar con el mismo driver (16 sesiones, 9 con crudo) para una variante de más capacidad; cuesta unos US$ 6,78 más por placa a 100.
 - **Batería: LiPo de 500–600 mAh** (decisión del usuario; **desde el 30/11/2026, celda de 30 × 40 mm con la 603040 de unos 800 mAh como preferida y el NTC en la placa**, ver "Registro de decisiones"), protegida, de un proveedor con informe UN38.3 e IEC 62133, con NTC y conector con llave. Objetivo de 4–5 h de sesión. Cargador BQ25180 a 300–350 mA (es lineal, dentro de una carcasa cerrada) y medidor de carga MAX17048.
   - El consumo estimado era de unos 50–60 mA en actividad con la Taoglas: la rama del GNSS con el LNA de la antena son unos 42–48 mA, más el nRF52840, la IMU, la NAND y unos pocos mA de promedio de LoRa. Con el patch pasivo, el LNA de la placa toma 2,3 mA en modo estándar contra unos 18 mA del de la Taoglas: unos 15 mA menos (estimación, se mide en el banco).
-  - Con 500–600 mAh eso da unas 8–12 h: de 1,6 a 3 veces la sesión, con margen para frío y envejecimiento (se mide en el banco).
+  - Con 500–600 mAh eso da unas 8–12 h: de 1,6 a 3 veces la sesión, con margen para frío y envejecimiento (se mide en el banco). Con la 603040 de unos 800 mAh (30/11/2026), unas 13–23 h según la antena (`pod-v0.md`).
 - **Conexión externa: solo los contactos de la base** (decisión del usuario): pads planos dorados en el pod (VBUS, D+, D−, GND y DETECT; los resortes van en la base, que da VBUS solo con un pod asentado), con llave mecánica e imanes polarizados, switch de entrada con OVP y ESD de ±8 kV por contacto. Sin USB-C, la carcasa queda estanca y no hay dos fuentes de VBUS en paralelo.
 - **UWB opcional para deportes bajo techo** (Qorvo DW3110 o su sucesor QM33, canales 5 y 9):
   - La placa lleva **el lugar para el chip, su antena y su cristal**, sin montar en la tanda de 100. Montarlo después no obliga a rediseñar la placa **siempre que el lugar se haya probado**: algunos prototipos de B-909 lo llevan montado para validar el diseño de RF a 6,5–8 GHz.
@@ -349,13 +349,21 @@ Decisión del usuario del 30/11/2026, después de la revisión previa a producir
    - También entran la 503040 (unos 600 mAh) y la 423040 (unos 480 mAh), con 1 mm más de espuma.
    - Capacidades de listas genéricas, **no verificadas** con un proveedor.
 3. **Hueco de 6 mm:** el piso interno de la carcasa baja de z = −7 a −8 (1 mm de despeje, celda de 6,2 mm como máximo y 0,8 mm de espuma). El pod suma 1 mm: queda en unos 20–22 mm.
-4. **NTC en la placa:** `R101` pasa a ser un NTC de 10 kΩ B 3380 montado (Murata NCP15XH103F03RC) entre TS y GND. Queda en la cara de abajo, en (44; 52), al costado del hueco de la celda.
-   - Con eso sirven las celdas de **2 cables** (BAT y GND), que son las que hay en stock en Argentina. El pin 3 de `J101` queda libre.
-   - Si la celda trae su NTC (3 cables), `R101` va sin montar. Nunca los dos: en paralelo el cargador lee unos 5 kΩ ("caliente") y no carga. Una celda de 2 cables sin `R101` deja TS abierto ("frío") y tampoco carga. Las dos mezclas fallan sin cargar, y se ven en la prueba en la base.
-   - El NTC de la placa mide el aire del hueco. Va algo atrasado y, durante la carga, más caliente que la celda: corta antes, nunca después.
+4. **NTC en la placa, en todos los pods:** `R101` pasa a ser un NTC de 10 kΩ B 3380 montado (Murata NCP15XH103F03RC) entre TS y GND. Queda en la cara de abajo, en (44; 52), al costado del hueco de la celda.
+   - **Una sola regla: el NTC va siempre en la placa y el pin 3 de `J101` nunca se cablea.** La celda es de 2 cables (BAT y GND). Si un proveedor solo tiene celdas de 3 cables, el cable del NTC queda fuera de la ficha.
+   - **Por qué no se mezcla** (hoja SLUSE99C, secciones 7.5 y 8.3.13; TS se polariza con 38 µA):
+     - Con dos NTC en paralelo, el cargador lee unos 5 kΩ a 25 °C (0,19 V) y **carga igual**. El corte por calor baja a unos 38 °C reales y el de frío a unos −13 °C: se pierde la protección contra el frío.
+     - Con TS abierto, el pin queda en unos 2,8 V. Con los valores típicos (V_TS_ENZ de 2,1 V) **el cargador desactiva el control de temperatura y carga sin ventana**. Solo marca `TS_OPEN_STAT`.
+   - **Lo que lo cubre:**
+     - El firmware lee `TS_OPEN_STAT` (STAT0) y, si está en 1, pone `CHARGE_DISABLE`.
+     - Lleva el umbral de frío (`TS_COLD`) a la opción de 5 °C.
+     - La prueba de fin de línea mide unos 10 kΩ entre TS y GND con la celda enchufada, y no 5 kΩ ni circuito abierto.
+   - **Qué mide:** el NTC de la placa mide el aire del hueco, no la celda.
+     - Del lado caliente, durante la carga lee algo más caliente que la celda y corta antes.
+     - Del lado frío no: un pod que llega de una cancha fría a una base en interiores calienta antes la placa y el aire que la celda, y podría empezar a cargar con la celda todavía bajo el límite. Por eso el umbral de frío de 5 °C. Como opción, el firmware puede esperar un rato antes de cargar si la última temperatura de la IMU o del barómetro fue menor que unos 10 °C.
 5. **Compra:**
    - Prototipos: celdas de 2 cables de stock local, con el conector cambiado a mano por el JST GH.
-   - Serie: celda de un fabricante con UN38.3, IEC 62133 y MSDS, de 2 o 3 cables, comprada directo o a un importador local (pedido de cotización en [`cotizacion/consultas.md`](../hardware/cotizacion/consultas.md)).
+   - Serie: celda de un fabricante con UN38.3, IEC 62133 y MSDS, de 2 cables (o de 3 con el cable del NTC fuera de la ficha), comprada directo o a un importador local (pedido de cotización en [`cotizacion/consultas.md`](../hardware/cotizacion/consultas.md)).
 6. **Descartado:**
    - **503045:** encaja justo, pero no se consigue en Argentina.
    - **503048 con `J101` movido:** pedía otro ruteo y la celda seguía pisando el despeje de la LoRa.

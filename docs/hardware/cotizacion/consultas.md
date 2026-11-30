@@ -51,16 +51,11 @@ Raytac revisa el esquemático y el layout de las placas que usan sus módulos (q
 
 **A quién:** proveedores de celdas con informes (por ejemplo, fabricantes chinos de LiPo prismáticas con UN38.3 propio; el que se elija) y un importador local que traiga a pedido (por ejemplo Tecnoliveusa, de Río Cuarto, que tiene stock de celdas de 2 cables en Mercado Libre). Mandar el mismo texto a dos o tres.
 
-**Qué se pide (30/11/2026, ADR 0105):** celda de **30 × 40 mm**, con la **603040** (6 mm, unos 800 mAh) como preferida y la 503040 (5 mm, unos 600 mAh) como alternativa. Se aceptan dos variantes, que se cotizan por separado:
-
-- **3 cables**, con el NTC en la celda (preferida): `R101` de la placa va sin montar.
-- **2 cables** (BAT y GND): el NTC va en la placa (`R101`) y el pin 3 del conector queda libre.
-
-Entre dos ofertas que cumplen los requisitos gana la mejor en precio, plazo y entrega a Argentina; si empatan, la de 3 cables. **Un solo tipo de celda por lote**, y el pedido de armado dice si `R101` va montada.
+**Qué se pide (30/11/2026, ADR 0105):** celda de **30 × 40 mm**, con la **603040** (6 mm, unos 800 mAh) como preferida y la 503040 (5 mm, unos 600 mAh) como alternativa. **De 2 cables** (BAT y GND): el NTC va en la placa (`R101`, en todos los pods) y el pin 3 del conector nunca se cablea. Si el proveedor solo tiene celdas con NTC, se acepta con el cable del NTC fuera de la ficha (cortado y aislado). Dos NTC en paralelo, o una placa sin el suyo, dejan al cargador sin ventana de temperatura (ADR 0105, 30/11/2026). Entre dos ofertas que cumplen los requisitos gana la mejor en precio, plazo y entrega a Argentina.
 
 **Adjuntos:** dibujo con el hueco disponible en la carcasa (30,8 × 40,8 mm y 6,2 mm de espesor máximo, con el margen de hinchazón) y el conector con la polaridad marcada.
 
-> **Subject:** RFQ: 603040 (or 503040) protected LiPo with JST GH connector, 10 / 100 / 500 pcs
+> **Subject:** RFQ: 603040 (or 503040) protected 2-wire LiPo with JST GH connector, 10 / 100 / 500 pcs
 >
 > Hello,
 >
@@ -68,10 +63,11 @@ Entre dos ofertas que cumplen los requisitos gana la mejor en precio, plazo y en
 >
 > Requirements:
 > - Size 603040 (about 800 mAh) preferred, or 503040 (about 600 mAh). 3.7 V nominal, 4.2 V charge. Maximum envelope 30.5 × 40.5 × 6.2 mm (W × L × T) including the PCM and its tape; please state the nominal and maximum thickness and the mass.
-> - Charge at 300 mA (0.5 C or less for the cell you offer); discharge pulses of at least 0.5 A for 1 s at 0 °C down to 3.0 V; operating temperature −10 to 50 °C; please state the charge temperature window.
+> - Maximum standard charge current of at least 350 mA (we charge at 300–350 mA); discharge pulses of at least 0.5 A for 1 s at 0 °C down to 3.0 V; operating temperature −10 to 50 °C; please state the charge temperature window.
 > - Protection circuit (PCM) included: overcharge, over-discharge, over-current and short-circuit, with its thresholds and quiescent current. The over-current threshold must stay above 0.6 A.
-> - Two versions, quoted separately: (a) 3 wires with a 10 kΩ NTC (B 3380–3435 K) on the cell; (b) 2 wires without NTC.
-> - Connector JST GH 1.25 mm, 3 positions, housing GHR-03V-S with SSHL-002T-P0.2 contacts, wire length [50] mm. Pin 1 = BAT+, pin 2 = GND (BAT−), pin 3 = NTC (empty in version b). Please confirm the pin order in writing with a drawing: a reversed connector would damage our board.
+> - 2 wires (BAT+ and BAT−), no NTC: the thermistor is on our board. If your cell has an NTC wire, please leave it out of the connector (cut and insulated).
+> - Wires leave the cell from the PCM end (one of the 30 mm edges), at one corner, and are about 30 mm long from the cell edge to the connector (we confirm the length with the first samples).
+> - Connector JST GH 1.25 mm, 3 positions, housing GHR-03V-S with SSHL-002T-P0.2 contacts. Pin 1 = BAT+, pin 2 = GND (BAT−), pin 3 empty. Please confirm the pin order in writing with a drawing: a reversed connector would damage our board.
 > - Documents: UN38.3 test summary, IEC 62133-2 test report (or certificate), MSDS, and the cell datasheet with cycle life and self-discharge.
 > - Shipping to Argentina as dangerous goods (UN3480, at 30 % state of charge or less): please tell us how you ship samples and production lots, and whether you use a forwarder.
 >

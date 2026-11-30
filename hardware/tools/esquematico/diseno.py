@@ -34,8 +34,8 @@ power = Sheet("power", "Pod v0: power",
         C("1u", "VBUS"), C("10u", "SYS", footprint=C0603),
         C("4.7u", "BAT", note="BAT del cargador: 4,7 µF 10 V, unos 2 µF a 4,2 V contra el 1 µF mínimo (tabla 9-2)"),
         R("NTC 10k", "BAT_NTC", "GND", mpn="NCP15XH103F03RC", lcsc="C77131", manufacturer="Murata",
-          note="NTC de la celda en la placa (celdas de 2 cables, pin 3 de J101 libre): 10 kΩ B 3380, en la cara de abajo "
-               "al costado del hueco de la celda. Sin montar si la celda trae su NTC: nunca los dos"),
+          note="NTC de la celda en la placa, en todos los pods: 10 kΩ B 3380, en la cara de abajo al costado del hueco "
+               "de la celda. La celda es de 2 cables y el pin 3 de J101 nunca se cablea (ADR 0105, 30/11/2026)"),
         NMOS("MR_G", "BAT_NTC", dnp=True,
              note="Reset manual en TS/MR, sin montar: un diodo no sirve (V_TSMR de unos 90 mV); fuga baja frente al NTC"),
         R("100k", "MR_G", "GND", dnp=True, note="Pull-down del gate del reset manual"),
