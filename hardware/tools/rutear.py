@@ -373,7 +373,7 @@ def detect(r: Router) -> None:
 
 # ---------------------------------------------------------------------------------------------------- power
 def vbus(r: Router) -> None:
-    # From the spring (J601.1) to the TVS (D601), the input capacitor (C602) and the eFuse input (U602.5).
+    # From the spring (J605.1, J601.1 before the pogo pins of 29/11/2026) to the TVS (D601), the input capacitor (C602) and the eFuse input (U602.5).
     r.track("VBUS_PAD", "B", PWR, [(32.9, 7.0), (33.6, 7.0), "C602.1"])
     r.track("VBUS_PAD", "B", PWR, [(33.6, 7.0), (35.1, 5.5), "D601.1"])
     r.track("VBUS_PAD", "B", PWR, ["D601.1", (35.6, 6.1), (36.9, 6.1), (37.49, 6.7), "R607.1"])

@@ -183,7 +183,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 ### Contactos de la base
 
 - **Los pads en la placa no pueden quedar al ras de la carcasa.** La cara de abajo de la placa queda unos 8–9 mm adentro, detrás de la batería y la pared; la de arriba, unos 9–11 mm, por el alto del patch.
-- **Inserto en la tapa inferior:** cinco pines de oro duro sellados, unidos a la placa por cinco pogo pins SMD de 2,5 mm de alto de trabajo (Same Sky CPG-03-SMT-TR desde el 29/11/2026: 2,20 a 3,30 mm de rango, 1 A, 50 mΩ, 25–65 gf, 10.000 ciclos), soldados en la cara de abajo; cada uno apoya con su émbolo de Ø1,0 en la punta del vástago de Ø1,5 de su pin. El oro duro pasa al inserto y la placa queda en ENIG.
+- **Inserto en la tapa inferior:** cinco pines de oro duro sellados, unidos a la placa por cinco pogo pins SMD de 2,5 mm de alto de trabajo (Same Sky CPG-03-SMT-TR desde el 29/11/2026: 2,5 mm es la mitad de su carrera, con 2,20 de tope y 3,30 de altura libre; la punta de los pines a 2,5 +0,3/−0,2 mm de la placa; 1 A, 50 mΩ, 25–65 gf, 10.000 ciclos), soldados en la cara de abajo; cada uno apoya con su émbolo de Ø1,0 en la punta del vástago de Ø1,5 de su pin. El oro duro pasa al inserto y la placa queda en ENIG.
 - **Bajo el patch, en la franja de la nuca:** el plano de tierra lo tapa, así que no afecta ninguna antena, y es el punto más alto con el chaleco puesto, donde menos sudor junta.
 - **Base con el pod parado** en una ranura, con contactos de lámina que rozan. Veinte pods ocupan dos filas de diez y la forma de la ranura hace de llave, sin imanes en el pod.
 

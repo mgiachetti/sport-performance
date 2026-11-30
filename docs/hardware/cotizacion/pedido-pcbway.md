@@ -116,7 +116,7 @@ El relleno de las vías era el costo: unos US$ 360 en 10 placas y US$ 5,36 por p
 >
 > **Assembly (partial turnkey)**
 > - 5 boards assembled out of 10 bare boards; also please quote 10 and 100 assembled.
-> - Double-sided SMT: 146 parts and about 495 solder-paste pads per board (65 parts on top, 81 on the bottom), 61 unique parts. BOM attached (MPN, LCSC and DigiKey numbers). All 5 boards are assembled from the same bom-pod-v0.csv. Optionally, LC29HEAMD instead of LC29HAAMD in the same position. The LoRa antenna is a KYOCERA AVX M620720 ceramic chip (DigiKey 478-M620720CT-ND, not at LCSC), placed at the board edge in normal reflow; we can ship it to you. The five pogo pins of the dock contacts (Same Sky CPG-03-SMT-TR, J601 to J605, bottom side) are also DigiKey parts (2223-CPG-03-SMT-TR-ND): normal reflow, and please remove their pick-up caps after reflow.
+> - Double-sided SMT: 146 parts and about 495 solder-paste pads per board (65 parts on top, 81 on the bottom), 61 unique parts. BOM attached (MPN, LCSC and DigiKey numbers). All 5 boards are assembled from the same bom-pod-v0.csv. Optionally, LC29HEAMD instead of LC29HAAMD in the same position. The LoRa antenna is a KYOCERA AVX M620720 ceramic chip (DigiKey 478-M620720CT-ND, not at LCSC), placed at the board edge in normal reflow; we can ship it to you. The five pogo pins of the dock contacts (Same Sky CPG-03-SMT-TR, J601 to J605, bottom side) are also DigiKey parts (2223-CPG-03-SMT-TRCT-ND): normal reflow, and please remove their pick-up caps after the last reflow.
 > - Fine pitch: 0.4 mm DSBGA (TI BQ25180YBGR), 0.4 mm TSNP-6 (Infineon BGA525N6), 1.4 × 1.1 mm SAW filters, LGA sensors (ST LSM6DSV32XTR, Bosch BMP581), WSON with exposed pad, modules with bottom pads (u-blox BMD-340 68 pads of 0.5 mm, Quectel LC29H, castellated Ai-Thinker Ra-01SH). We would like X-ray inspection of the BGA/LGA/module joints. The paste layer assumes a 0.10 mm stencil (the 0.4 mm DSBGA, U101, has 0.25 mm square apertures from TI's land pattern); please advise if you prefer another thickness or a step stencil.
 > - After reflow: one through-hole ceramic patch antenna (Taoglas GVLB258.A, 25 × 25 mm, single pin) hand-soldered from the bottom. It must not go through reflow. We can ship it to you, or you can buy it at DigiKey (931-GVLB258.A-ND).
 > - No-clean flux; please do not wash the board (the barometer has a vent hole). Please bake moisture-sensitive parts (modules, LGA, DSBGA) per their MSL before reflow.
@@ -147,7 +147,7 @@ JLCPCB publica sus apilados y tarifas, así que sirve de referencia de precio. *
 >
 > Hello JLCPCB team,
 >
-> Before ordering a 6-layer 1.6 mm board (about 50 × 70 mm, one of your 6-layer impedance stack-ups, ENIG, impedance control for 50 Ω CPWG and a 90 Ω pair) with Standard PCBA (5 / 10 / 100 boards, 141 parts and about 490 pads per board, on both sides), could you confirm:
+> Before ordering a 6-layer 1.6 mm board (about 50 × 70 mm, one of your 6-layer impedance stack-ups, ENIG, impedance control for 50 Ω CPWG and a 90 Ω pair) with Standard PCBA (5 / 10 / 100 boards, 146 parts and about 495 pads per board, on both sides), could you confirm:
 > 1. That 4 open thermal vias (0.2 mm drill) in the exposed pad of a WSON-10 are fine without filling; there is no other via in a pad.
 > 2. That Standard PCBA assembles 0.4 mm-pitch DSBGA (TI YBG and YFP packages) and a 0.4 mm TSNP-6, with X-ray.
 > 3. Hand soldering of one through-hole antenna pin after reflow, with the part supplied through Global Sourcing (DigiKey 931-GVLB258.A-ND).
