@@ -229,7 +229,11 @@ C601,40.15,7.9,90,B,no,
 C602,34.4,9.0,270,B,no,
 D601,36.5,5.0,0,B,no,TVS de VBUS
 D602,28.5,9.8,270,B,no,
-J601,25,7,0,B,sí,Resortes D+ D- GND DETECT VBUS
+J601,18,7,0,B,sí,resorte D+ (pogo CPG-03-SMT-TR)
+J602,21.5,7,0,B,sí,resorte D-
+J603,25,7,0,B,sí,resorte GND
+J604,28.5,7,0,B,sí,resorte DETECT
+J605,32,7,0,B,sí,resorte VBUS
 R601,30.3,9.45,0,B,no,
 R602,37.5,12.1,0,B,no,
 R603,39.6,12.1,0,B,no,

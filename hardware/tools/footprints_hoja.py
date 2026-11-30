@@ -279,34 +279,26 @@ def ybg0008() -> Footprint:
         model="DSBGA-8_L1.6-W0.9-H0.5-R2-C4-P0.40-BL.wrl")
 
 
-# Landing pads of the contact insert's springs: our own design (B-909), see
-# docs/hardware/pod-v0-ubicacion-y-carcasa.md (section 6) and ADR 0105 (14/11/2026). Since 14/11/2026 the
-# five hard-gold pins are sealed in an insert of the bottom lid, and internal springs soldered on these pads
-# (bottom side of the board, footprint flipped) close the gap to the board. Ø2.0 mm on a 3.5 mm pitch at
-# board x = 18 to 32, y = 7. Physical order, left to right seen from the patch side: D+, D-, GND, DETECT,
-# VBUS, so on L4 (no signal vias inside GNSS_ANTENA) the data pair leaves to the left (BMD-340) and VBUS to
-# the right (eFuse) without crossing. On B.Cu the left-right order depends on the flip: with KiCad's default
-# flip (top/bottom mirror) and rotation 0, D+ stays at x = 18; check it against the Fab labels. ENIG: the hard gold moved to the insert. The dock's leaf contacts keep
-# the make order GND first, DETECT last.
-# TODO (B-909): no spring contact is chosen yet, so the pads carry no paste and the footprint is out of the
-# BOM and the pick and place (Pads_Base is NO_PART in bom_pcbway.py): the assembler places nothing here.
-# Choosing the spring sets Z_BLOQUE in generar_carcasa.py (free length and working height), redraws this
-# land pattern from its sheet (with paste) and adds it x5 to the bottom-side BOM.
-def dock_pads() -> Footprint:
-    order = [("2", "D+"), ("3", "D-"), ("4", "GND"), ("5", "DET"), ("1", "VBUS")]
-    pads = [Pad(num, "circle", -7 + 3.5 * i, 0, 2.0, 2.0, ("F.Cu", "F.Mask")) for i, (num, _) in enumerate(order)]
+# Spring contacts of the contact insert (B-909): five Same Sky CPG-03-SMT-TR pogo pins (J601 to J605) on the
+# bottom side, one per signal, chosen on 29/11/2026. Since 14/11/2026 the five hard-gold pins are sealed in an
+# insert of the bottom lid (ADR 0105); each pogo presses on the inner end of one of them. Data sheet rev. 1.02
+# (01/05/2026), "Mechanical drawing" (p.2): flange Ø2.00, body Ø1.50 and 2.00 high, plunger Ø1.00, free height
+# 3.30, working height 2.50 (2.20 at full compression), recommended pad Ø2.20 (DigiKey lists Ø2.00). Pad Ø2.10 here:
+# 0.05 mm of fillet around the Ø2.00 flange, and 0.2 mm to the SYS track that runs between J602 and J603 on L6
+# (with Ø2.20 it was 0.16 mm, and the GND vias beside it leave no room to move it). No stencil data in the
+# sheet: paste equal to the pad. They come with a pick-up cap (Ø1.90 x 4.40, p.2), removed after reflow. 1 A, 50 mΩ
+# at working height, 25-65 gf at mid stroke, 10,000 cycles, 10 µin gold. Placed at board x = 18 to 32 (3.5 mm
+# pitch), y = 7, left to right seen from the patch side: D+, D-, GND, DETECT, VBUS (docs/hardware/
+# pod-v0-ubicacion-y-carcasa.md, section 6). The dock's leaf contacts keep the make order GND first, DETECT last.
+def cpg03() -> Footprint:
     return Footprint(
-        "Pod_Insert_Springs_5P_D2.0mm_P3.5mm",
-        "Diseño propio (B-909): pads de los 5 resortes internos del inserto de contactos de la tapa inferior "
-        "(D+, D-, GND, DETECT, VBUS de izquierda a derecha vistos desde el patch; va en la cara de abajo). "
-        "ENIG: el oro duro está en los pines del inserto. Sin pasta ni BOM hasta elegir el resorte: entonces se redibuja "
-        "desde su hoja, con pasta, y se suma x5 a la BOM de la cara de abajo",
-        "inserto resortes contactos base pod", pads, (8.25, 1.25), (8.5, 1.5), (-9.0, 0),
-        attr="exclude_from_pos_files exclude_from_bom",
-        fab_texts=[(label, -7 + 3.5 * i, 1.6, 0.4) for i, (_, label) in enumerate(order)],
-        comments=[("text", "Bloque del inserto en la tapa: x de 15 a 35, y de 3,5 a 10,5 (placa)", 0, -2.6),
-                  ("text", "Láminas de la base: GND la más larga, DETECT la más corta", 0, 3.0),
-                  ("text", "Abajo, volteo por defecto (arriba/abajo) y rotación 0: D+ en x = 18; confirmar con la etiqueta de Fab", 0, 3.8)])
+        "SameSky_CPG-03-SMT-TR_Pogo_D2.1mm",
+        "Pogo pin SMD Same Sky CPG-03-SMT-TR (ex CUI), dibujado desde su hoja rev. 1.02 p.2: pad redondo de 2,10 (la hoja pide 2,20 y DigiKey 2,00), "
+        "brida de 2,00, cuerpo de 1,50, altura libre 3,30 y de trabajo 2,50. Trae una tapa de pick and place que se "
+        "saca después del reflujo. Verificar",
+        "pogo pin CPG-03-SMT-TR Same Sky resorte contacto base", [Pad("1", "circle", 0, 0, 2.1, 2.1)],
+        (1.0, 1.0), (1.25, 1.25), None,
+        comments=[("circle", 0, 0, 0.75), ("text", "Cuerpo Ø1,5; émbolo Ø1,0", 0, 1.8)])
 
 
 # Quectel LC29H (AA, EA and the rest of the series), LCC-24, 12.2 x 16.0 mm (H2.7 mm in Quectel's part).
@@ -516,7 +508,7 @@ def m620720() -> Footprint:
                   ("text", "Sin metal en ninguna capa (TDS-ANT-0048 p.5, leído de la imagen)", fx(6.9), fy(9.0))])
 
 
-FOOTPRINTS = [bmd340, rpw0010a, dsk0010a, ybg0008, dock_pads, lc29h, dwm3000, adxl372, b8389, bga525n6, gvlb258, m620720]
+FOOTPRINTS = [bmd340, rpw0010a, dsk0010a, ybg0008, cpg03, lc29h, dwm3000, adxl372, b8389, bga525n6, gvlb258, m620720]
 
 
 def main() -> int:

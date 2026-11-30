@@ -67,7 +67,7 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 ## Armado
 
 1. Colocar con calor los 3 insertos de bronce en los postes de la tapa inferior.
-2. Pegar los 5 pines de contacto en el bloque de la tapa inferior.
+2. Pegar los 5 pines de contacto en el bloque de la tapa inferior, con la punta al ras de la cara de arriba del bloque.
 3. Pegar la guía de luz en la tapa superior, metiéndola desde adentro hasta que el collar apoye en la tapa (la cara queda 0,3 mm hundida en la ventana).
 4. Pegar la membrana en el rebaje de la ventilación y la espuma en el borde de la cámara del barómetro.
 5. Apoyar la celda con su espuma en la tapa inferior y enchufarla a la placa.
@@ -78,8 +78,8 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 
 - 3 tornillos M2 × 5 y 3 insertos de bronce M2 para agujero de 3,2 mm, para la placa.
 - 4 tornillos M2 × 12 autorroscantes para plástico, de cabeza botón, para el cierre.
-- 5 pines de contacto con vástago de 1,5 mm y cabeza de 2,5 mm, a 3,5 mm de paso.
-- 5 contactos de resorte en la placa, de unos 2,5 mm de alto de trabajo.
+- 5 pines de contacto con vástago de 1,5 mm y cabeza de 2,5 mm, a 3,5 mm de paso: la cabeza de 0,6 mm (la profundidad de su alojamiento) y un vástago de 5,4 mm debajo de la cabeza, del asiento (z = −7,9) a la cara de arriba del bloque (z = −2,5). Punta plana o con un chaflán chico.
+- 5 pogo pins en la placa (Same Sky CPG-03-SMT-TR, `J601` a `J605`): 2,5 mm de alto de trabajo, la mitad de su carrera (25–65 gf). La punta de cada pin tiene que quedar al ras de la cara de arriba del bloque, a 2,5 mm de la placa, con **+0,3 / −0,2 mm**: a 2,2 mm el pogo llega al tope y empuja la soldadura, y a 3,3 mm ya no hace fuerza. El émbolo tiene la punta redondeada y apoya en el vástago de Ø1,5: con la punta plana admite más de 0,5 mm de corrimiento.
 - Membrana adhesiva de ePTFE de 4 mm para la ventilación del barómetro.
 - Si los tornillos de acero desafinan las antenas, se pueden cambiar por tornillos M2 de nylon.
 

@@ -346,8 +346,8 @@ def ic_symbols() -> list:
                    description="Conector de batería con llave: BAT, GND, NTC"))
     s.append(block("Conn_01x04_MP", "J", [], [("1", "1", PAS), ("2", "2", PAS), ("3", "3", PAS), ("4", "4", PAS), ("MP", "MP", PAS)],
                    description="Conector de 4 pines con pads de montaje"))
-    s.append(block("Pads_Base", "J", [], [("1", "VBUS", PAS), ("2", "D+", PAS), ("3", "D-", PAS), ("4", "GND", PAS), ("5", "DETECT", PAS)],
-                   description="5 pads planos dorados con llave hacia la base (resortes pogo en la base)"))
+    s.append(block("Pogo", "J", [], [("1", "1", PAS)], min_half_width=2.54,
+                   description="Pogo pin SMD de un contacto (resorte del inserto de contactos de la base)"))
     s.append(block("TC2030-NL", "J", [], [("1", "VCC", PAS), ("2", "SWDIO", PAS), ("3", "~{RESET}", PAS), ("4", "SWCLK", PAS), ("5", "GND", PAS), ("6", "SWO", PAS)],
                    description="Tag-Connect TC2030-NL, pinout SWD de ARM"))
     return s

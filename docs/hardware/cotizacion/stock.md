@@ -82,6 +82,7 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `B39162B8389P810` | FL201, FL202 | 210 | ✓ OK | 218 | 7.710 | 218 | — | DigiKey 8 semanas | — | Ninguna en el mismo footprint con L1 + L5 (las B39162 de 1109 y 1411 en stock son solo L1) |
 | `SM03B-GHS-TB(LF)(SN)` | J101 | 105 | ✓ OK | 25.545 | 0 | — | — | — | — | — |
 | `U.FL-R-SMT-1(10)` | J202 | 105 | ✓ OK | 17.470 | 332.838 | — | — | — | — | — |
+| `CPG-03-SMT-TR` | J601, J602, J603, J604, J605 | 525 | ✓ OK | — | 21.121 | — | — | Fábrica 6 semanas | — | Mill-Max 0965-0-15-20-80-14-11-0 (2,24 mm de alto de trabajo, con la carcasa ajustada) |
 | `DFE201612E-2R2M=P2` | L101 | 115 | ✓ OK | 12.480 | — | — | — | — | `DFE201610E-2R2M=P2` | — |
 | `LQW15AN5N1C00D` | L202, L203, L205, L206 | 430 | ✓ OK | 8.280 | 60.810 | — | — | DigiKey 25 semanas | — | — |
 | `LQW15AN11NG00D` | L204 | 115 | ✓ OK | 40.680 | 0 | — | — | — | — | — |
