@@ -243,7 +243,7 @@ OK = {
         ("BZ301", 149.4, 135, "F", PAD, (0.5, 0.5)),  # the buzzer's mechanical pad 0.2 mm from the edge
         ("U205", 145, 150, "F", LNA_PAD, (0.5, 0.5)),  # the LNA: RF track 0.11 mm from its control pad
         ("U301", 145, 118, "F", (("1", 1.2, 1.2, 0.3, 0.3, None),), (1.5, 1.5)),  # the BMD-340's courtyard
-        ("U101", 125, 135, "F", U101_BALLS(0.2), (0.5, 0.5)),  # the charger: two POWER_DOCK balls 0.17 mm apart
+        ("U101", 125, 135, "F", U101_BALLS(0.2), (0.5, 0.5)),  # the charger: SYS (POWER_DOCK, 0.2 mm) and VREG balls 0.17 mm apart
     ],
     "antenna": True,
 }

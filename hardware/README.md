@@ -82,7 +82,7 @@ $K python3 hardware/tools/ubicar.py $P               # DNP y campos desde el esq
 - **Valores**: `R605` 105 kΩ (OVLO de 5,47 V), `C103` 4,7 µF, y 470 Ω en el verde y el azul del LED (`R314`, `R315`, y `R311`, `R312` sin montar).
 - **Fiduciales abajo**: `FID304` a `FID306` en (8; 3), (45,5; 14,5) y (20,5; 67,5).
 
-`LORA_MOSI` y `NAND_CS` se levantaron (pisaban los lugares nuevos) y cerró `retocar --radio 0.75`; con 0,5, 1,0, 1,25 y 1,5 mm y `reparar --margen 0.4` quedaban entre 3 y 7 conexiones.
+`LORA_MOSI` y `NAND_CS` se levantaron (pisaban los lugares nuevos) y cerró `retocar --radio 0.75`, que de paso volvió a rutear unas 14 redes lentas más (entre ellas LORA_DIO1, LORA_NRST, LORA_RXEN, VBAT_ADC, BAT_NTC, NAND_SW_ON, NAND_WP, NAND_EN, GNSS_RX, I2C_SDA, IMU_INT1, UWB_CS y UWB_RST): el resto de la placa no quedó igual que antes, aunque el DRC (con las reglas de RF y GNSS_SENSITIVE) da limpio y el largo total pasó de 4,79 a 4,82 m. Con 0,5, 1,0, 1,25 y 1,5 mm y `reparar --margen 0.4` quedaban entre 3 y 7 conexiones.
 
 Una corrida desde cero ya trae las dos cosas en `criticas`, pero no da la misma placa: el router depende del camino, y con la misma entrada cada vuelta sale igual, pero un cambio chico lleva a otra placa.
 
