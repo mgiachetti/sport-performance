@@ -103,12 +103,13 @@ MOVES = {
     # and pad 2 faces LX2 (pin 7), 0.65 mm from the pins (courtyard against courtyard).
     "L101": (22.9, 62.0, 270, "inductor del buck-boost al lado de LX1/LX2 (hoja del TPS63900, layout)"),
     "C105": (22.4, 59.65, 0, "capacitor de entrada pegado a VIN (pin 10), con el SYS hacia el pin"),
-    "C106": (20.1, 64.35, 180, "capacitor de salida pegado a VOUT (pin 6) y al pad expuesto"),
+    "C106": (19.75, 64.6, 180, "capacitor de salida pegado a VOUT (pin 6) y al pad expuesto (0805 desde el 29/11/2026)"),
     # BQ25180 (DSBGA, 0.4 mm): the four balls of each row escape straight out of their row. SYS (B2) leaves to the
     # north, so its capacitor goes north; BAT (C2) and GND (D2) leave to the north and east, so C103 turns with
     # its GND pad facing D2.
     "C102": (15.65, 63.0, 0, "capacitor de SYS del cargador al norte, donde sale la bola B2"),
-    "C103": (16.6, 65.0, 90, "capacitor de BAT del cargador girado: su pad de GND frente a la bola D2"),
+    "C103": (16.8, 65.7, 180, "capacitor de BAT del cargador horizontal: BAT sobre la pista de BAT, GND al relleno de D2 "
+                               "(29/11/2026; antes vertical en (16,6; 65,0))"),
     # TPS63900: the pull-downs of CFG1 to CFG3 sat in a column on the bottom side right under the only free copper of
     # L1 next to the pins (walled in by SYS, C102, BAT and the pins): no via fitted between their pads (0.48 mm), and
     # two of the three nets were left open run after run (26/11/2026). R105 (CFG1) goes west, standing, next to the
@@ -402,6 +403,14 @@ def charger_and_buck(r: Router) -> None:
     r.track("BAT", "F", 0.18, ["U101.C2", (15.2, 64.0), (15.45, 63.85)])
     r.track("BAT", "F", 0.3, [(15.45, 63.85), (17.3, 63.85), (17.3, 65.48), "C103.1"])
     r.track("GND", "F", 0.18, ["U101.D2", (16.3, 64.8)])
+    # Heat (review of 29/11/2026): two GND vias inside the BAT loop, east of the connector's mounting pad on the bottom
+    # side, and C103 horizontal with its GND pad on them; the board also has a GND zone of its own there
+    # (``GND_BQ25180``, L1, thermal connection, priority 50).
+    for y in (64.45, 64.95):
+        r.via("GND", (16.6, y))
+    r.track("GND", "F", 0.25, [(16.3, 64.8), (16.6, 64.45)])
+    r.track("GND", "F", 0.25, [(16.3, 64.8), (16.6, 64.95)])
+    r.track("GND", "F", 0.3, [(16.6, 64.95), "C103.2"])
     # BAT from the cell (J101.1, bottom) to the charger: L4 east of the connector and a via next to C103.
     r.track("BAT", "F", PWR, [(17.3, 65.48), (17.3, 66.4)])
     r.via("BAT", (17.3, 66.4), VIA_PWR)

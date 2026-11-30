@@ -59,6 +59,8 @@ C0402 = lambda a, b: (("1", -0.51, 0, 0.54, 0.64, a), ("2", 0.51, 0, 0.54, 0.64,
 C0402_CRT = (0.93, 0.47)
 # A control pad of the LNA (U205, BGA525N6: 0.25 mm pads at 0.4 mm), at (145; 150) in both probes.
 LNA_PAD = (("4", 0, 0, 0.25, 0.25, "/gnss_rf/GNSS_LNA_CTRL2"),)
+# Two balls of the charger (U101, BQ25180: Ø0.23 at 0.4 mm), SYS and VREG, at +/-dx.
+U101_BALLS = lambda dx: (("B2", -dx, 0, 0.23, 0.23, "SYS"), ("C2", dx, 0, 0.23, 0.23, "VREG"))  # noqa: E731
 # The chip antenna from the pod library, as placed on the pod: (ref, file, x, y, rotation, {pad: net}).
 ANTENNA = ("AE301", Path(__file__).resolve().parents[1] / "lib" / "pod.pretty" / "KyoceraAVX_M620720_6.0x2.0mm.kicad_mod",
            138.6, 168.65, 180, {"1": "/mcu_radio/LORA_FEED", "3": "/mcu_radio/LORA_ANT_TUNE"})
@@ -125,6 +127,7 @@ BAD = {
         ("BZ301", 149.5, 135, "F", PAD, (0.5, 0.5)),  # the buzzer's exception is 0.2 mm, not less (0.1 mm here)
         ("U205", 145, 150, "F", LNA_PAD, (0.5, 0.5)),  # an RF track 0.03 mm from a control pad of the LNA
         ("U301", 145, 118, "F", (("1", 1.2, 1.2, 0.3, 0.3, None),), (1.5, 1.5)),  # the BMD-340's courtyard: GNSS_SENSITIVE at 0.15 mm inside it
+        ("U101", 125, 135, "F", U101_BALLS(0.165), (0.5, 0.5)),  # the charger's balls 0.10 mm apart (its exception is 0.15 mm)
     ],
     "graphics": [("F.Cu", 129, 167.5, 131, 167.5)],  # copper drawing inside LORA_ANTENA
 }
@@ -153,6 +156,7 @@ EXPECTED = [
     "RF_50: entrada y salida del LNA",
     "RF_50: alrededor del LNA",
     "GNSS_SENSITIVE: escape del BMD-340",
+    "U101: bolas de 0,4 mm",
 ]
 # The GNSS_ANT_PATCH exception covers L6 and its via only: the inner-layer rule must still flag it.
 PATCH_INNER = ("RF_50: solo en L1 (internas)", "GNSS_ANT_PATCH")
@@ -239,6 +243,7 @@ OK = {
         ("BZ301", 149.4, 135, "F", PAD, (0.5, 0.5)),  # the buzzer's mechanical pad 0.2 mm from the edge
         ("U205", 145, 150, "F", LNA_PAD, (0.5, 0.5)),  # the LNA: RF track 0.11 mm from its control pad
         ("U301", 145, 118, "F", (("1", 1.2, 1.2, 0.3, 0.3, None),), (1.5, 1.5)),  # the BMD-340's courtyard
+        ("U101", 125, 135, "F", U101_BALLS(0.2), (0.5, 0.5)),  # the charger: two POWER_DOCK balls 0.17 mm apart
     ],
     "antenna": True,
 }

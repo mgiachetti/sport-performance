@@ -18,7 +18,7 @@ Value "DNP" (tuning places with no value yet) has no part on purpose.
 
 from __future__ import annotations
 
-from modelo import C0402, C0603, C1206, L0402, R0402, R0805
+from modelo import C0402, C0603, C0805, C1206, L0402, R0402, R0805
 
 UR = "UNI-ROYAL"
 SAM = "Samsung Electro-Mechanics"
@@ -30,6 +30,7 @@ PASIVOS = {
     ("R", "0", R0402): ("0402WGF0000TCE", UR, "C17168"),
     ("R", "22", R0402): ("0402WGF220JTCE", UR, "C25092"),
     ("R", "150", R0402): ("0402WGF1500TCE", UR, "C25082"),
+    ("R", "470", R0402): ("0402WGF4700TCE", UR, "C25117"),
     ("R", "1k", R0402): ("0402WGF1001TCE", UR, "C11702"),
     ("R", "3.32k 1%", R0402): ("0402WGF3321TCE", UR, "C60075"),
     ("R", "4.7k", R0402): ("0402WGF4701TCE", UR, "C25900"),
@@ -39,6 +40,7 @@ PASIVOS = {
     ("R", "47k", R0402): ("0402WGF4702TCE", UR, "C25792"),
     ("R", "100k", R0402): ("0402WGF1003TCE", UR, "C25741"),
     ("R", "100k 1%", R0402): ("0402WGF1003TCE", UR, "C25741"),
+    ("R", "105k 1%", R0402): ("0402WGF1053TCE", UR, "C25742"),
     ("R", "162k 1%", R0402): ("0402WGF1623TCE", UR, "C54068"),
     ("R", "374k 1%", R0402): ("0402WGF3743TCE", UR, "C25781"),
     ("R", "390k", R0402): ("0402WGF3903TCE", UR, "C25782"),
@@ -54,9 +56,11 @@ PASIVOS = {
     ("C", "100n", C0402): ("CL05B104KO5NNNC", SAM, "C1525"),
     ("C", "1u", C0402): ("CL05A105KA5NQNC", SAM, "C52923"),
     ("C", "1u 25V", C0603): ("CL10A105KA8NNNC", SAM, "C5673"),
+    ("C", "4.7u", C0402): ("CL05A475MP5NRNC", SAM, "C23733"),
     ("C", "4.7u", C0603): ("CL10A475KO8NNNC", SAM, "C19666"),
     ("C", "10u", C0603): ("CL10A106KP8NNNC", SAM, "C19702"),
     ("C", "22u", C0603): ("CL10A226MQ8NRNC", SAM, "C59461"),
+    ("C", "22u 10V", C0805): ("CL21A226MPQNNNE", SAM, "C29277"),
     ("C", "47u", C1206): ("CL31A476MQHNNNE", SAM, "C68361"),
     # Inductors
     ("L", "5.1n", L0402): ("LQW15AN5N1C00D", MUR, "C113117"),

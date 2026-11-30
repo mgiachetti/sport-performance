@@ -8,8 +8,8 @@ Todo lo que PCBWay necesita para cotizar la placa y el armado, las preguntas que
 
 | Archivo | Qué es | Estado |
 |---|---|---|
-| [`bom-pod-v0.csv`](bom-pod-v0.csv) | Lista de armado en las columnas de PCBWay (línea, designadores, cantidad, fabricante, MPN, número de distribuidor, descripción, encapsulado, SMT o THT, instrucciones), con LCSC, DigiKey, la marca de lo que mandamos nosotros y la **alternativa aprobada** de cada fila que la tiene (`Approved Alternate`, de [`stock.md`](stock.md)). 57 filas, 141 componentes | Listo. Las columnas siguen la página de requisitos de armado de PCBWay; que coincidan con su planilla de ejemplo (`Sample_BOM_PCBWay.xlsx`) está **no verificado**: si la piden, se pasan las mismas columnas a esa planilla |
-| [`bom-pod-v0-sin-montar.csv`](bom-pod-v0-sin-montar.csv) | Los 26 lugares sin montar (69 componentes): no se arman, pero el armador los ve en el pick and place | Listo |
+| [`bom-pod-v0.csv`](bom-pod-v0.csv) | Lista de armado en las columnas de PCBWay (línea, designadores, cantidad, fabricante, MPN, número de distribuidor, descripción, encapsulado, SMT o THT, instrucciones), con LCSC, DigiKey, la marca de lo que mandamos nosotros y la **alternativa aprobada** de cada fila que la tiene (`Approved Alternate`, de [`stock.md`](stock.md)). 60 filas, 141 componentes | Listo. Las columnas siguen la página de requisitos de armado de PCBWay; que coincidan con su planilla de ejemplo (`Sample_BOM_PCBWay.xlsx`) está **no verificado**: si la piden, se pasan las mismas columnas a esa planilla |
+| [`bom-pod-v0-sin-montar.csv`](bom-pod-v0-sin-montar.csv) | Los 25 lugares sin montar (64 componentes): no se arman, pero el armador los ve en el pick and place | Listo |
 | [`bom-pod-v0-extras.csv`](bom-pod-v0-extras.csv) | Lo que se compra y no se suelda (Taoglas de rescate, kit de banco con la FPC de LoRa para el A/B) | Listo; no va a PCBWay |
 | `pod-v0-pcbway.zip`: Gerbers de las 6 capas (con el job file X2), taladros Excellon (PTH y NPTH aparte) con sus mapas, netlist IPC-D-356 para la prueba eléctrica, pick and place (CSV en mm, las dos caras, sin los DNP, origen en la esquina de abajo a la izquierda), las dos listas, el PDF del esquemático y `LEEME-PCBWAY.txt` | `python3 hardware/tools/fabricacion.py` en la imagen de KiCad (`hardware/README.md`, "Salidas de fabricación"); el CI lo genera en cada cambio y lo guarda como artefacto | Listo desde el 27/11/2026. Verifica el pick and place contra la lista y los taladros contra la placa |
 
@@ -86,7 +86,7 @@ El relleno de las vías era el costo: unos US$ 360 en 10 placas y US$ 5,36 por p
 2. **Cobre de las capas internas (L2 a L5):** ¿0,5 oz o 1 oz con ese apilado? (fija el ancho de las pistas de potencia en capas internas). ¿Pueden dejar L1–L2 y L5–L6 iguales (simétrico)?
 3. **Mínimos** que pueden hacer sin recargo: pista/separación, vía (0,45/0,2), anillo, agujero a agujero, cobre al borde, puente de máscara entre pads de 0,4 mm, y la tolerancia del espesor terminado.
 4. **Vías térmicas abiertas** en el pad expuesto del TPS63900 (4 de Ø0,2 mm): ¿las aceptan sin rellenar, o prefieren taparlas con máscara del lado de abajo?
-5. **DSBGA de 0,4 mm y TSNP de 0,4 mm:** ¿los arman sin problema?, ¿qué apertura de stencil y qué pad recomiendan (NSMD)?, ¿stencil escalonado?
+5. **DSBGA de 0,4 mm y TSNP de 0,4 mm:** ¿los arman sin problema? El BQ25180 (`U101`) va con el land pattern de TI desde el 29/11/2026: bolas de Ø0,23 NSMD y pasta cuadrada de 0,25 para un stencil de 0,10 mm (la nota de armado lo dice). ¿Les sirve ese stencil para toda la placa o prefieren uno escalonado?
 6. **Rayos X:** ¿está incluido?, ¿cuánto cuesta por placa o por componente?
 7. **Patch soldado a mano después del reflujo:** ¿lo hacen?, costo.
 8. **Partes que mandamos:** dirección, cómo rotular, sobrante que piden (1–5 integrados).

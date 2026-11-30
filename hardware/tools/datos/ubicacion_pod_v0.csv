@@ -1,10 +1,10 @@
 ref,x,y,rot,cara,fijo,nota
 C101,13.3,65.0,270,F,no,
 C102,15.65,63.0,0,F,no,"movida al rutear (15/11/2026): capacitor de SYS del cargador al norte, donde sale la bola B2"
-C103,16.6,65.0,90,F,no,movida al rutear (15/11/2026): capacitor de BAT del cargador girado: su pad de GND frente a la bola D2
+C103,16.8,65.7,180,F,no,"movida al rutear (15/11/2026) y en la revisión (29/11/2026): horizontal, BAT sobre la pista de BAT y GND al relleno de la bola D2, con lugar para 2 vías de GND"
 C104,29.0,51.2,0,B,no,
 C105,22.4,59.65,0,F,no,"movida al rutear (15/11/2026): capacitor de entrada pegado a VIN (pin 10), con el SYS hacia el pin"
-C106,20.1,64.35,180,F,no,movida al rutear (15/11/2026): capacitor de salida pegado a VOUT (pin 6) y al pad expuesto
+C106,19.75,64.6,180,F,no,"movida al rutear (15/11/2026): capacitor de salida pegado a VOUT (pin 6) y al pad expuesto; 0805 desde la revisión (29/11/2026), fuera de los courtyards de U103 y H305"
 C107,6.0,37.35,90,B,no,
 C108,9.2,37.35,90,B,no,
 C109,1.5,44.0,90,B,no,
@@ -131,6 +131,9 @@ D301,45.6,33.5,0,F,no,
 FID301,8.7,26.0,0,F,no,
 FID302,48.7,35.4,0,F,no,
 FID303,42.0,3.0,0,F,no,
+FID304,8.0,3.0,0,B,no,"fiducial de abajo (29/11/2026, revisión): la cara de abajo lleva 77 piezas"
+FID305,45.5,14.5,0,B,no,fiducial de abajo
+FID306,20.5,67.5,0,B,no,fiducial de abajo
 H301,2.45,21.7,0,F,no,agujero de herramienta
 H302,6.0,64.6,0,F,no,agujero de herramienta
 H303,6,8,0,F,sí,

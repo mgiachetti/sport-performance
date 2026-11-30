@@ -17,7 +17,8 @@ What it does, inside the official KiCad image (it needs KiCad's ``pcbnew`` Pytho
 It is a bootstrap: the layout continues by hand in KiCad, and from then on the board, not the CSV, is the
 source of the placement. By default it only adds and places the parts that are not on the board yet (for
 example after adding one in ``diseno.py``); the parts already on the board are not moved, and their fields
-keep their layer and visibility (on the committed board a run changes nothing). ``--reubicar-todo`` puts every
+keep their layer and visibility (on the committed board a run changes nothing). A part whose footprint changed
+in the schematic gets the new one in the same place, side and rotation (its copper is not touched). ``--reubicar-todo`` puts every
 part back at its CSV position, locked ones included, and refuses to run once the board has tracks or vias.
 
     docker run --rm -e HOME=/tmp -v "$PWD:/work" -w /work kicad/kicad:10.0.8@sha256:… \\
@@ -110,6 +111,32 @@ def add_footprint(board, comp: dict):
         if field.GetTextThickness() == 0:
             field.SetTextThickness(mm(0.15))
     board.Add(fp)
+    return fp
+
+
+def fpid(fp) -> str:
+    lib_id = fp.GetFPID()
+    return f"{lib_id.GetLibNickname()}:{lib_id.GetLibItemName()}"
+
+
+def replace_footprint(board, old, comp: dict):
+    """The schematic names another footprint for a part already on the board (a redrawn land pattern or another
+    package): the new one goes in the old one's place, side, rotation and lock, with its reference text where the
+    old one had it. The copper stays: the DRC shows what the new pads no longer reach or now touch."""
+    fp = add_footprint(board, comp)
+    fp.SetPosition(old.GetPosition())
+    if old.IsFlipped():
+        fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+    fp.SetOrientation(old.GetOrientation())
+    fp.SetLocked(old.IsLocked())
+    src, dst = old.Reference(), fp.Reference()
+    dst.SetLayer(src.GetLayer())
+    dst.SetTextSize(src.GetTextSize())
+    dst.SetTextThickness(src.GetTextThickness())
+    dst.SetVisible(src.IsVisible())
+    dst.SetTextAngle(src.GetTextAngle())
+    dst.SetPosition(src.GetPosition())
+    board.Remove(old)
     return fp
 
 
@@ -233,7 +260,7 @@ def main(argv: list[str]) -> int:
     if everything and len(board.GetTracks()):
         raise SystemExit("--reubicar-todo pisa la ubicación hecha a mano y la placa ya tiene pistas o vías: no se corre")
     on_board = {fp.GetReference(): fp for fp in board.GetFootprints()}
-    added, placed = 0, set()
+    added, placed, replaced = 0, set(), []
     for comp in comps:
         if comp["no_board"]:
             continue
@@ -242,6 +269,9 @@ def main(argv: list[str]) -> int:
         if new:
             fp = add_footprint(board, comp)
             added += 1
+        elif fpid(fp) != comp["footprint"]:
+            fp = replace_footprint(board, fp, comp)
+            replaced.append(comp["ref"])
         sync(board, fp, comp, pins)
         if new or everything:
             place(fp, rows[comp["ref"]])
@@ -255,7 +285,8 @@ def main(argv: list[str]) -> int:
     board.Save(str(path))
     if kept is not None:
         project.write_bytes(kept)
-    print(f"{added} footprints agregados, {len(placed)} ubicados, {hidden} referencias ocultas en la serigrafía: {path}")
+    print(f"{added} footprints agregados, {len(replaced)} cambiados {replaced}, {len(placed)} ubicados, "
+          f"{hidden} referencias ocultas en la serigrafía: {path}")
     return 0
 
 

@@ -74,6 +74,16 @@ $K python3 hardware/tools/ubicar.py $P               # DNP y campos desde el esq
 
 `mover` levantó 8 redes (las tres del LED, `LED_A` y cuatro del GNSS que bajaban por ese corredor). Para cerrarlas hicieron falta muchas pasadas, cada una desde la mejor placa hasta ahí: `retocar` con 1 mm (4 conexiones), con 1,4, 1,3 y 1,55 mm (2, cada vez otras), con 0,95 mm (1, LORA_MOSI), `reparar --margen 0.4` (1, VBAT_ADC) y `retocar --radio 1.0` (0). Las otras pasadas dejaron entre 2 y 16. Una corrida desde cero con el LED en su lugar no hizo falta.
 
+**La revisión antes de producir (29/11/2026).** Los cambios de placa que salieron de la revisión de potencia, pasivas y armado, también sobre la placa ruteada:
+
+- **BQ25180 (`U101`)**: footprint de la hoja de TI (`Texas_YBG0008_DSBGA-8_1.6x1.04mm_P0.4mm`: bolas de Ø0,23 NSMD y pasta de 0,25 mm cuadrada) en vez del de EasyEDA (0,184 mm, con poca pasta). `ubicar.py` cambia el footprint de una parte que ya está en la placa cuando el esquemático nombra otro, en el mismo lugar, cara y giro, sin tocar el cobre; la regla "U101: bolas de 0,4 mm" deja 0,15 mm entre sus bolas. La vía de `CHG_INT` se corrió 0,05 mm al sur para no quedar bajo la pasta nueva de A1.
+- **Calor del cargador**: `C103` (4,7 µF desde ahora) horizontal en (16,8; 65,7), dos vías de GND en (16,6; 64,45) y (16,6; 64,95), a 1 mm de la bola D2 y al este del pad de fijación de `J101` (abajo), y una zona de GND propia en L1 (`GND_BQ25180`, prioridad 50, conexión térmica) entre las bolas, `C103` y la pista de BAT. Debajo del DSBGA no entra ninguna vía: abajo está el pad de fijación de `J101`.
+- **`C106` en 0805** (22 µF 10 V, unos 13 µF a 3,4 V) en (19,75; 64,6), fuera de los courtyards de `U103` y `H305`, con su GND a la vía de GND de `R107`.
+- **Valores**: `R605` 105 kΩ (OVLO de 5,47 V), `C103` 4,7 µF, y 470 Ω en el verde y el azul del LED (`R314`, `R315`, y `R311`, `R312` sin montar).
+- **Fiduciales abajo**: `FID304` a `FID306` en (8; 3), (45,5; 14,5) y (20,5; 67,5).
+
+`LORA_MOSI` y `NAND_CS` se levantaron (pisaban los lugares nuevos) y cerró `retocar --radio 0.75`; con 0,5, 1,0, 1,25 y 1,5 mm y `reparar --margen 0.4` quedaban entre 3 y 7 conexiones.
+
 Una corrida desde cero ya trae las dos cosas en `criticas`, pero no da la misma placa: el router depende del camino, y con la misma entrada cada vuelta sale igual, pero un cambio chico lleva a otra placa.
 
 `seis-capas` (23/11/2026) pasó la placa de 4 capas a 6: el apilado (ver "Apilado"), las rule areas de las antenas y el despeje del pin del patch en las seis capas y una zona `L5_GND` como la de L2. Ya corrió y no hace falta de nuevo.
@@ -114,7 +124,7 @@ No corre sobre una placa que ya tiene pistas (`--forzar` en una copia).
 7. **`reparar`** (después de `resto`) levanta las redes sin terminar y todas las que tienen cobre a menos de `--margen` mm de la recta de cada conexión que falta, y las rutea otra vez juntas. Con 0,5 mm se levantaron 8 redes y quedó una conexión. Con 1 o 2 mm, una conexión de 30 mm se lleva unas 40 redes y quedan más sin terminar.
 8. **`retocar`** (después de `podar`) es igual, pero levanta solo lo que tiene cobre a menos de `--radio` mm de los dos extremos de cada conexión que falta. Después van `planos`, `remate`, `podar`, `rescate` y `podar`. El resultado cambia mucho con el radio: con 2,25 mm cerró, y con 1,25 y 1,75 quedaban 2 y 5.
 
-**La placa del repositorio** (29/11/2026, con el LED en la cara del tackle): 601 vías, 4,79 m de pistas y 106 de 2.958 segmentos fuera de 45°, todos en L1 y L6. La del 28/11/2026, sin vías en los pads, tenía 611 vías, 4,98 m y 108 de 2.911.
+**La placa del repositorio** (29/11/2026, después de la revisión): 606 vías, 4,82 m de pistas y 112 de 3.001 segmentos fuera de 45°. Con el LED en la cara del tackle, antes de la revisión: 601 vías, 4,79 m y 106 de 2.958. La del 28/11/2026, sin vías en los pads, tenía 611 vías, 4,98 m y 108 de 2.911.
 
 Pasos que se probaron y quedan en la herramienta para reproducir las pruebas, sin usarse en la placa: `isla` (isla de VREG en L4), `rieles` (las alimentaciones solas antes que las señales), `especiales` y `bloquear` (para Quilter), `dsn` y `ses` (Freerouting).
 
@@ -248,6 +258,7 @@ Mínimos de la placa (Board Setup → Constraints, todos **no verificados** cont
 - **Alimentación del patch por L6**: la regla "RF_50: ancho de 50 ohm en L6 (alimentación del patch)" le pide a `GNSS_ANT_PATCH` en `B.Cu` el mismo 0,31–0,35 mm que en L1. L6 se refiere a L5 por el prepreg de 0,2 mm, igual que L1 a L2 (apilado simétrico), así que la CPWG de 0,33/0,20 mm da los mismos 51–52 ohm. A mano: GND coplanar en L6 a los dos lados, vías de GND de L1 a L6 cada 2–3 mm a los dos lados del tramo, al menos 4 vías de GND alrededor del despeje de Ø3,5 mm del pin y 2 a 4 alrededor de la vía de RF (cerca de (25; 31)).
 - **Despejes del pin del patch** (keep-outs del footprint `Taoglas_GVLB258.A_25x25mm`, sección 4.3 de SPE-21-8-082-H): Ø3,0 mm en L1 y en las cuatro internas (L2 a L5) sin relleno, pistas ni vías; Ø3,5 mm en L6 sin relleno ni vías. En L6 se dejan pasar pistas porque ahí sale la alimentación del patch y un keep-out de KiCad no filtra por red: que ninguna otra red entre en ese círculo lo cuida la regla "RF_50: otras redes lejos" (0,5 mm del pad de Ø2,2, unos 1,6 mm del centro) y la revisión a mano.
 - **RF_50 contra los pads del LNA** (15/11/2026, por la prueba de ruteo): el BGA525N6 (`U205`) tiene los pads a 0,4 mm y la entrada y la salida de RF pasan a 0,1 mm de los pads vecinos de control y de VCC (continua); con los 0,5 mm de la clase no se podía entrar al LNA. La regla "RF_50: pistas contra los pads del LNA" baja a 0,1 mm solo para pistas de RF contra pads de `U205` que no son GND (contra GND sigue la coplanar de 0,20 mm).
+- **Bolas del BQ25180** (29/11/2026): "U101: bolas de 0,4 mm". Con las bolas de la hoja de TI (Ø0,23) quedan 0,17 mm entre ellas, menos que los 0,2 mm de POWER_DOCK (VBUS, SYS y BAT salen de ahí): sus pads piden 0,15 mm contra cualquier cosa.
 - **Excepción del buzzer** (15/11/2026): "BZ301: pads mecánicos a 0,2 mm del borde". El buzzer sin montar entra entre `GNSS_ANTENA` y el borde derecho solo con sus dos pads mecánicos (sin red) a 0,2 mm del borde; la regla vale solo para los pads sin red de `BZ301` y todo el resto (también sus pads eléctricos) sigue en 0,3 mm. A confirmar con PCBWay.
 - **Mínimos de PCBWay**: los mismos de antes, salvo la separación mínima, que pasó al Board Setup. En KiCad una regla propia gana sobre las clases de red, y una regla de separación sin condición pisaba los 0,20 mm de RF_50; el mínimo del Board Setup, en cambio, es un piso.
 

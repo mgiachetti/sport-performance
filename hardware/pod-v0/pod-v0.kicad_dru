@@ -206,3 +206,10 @@
 (rule "LORA_ANTENA: sin dibujos ni textos de cobre"
 	(condition "A.intersectsArea('LORA_ANTENA') && (A.existsOnLayer('F.Cu') || A.existsOnLayer('In1.Cu') || A.existsOnLayer('In2.Cu') || A.existsOnLayer('In3.Cu') || A.existsOnLayer('In4.Cu') || A.existsOnLayer('B.Cu'))")
 	(constraint disallow graphic text))
+
+# --- U101 (BQ25180, DSBGA de 0,4 mm) ---
+# Desde la revisión del 29/11/2026 sus bolas son las de la hoja de TI (Ø0,23 NSMD, SLUSE99C p.53): entre bolas
+# quedan 0,17 mm, menos que los 0,2 mm de POWER_DOCK (VBUS, SYS y BAT salen de esas bolas). Solo para sus pads.
+(rule "U101: bolas de 0,4 mm"
+	(condition "A.memberOfFootprint('U101') && A.Type == 'Pad'")
+	(constraint clearance (min 0.15mm)))

@@ -21,7 +21,6 @@ parts=(
   C5362283  # Bosch BMP581
   C3232508  # Infineon DPS368 (sin montar)
   C3010298  # Winbond W25N02KVZEIR (NAND de la v0; la W25N04KVZEIR, C6750381, usa el mismo footprint WSON-8)
-  C3682423  # TI BQ25180
   C2682616  # Analog Devices MAX17048G+T10
   C2655033  # TI DRV5032FBDBZR (Hall del chaleco)
 )
@@ -34,6 +33,10 @@ done
 # LSM6DSV320X (mismo encapsulado y pines, DS13511 tabla 2), que sigue saliendo de C26633007.
 "$tmp/venv/bin/easyeda2kicad" --symbol --lcsc_id=C22461202 --output hardware/lib/pod --overwrite
 "$tmp/venv/bin/easyeda2kicad" --footprint --3d --lcsc_id=C26633007 --output hardware/lib/pod --overwrite
+
+# El símbolo y el modelo 3D del TI BQ25180: su footprint sale de la hoja de TI (YBG0008, ../tools/footprints_hoja.py)
+# desde la revisión del 29/11/2026 (el de EasyEDA tenía bolas y pasta de 0,184 mm).
+"$tmp/venv/bin/easyeda2kicad" --symbol --3d --lcsc_id=C3682423 --output hardware/lib/pod --overwrite
 
 # Solo el modelo 3D: el footprint sale de la hoja del fabricante (../tools/footprints_hoja.py) y
 # referencia estos modelos.
