@@ -461,10 +461,12 @@ uwb = Sheet("uwb", "Pod v0: uwb", "Puntos de prueba para un DWM3000EVB de banco 
 # ---------------------------------------------------------------------------
 usb_dock = Sheet("usb_dock", "Pod v0: usb_dock", "Pads de la base (VBUS, D+, D−, GND, DETECT), switch de entrada con OVP y ESD", 600, [
     Group("Pads de la base", [
-        part("Pads_Base", "Pads de la base", {"1": "VBUS_PAD", "2": "DOCK_D_P", "3": "DOCK_D_N", "4": "GND", "5": "DOCK_DET"},
-             POD + "Pod_Insert_Springs_5P_D2.0mm_P3.5mm",
-             note="Pads de los 5 resortes internos del inserto de contactos (cara de abajo): D+, D-, GND, DETECT y VBUS "
-                  "de izquierda a derecha, a 3,5 mm de paso (pod-v0-ubicacion-y-carcasa.md, sección 6)"),
+        *[part("Pogo", f"Resorte {label}", {"1": net}, POD + "SameSky_CPG-03-SMT-TR_Pogo_D2.1mm", mpn="CPG-03-SMT-TR",
+               manufacturer="Same Sky",
+               note=(f"Resorte del inserto de contactos (cara de abajo), {label}: pogo pin de 2,5 mm de alto de trabajo que "
+                     "apoya en el pin de oro duro de la tapa; D+, D-, GND, DETECT y VBUS de izquierda a derecha, a 3,5 mm de "
+                     "paso (pod-v0-ubicacion-y-carcasa.md, sección 6). Elegido el 29/11/2026"))
+          for label, net in (("D+", "DOCK_D_P"), ("D-", "DOCK_D_N"), ("GND", "GND"), ("DETECT", "DOCK_DET"), ("VBUS", "VBUS_PAD"))],
         R("10k", "DOCK_DET", "GND", note="DETECT a GND: la base habilita VBUS solo con un pod asentado (valor a definir)"),
         D("SMF12A", "GND", "VBUS_PAD", SOD123F, symbol="D_TVS", mpn="SMF12A", lcsc="C207255", manufacturer="Littelfuse",
           note="TVS de 12–13 V de stand-off (clase SMF12A o SMAJ12A, engrape de unos 20 V con 8/20 µs); aguas abajo protege el OVLO"),

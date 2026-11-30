@@ -67,7 +67,7 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 ## Armado
 
 1. Colocar con calor los 3 insertos de bronce en los postes de la tapa inferior.
-2. Pegar los 5 pines de contacto en el bloque de la tapa inferior.
+2. Pegar los 5 pines de contacto en el bloque de la tapa inferior, con la punta al ras de la cara de arriba del bloque.
 3. Pegar la guía de luz en la tapa superior, metiéndola desde adentro hasta que el collar apoye en la tapa (la cara queda 0,3 mm hundida en la ventana).
 4. Pegar la membrana en el rebaje de la ventilación y la espuma en el borde de la cámara del barómetro.
 5. Apoyar la celda con su espuma en la tapa inferior y enchufarla a la placa.
@@ -79,7 +79,7 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 - 3 tornillos M2 × 5 y 3 insertos de bronce M2 para agujero de 3,2 mm, para la placa.
 - 4 tornillos M2 × 12 autorroscantes para plástico, de cabeza botón, para el cierre.
 - 5 pines de contacto con vástago de 1,5 mm y cabeza de 2,5 mm, a 3,5 mm de paso.
-- 5 contactos de resorte en la placa, de unos 2,5 mm de alto de trabajo.
+- 5 pogo pins en la placa (Same Sky CPG-03-SMT-TR, `J601` a `J605`): 2,5 mm de alto de trabajo, de 2,20 a 3,30. La punta de cada pin tiene que quedar al ras de la cara de arriba del bloque (2,5 mm de la placa); el émbolo es de Ø1,0 y apoya en el vástago de Ø1,5, así que el pin admite unos 0,25 mm de corrimiento.
 - Membrana adhesiva de ePTFE de 4 mm para la ventilación del barómetro.
 - Si los tornillos de acero desafinan las antenas, se pueden cambiar por tornillos M2 de nylon.
 

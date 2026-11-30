@@ -75,7 +75,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 | Parte | Posición | Notas |
 |---|---|---|
 | Celda 503048 | x de 12 a 42; y de 14 a 62 | A 1 mm de la placa. Queda debajo del pin del patch: el pin se corta a su largo antes de montar y lleva un escudo rígido (sección 6, obligatorio). Su extremo de abajo (el del PCM) se mete unos 3 mm bajo el despeje de la antena LoRa (y de 59,05 a 62, x de 26,7 a 42): metal del sobre de aluminio a 1 mm, que se mide (sección 9) |
-| Resortes del inserto | x = 18; 21,5; 25; 28,5 y 32, en y = 7 | **D+, D−, GND, DETECT y VBUS**, de izquierda a derecha, a 3,5 mm de paso (orden del 14/11/2026, ver "Ruteo"). El bloque de contactos de la tapa ocupa x de 15 a 35 e y de 3,5 a 10,5 (`BLOQUE` de `generar_carcasa.py`): lo de abajo queda afuera |
+| Resortes del inserto (`J601` a `J605`, pogo pins Same Sky CPG-03-SMT-TR desde el 29/11/2026) | x = 18; 21,5; 25; 28,5 y 32, en y = 7 | **D+, D−, GND, DETECT y VBUS**, de izquierda a derecha, a 3,5 mm de paso (orden del 14/11/2026, ver "Ruteo"). El bloque de contactos de la tapa ocupa x de 15 a 35 e y de 3,5 a 10,5 (`BLOQUE` de `generar_carcasa.py`): lo de abajo queda afuera |
 | ESD de D+ y D− (`U601`, TPD2E2U06 en DRL, desde el 15/11/2026) | (19,75; 12,3), sin girar (cara de abajo) | Justo debajo del bloque, entre los resortes de D+ y D−, en el mismo lugar que la USBLC6-2SC6 (ningún vecino se movió; courtyard de x 18,4 a 21,1 e y 11,2 a 13,4). En la cara de abajo quedan IO1 (pad 3, D+) arriba a la izquierda en (19,01; 11,8), los NC 2 y 1 debajo de él, GND (pad 4) arriba a la derecha en (20,49; 11,8) e IO2 (pad 5, D−) abajo a la derecha en (20,49; 12,8). D+ baja casi recto por x ≈ 18,35 y toca el extremo de afuera del pad 3; D− baja por x ≈ 21,15 y toca el del pad 5: nada que necesite salida queda entre las dos líneas. El pad 4 baja a L2 por una vía de GND al norte, entre las dos (en `GNSS_ANTENA` las vías de GND están permitidas). Probado en una copia de la placa con pistas de 0,25 mm (15/11/2026): sin choques a los 0,2 mm de la clase y 7,2 mm sin acoplar hasta los 0 Ω (`R608`, `R609`, en y = 15,4) |
 | Resistencia de DETECT (`R601`) y ESD de DETECT (`D602`) | `D602` en (28,5; 9,8), `R601` en (30,3; 9,45) | Debajo del resorte de DETECT, que va a GND ahí mismo. `R601` al costado del ESD y no debajo: así DETECT no pasa por encima del pad de GND del ESD |
 | Traductores de nivel, reset y bias-T del GNSS | Franja de la izquierda, x de 0,4 a 11,9, y de 11 a 32: traductores (`U202` a `U204`) en x = 8 con sus capacitores debajo de cada uno, reset (`Q201`) y transistores del bias-T (`Q202`, `Q203`) abajo | Fuera de la celda (pueden tener más de 0,8 mm), a 10–20 mm de la UART del LC29H; las señales llegan por L4 |
@@ -183,7 +183,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 ### Contactos de la base
 
 - **Los pads en la placa no pueden quedar al ras de la carcasa.** La cara de abajo de la placa queda unos 8–9 mm adentro, detrás de la batería y la pared; la de arriba, unos 9–11 mm, por el alto del patch.
-- **Inserto en la tapa inferior:** cinco pines de oro duro sellados, unidos a la placa por resortes internos de unos 2,5 mm. El oro duro pasa al inserto y la placa queda en ENIG.
+- **Inserto en la tapa inferior:** cinco pines de oro duro sellados, unidos a la placa por cinco pogo pins SMD de 2,5 mm de alto de trabajo (Same Sky CPG-03-SMT-TR desde el 29/11/2026: 2,20 a 3,30 mm de rango, 1 A, 50 mΩ, 25–65 gf, 10.000 ciclos), soldados en la cara de abajo; cada uno apoya con su émbolo de Ø1,0 en la punta del vástago de Ø1,5 de su pin. El oro duro pasa al inserto y la placa queda en ENIG.
 - **Bajo el patch, en la franja de la nuca:** el plano de tierra lo tapa, así que no afecta ninguna antena, y es el punto más alto con el chaleco puesto, donde menos sudor junta.
 - **Base con el pod parado** en una ranura, con contactos de lámina que rozan. Veinte pods ocupan dos filas de diez y la forma de la ranura hace de llave, sin imanes en el pod.
 
@@ -431,7 +431,7 @@ Con las franjas de `L3_GND` (ADR 0105, 22/11/2026) el tercio de arriba de L3 que
 - [ ] **Rosca en nylon impreso:** aguanta pocos ciclos de abrir y cerrar.
 - [ ] **Espesor.** La única forma de bajarlo a unos 17–18 mm es poner la batería arriba, al lado del patch, y los módulos abajo. Deja una masa metálica junto a la antena GNSS; se puede probar en el banco apoyando una celda junto al patch.
 - [ ] **Recuperación por MCUboot** sin botón (sección 8).
-- [ ] **Medidas de los herrajes:** pines, resortes, insertos y membrana son genéricos. Se ajusta la carcasa a las partes que se compren.
+- [ ] **Medidas de los herrajes:** pines, insertos y membrana son genéricos (los resortes son los CPG-03-SMT-TR desde el 29/11/2026). Se ajusta la carcasa a las partes que se compren.
 
 ### Para pasar a otros documentos
 

@@ -48,7 +48,7 @@ Z_ASIENTO, R_CABEZA, R_PASO = -5.9, 2.0, 1.15   # asiento de la cabeza, alojamie
 Z_TETON_INF, Z_TETON_SUP = 1.9, 2.1             # donde termina el teton de abajo y empieza el de arriba
 R_PILOTO, Z_PILOTO = 0.85, 6.6                  # agujero de 1,7 para tornillo autorroscante, ciego
 
-Z_BLOQUE = -2.5                   # deja 2,5 mm para los resortes hasta la placa
+Z_BLOQUE = -2.5                   # 2,5 mm hasta la placa: alto de trabajo de los pogo CPG-03-SMT-TR (2,20 a 3,30)
 ISLA = (14.5, 35.5, 4.8, 9.2, 0.3)  # rebaje alrededor de los pines en la cara del cuerpo (x0, x1, y0, y1, prof.)
 
 CELDA = (12.0, 42.0, 14.0, 62.0)  # 503048: 5 x 30 x 48
