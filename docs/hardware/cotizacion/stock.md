@@ -58,7 +58,6 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `LQW15AN10NG00D` | (no se suelda) | 210 | ✓ OK | 88.800 | 1.233 | — | — | — | — | — |
 | `LQW15AN12NG00D` | (no se suelda) | 210 | ✓ OK | 17.800 | 88.904 | — | — | — | — | — |
 | `0402WGF374JTCE` | (no se suelda) | 210 | ✓ OK | 7.300 | — | — | — | — | — | — |
-| `NCP15XH103F03RC` | (no se suelda) | 210 | ✓ OK | 281.050 | — | — | — | — | — | — |
 | `PESD5V0F1BL,315` | (no se suelda) | 210 | ✓ OK | 62.835 | — | — | — | — | — | — |
 | `GVLB258.A` | AE201 | 105 | ✓ OK | 0 | 895 | — | — | DigiKey 16 semanas | — | GVLB208.A (20 × 20, otro footprint; DigiKey 271) o la AGVLB.25B activa por el U.FL |
 | `M620720` | AE301 | 105 | ✓ OK | — | 37.777 | — | — | Fábrica 20 semanas | — | Ninguna en el mismo footprint; rescate por el U.FL de prueba J302 con la FPC Molex 2111400100 |
@@ -88,6 +87,7 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `LQW15AN11NG00D` | L204 | 115 | ✓ OK | 40.680 | 0 | — | — | — | — | — |
 | `XL-1615RGBC-RF` | LED302 | 105 | ✓ OK | 693.500 | — | — | — | — | — | — |
 | `AO3400A` | Q201, Q301, Q302, Q303 | 420 | ✓ OK | 460.780 | 169.465 | — | — | — | — | — |
+| `NCP15XH103F03RC` | R101 | 115 | ✓ OK | 281.050 | — | — | — | — | — | — |
 | `0402WGF0000TCE` | R103 y otros | 2.845 | ✓ OK | 8.561.100 | — | — | — | — | — | — |
 | `0402WGF8251TCE` | R106 | 115 | ✓ OK | 23.200 | — | — | — | — | — | — |
 | `0402WGF1622TCE` | R107 | 115 | ✓ OK | 1.900 | — | — | — | — | — | — |

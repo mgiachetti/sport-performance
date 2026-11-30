@@ -20,9 +20,9 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 
 | Placas | Partes por placa | Total de partes |
 |---|---|---|
-| 5 | **80,27** | 401,36 |
-| 10 | **70,47** | 704,69 |
-| 100 | **57,96** | 5.796,04 |
+| 5 | **80,44** | 402,21 |
+| 10 | **70,55** | 705,53 |
+| 100 | **57,98** | 5.797,90 |
 
 **Lo que más pesa** (a 100 placas, por placa):
 
@@ -34,7 +34,7 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 | GVLB258.A | 1 | 7,05 | digikey |
 | Ra-01SH | 1 | 2,99 | lcsc |
 | LSM6DSV32XTR | 1 | 2,90 | lcsc |
-| Las otras 55 filas | — | 15,37 | — |
+| Las otras 56 filas | — | 15,39 | — |
 
 **Lo que no se suelda** ([`bom-pod-v0-extras.csv`](bom-pod-v0-extras.csv)), total del pedido:
 
@@ -46,9 +46,8 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 | LQW15AN10NG00D | Kit de banco: L de entrada del LNA en alta ganancia | 0,48 | 0,96 | 7,90 |
 | LQW15AN12NG00D | Kit de banco: L de entrada del LNA en bajo consumo | 0,89 | 0,89 | 7,28 |
 | 0402WGF374JTCE | Kit de banco: serie del atenuador de 6 dB con la Taoglas | 0,14 | 0,14 | 0,28 |
-| NCP15XH103F03RC | Kit de banco: NTC de 10 kΩ para el TS sin la celda | 0,84 | 0,84 | 3,38 |
 | PESD5V0F1BL,315 | Kit de banco: ESD de silicio de 0,4 pF para el nodo del U.FL | 0,86 | 1,72 | 11,70 |
-| **Total** | | **71,77** | **140,51** | **1.156,65** |
+| **Total** | | **70,93** | **139,67** | **1.153,27** |
 
 <!-- fin de lo generado -->
 

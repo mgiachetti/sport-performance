@@ -11,12 +11,12 @@ Los fuentes de la carcasa están en [`hardware/pod-v0/carcasa/`](../../hardware/
 | Sensor de impactos | El pod va en la espalda, donde los placajes llegan atenuados: alcanza la IMU **LSM6DSV32X** (±32 g y giroscopio). El **ADXL372 sale de la v0** (`U403`, su capacitor y la variante `pod-v0-highg`): queda para una v2 si la LSM6DSV32X satura o aparece un acelerómetro de ±200 g más barato | Usuario, 14/11/2026 (ADR 0105, "Registro de decisiones"; ya aplicado en el esquemático, las listas y el firmware) |
 | Patch GNSS | **Queda el Taoglas GVLB258.A** (25 × 25 mm). El GVLB208.A (20 × 20) pesa apenas 1,5 g menos, rinde unos 3 dB menos de ganancia pico en L1 y L5, cuesta US$ 4,75 más y no cumple la regla de stock (DigiKey 271, 16 semanas). Números en la sección 9 ("Peso") | Usuario, 14/11/2026 (ADR 0105, "Registro de decisiones") |
 | Tamaño de la placa | **50 × 70 mm**, el máximo que ya preveía `pod-v0.md`. En 45 × 65 mm no entran a la vez los keep-outs de las cuatro antenas | Propuesta aceptada |
-| Batería | Celda **503048** (5 × 30 × 48 mm, unos 720 mAh), con el mismo espesor que la de 500–600 mAh | Propuesta aceptada; adoptada el 14/11/2026 en el ADR 0105, `pod-f3.md` y la tabla de autonomía de `pod-v0.md` |
+| Batería | Celda **503048** (5 × 30 × 48 mm, unos 720 mAh), con el mismo espesor que la de 500–600 mAh. **Desde el 30/11/2026: celda de 30 × 40 mm** (603040 de 6 mm y unos 800 mAh, o 503040 / 423040 con espuma), con el hueco de 6 mm y el NTC en la placa | Propuesta aceptada; adoptada el 14/11/2026 en el ADR 0105, `pod-f3.md` y la tabla de autonomía de `pod-v0.md`. Cambio del 30/11/2026: decisión del usuario, en el mismo ADR |
 | Contactos de la base | **Inserto de cinco pines en la tapa inferior**, bajo el patch, con resortes internos hasta la placa. Base con el pod parado en una ranura | Propuesta aceptada; adoptada el 14/11/2026 en el ADR 0105, `pod-f3.md` y B-907 |
 | Fijación de la placa | **3 tornillos M2** desde adentro a postes de la tapa inferior | Usuario |
 | Cierre de la carcasa | **4 tornillos M2 × 12** en las esquinas, desde la cara del cuerpo. Obliga a cambiar el contorno de la placa (sección 4) | Usuario |
 | Programación | **Solo por SWD interno** (Tag-Connect), con la carcasa abierta. No se suman SWDIO y SWDCLK al inserto de contactos | Usuario |
-| Forma de la carcasa | **Cuña** de 55 × 75 mm: 21,1 mm en la nuca y 16,6 mm en el extremo de abajo. El prototipo lo ven usuarios, así que no es una caja | Usuario ("la forma está bastante buena") |
+| Forma de la carcasa | **Cuña** de 55 × 75 mm: 21,1 mm en la nuca y 16,6 mm en el extremo de abajo (22,1 y 17,6 mm desde el 30/11/2026, por el hueco de 6 mm de la celda). El prototipo lo ven usuarios, así que no es una caja | Usuario ("la forma está bastante buena") |
 | Material | Final en **nylon** (PA12). El prototipo se imprime en una FlashForge Adventurer 5M Pro, en ASA o PETG. Sin fibra de carbono, por las antenas | Usuario |
 | LED | **Un solo LED de estado en la cara del tackle**, el `LED302` en (6; 28,5), bajo una ventana de 3 mm de la tapa superior con una guía de luz recta impresa en PETG transparente. Se ve con el pod parado en la base y en la mano, que son sus usos principales; en la cancha no hace falta. El `LED301` de la esquina de la nuca queda sin montar, como respaldo (hasta el 28/11/2026 era el LED, con una ranura en la pared de la nuca que en la base quedaba dentro de la ranura) | Usuario, 28/11/2026 (ADR 0105, "Registro de decisiones") |
 | Antena LoRa | **Antena chip KYOCERA AVX M620720 en la placa**, al borde de abajo, con su despeje en todas las capas. La FPC Molex 2111400100 sale de la placa y queda en el kit de banco; el U.FL (`J302`) queda como puerto de prueba sin montar detrás de un selector de 0 Ω. La carcasa no se alarga. TX a +14 dBm por defecto, +22 dBm de reserva (secciones 5 y 9) | Usuario, 15/11/2026 (ADR 0105, "Registro de decisiones") |
@@ -74,7 +74,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 
 | Parte | Posición | Notas |
 |---|---|---|
-| Celda 503048 | x de 12 a 42; y de 14 a 62 | A 1 mm de la placa. Queda debajo del pin del patch: el pin se corta a su largo antes de montar y lleva un escudo rígido (sección 6, obligatorio). Su extremo de abajo (el del PCM) se mete unos 3 mm bajo el despeje de la antena LoRa (y de 59,05 a 62, x de 26,7 a 42): metal del sobre de aluminio a 1 mm, que se mide (sección 9) |
+| Celda de 30 × 40 mm (desde el 30/11/2026; antes la 503048, de y = 14 a 62) | x de 12 a 42; y de 14 a 54 | A 1 mm de la placa. Queda debajo del pin del patch: el pin se corta a su largo antes de montar y lleva un escudo rígido (sección 6, obligatorio). Su extremo de abajo (el del PCM) queda 5 mm antes del despeje de la antena LoRa (desde y = 59,05) y de la ficha de `J101` enchufada (desde y = 60). La 503048 se metía unos 3 mm bajo ese despeje y chocaba con la ficha |
 | Resortes del inserto (`J601` a `J605`, pogo pins Same Sky CPG-03-SMT-TR desde el 29/11/2026) | x = 18; 21,5; 25; 28,5 y 32, en y = 7 | **D+, D−, GND, DETECT y VBUS**, de izquierda a derecha, a 3,5 mm de paso (orden del 14/11/2026, ver "Ruteo"). El bloque de contactos de la tapa ocupa x de 15 a 35 e y de 3,5 a 10,5 (`BLOQUE` de `generar_carcasa.py`): lo de abajo queda afuera |
 | ESD de D+ y D− (`U601`, TPD2E2U06 en DRL, desde el 15/11/2026) | (19,75; 12,3), sin girar (cara de abajo) | Justo debajo del bloque, entre los resortes de D+ y D−, en el mismo lugar que la USBLC6-2SC6 (ningún vecino se movió; courtyard de x 18,4 a 21,1 e y 11,2 a 13,4). En la cara de abajo quedan IO1 (pad 3, D+) arriba a la izquierda en (19,01; 11,8), los NC 2 y 1 debajo de él, GND (pad 4) arriba a la derecha en (20,49; 11,8) e IO2 (pad 5, D−) abajo a la derecha en (20,49; 12,8). D+ baja casi recto por x ≈ 18,35 y toca el extremo de afuera del pad 3; D− baja por x ≈ 21,15 y toca el del pad 5: nada que necesite salida queda entre las dos líneas. El pad 4 baja a L2 por una vía de GND al norte, entre las dos (en `GNSS_ANTENA` las vías de GND están permitidas). Probado en una copia de la placa con pistas de 0,25 mm (15/11/2026): sin choques a los 0,2 mm de la clase y 7,2 mm sin acoplar hasta los 0 Ω (`R608`, `R609`, en y = 15,4) |
 | Resistencia de DETECT (`R601`) y ESD de DETECT (`D602`) | `D602` en (28,5; 9,8), `R601` en (30,3; 9,45) | Debajo del resorte de DETECT, que va a GND ahí mismo. `R601` al costado del ESD y no debajo: así DETECT no pasa por encima del pad de GND del ESD |
@@ -167,17 +167,31 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 | Tope del patch | 9,72 nominal; 10,12 con tolerancia |
 | Placa | de 0 a 1,6 |
 | Pin del patch cortado a su largo antes de montar y su escudo, bajo (25; 19,5) | hasta −0,7: pin y soldadura ≤ 0,3 mm más un escudo de 0,3–0,4 mm |
-| Celda | de −1,0 a −6,2 |
-| Cara interna de abajo | −7,0 |
-| Cara de afuera, contra el cuerpo | −8,8 |
+| Celda | de −1,0 a −7,2 (603040 de 6,2 mm como máximo; hasta el 30/11/2026, celda de 5 mm y piso en −7,0) |
+| Espuma | 0,8 mm (1,8 mm con una celda de 5 mm) |
+| Cara interna de abajo | −8,0 |
+| Cara de afuera, contra el cuerpo | −9,8 |
 
 - **El pin del patch no puede quedar como sale de fábrica (paso obligatorio del armado).** El pin del GVLB258.A sale 2,4 ± 0,4 mm por debajo de la cerámica: con la placa de 1,6 mm sobresale unos **0,8 mm** (de 0,24 a 1,36 con las tolerancias) más el cono de soldadura, y la celda está a 1,0 mm, justo debajo de (25; 19,5). Por eso: **cortar el pin a su largo antes de montarlo** (unos 1,6–1,8 mm debajo de la cerámica, para que pin y soldadura queden en **0,3 mm o menos** de la cara de abajo; cortarlo después de soldar le da un golpe a la junta del electrodo de arriba), soldarlo, y **pegar sobre la soldadura un escudo rígido** de 0,3 mm o más (FR4 o policarbonato), que reparte la carga si la celda se hincha o el pod recibe un golpe. Para las 100 se le pide a Taoglas una versión con el pin corto (`cotizacion/consultas.md`, sección 6). Queda en −0,7 como mucho, con 0,3 mm de aire hasta la celda: el lugar de la celda y la carcasa no cambian.
-- **Si el corte o el escudo no se pueden garantizar**: bajar la celda hasta 1 mm o más por debajo de la punta en el peor caso (unos 2,7 mm desde la placa contando la soldadura), lo que suma unos 1,7 mm al espesor, o correr la celda para que no quede debajo del pin (empezar en y ≥ 22, con unos 40 mm de largo; no hay una celda estándar de esas medidas con 720 mAh).
+- **Si el corte o el escudo no se pueden garantizar**: bajar la celda hasta 1 mm o más por debajo de la punta en el peor caso (unos 2,7 mm desde la placa contando la soldadura), lo que suma unos 1,7 mm al espesor, o correr la celda para que no quede debajo del pin (empezar en y ≥ 22, con unos 40 mm de largo; no hay una celda estándar de esas medidas con 720 mAh). Con la celda de 30 × 40 mm (30/11/2026) eso sería de y = 22 a 62, que vuelve a pisar el despeje de la LoRa: no sirve.
 
 ### Batería
 
 - **Celdas comparadas** (lista genérica de modelos, sin verificar con el proveedor): 503040, unos 570 mAh; **503048, unos 720 mAh**; 603048, unos 900 mAh y 1 mm más de espesor. No hay un tamaño estándar de 800 mAh justos.
 - **Autonomía en Activo** con la 503048: unas 16–20 h, escalando la columna de 600 mAh de `pod-v0.md`.
+- **Cambio del 30/11/2026: celda de 30 × 40 mm** (ADR 0105, "Registro de decisiones"). La 503048 pisaba el despeje de la LoRa y la ficha de `J101` enchufada; la revisión previa a producir lo encontró porque el chequeo de la carcasa comparaba cada pieza con la carcasa y no entre ellas (desde ahora `verificar_carcasa.py` compara la celda y la ficha con todo lo que cuelga de la placa). Opciones relevadas en Mercado Libre Argentina el 30/11/2026, de 2 cables y sin certificados:
+
+  | Celda | Medidas | Capacidad | ¿Entra? | Precio en Mercado Libre |
+  |---|---|---|---|---|
+  | **603040** | 6 × 30 × 40 | unos 800 mAh | Sí, con el hueco de 6 mm | unos $32.000 (stock local) |
+  | 503040 | 5 × 30 × 40 | unos 600 mAh | Sí, con 1 mm más de espuma | $85.000–106.000 (compras internacionales) |
+  | 423040 | 4,2 × 30 × 40 | unos 480 mAh | Sí, con más espuma | unos $33.000 (stock local) |
+  | 503035 | 5 × 30 × 35 | unos 500 mAh | Sí | $74.000–78.000 (revendedor de importados) |
+  | 503045 | 5 × 30 × 45 | unos 650 mAh | Justo (hasta y = 59) | No se encontró |
+  | 503048 | 5 × 30 × 48 | unos 720–800 mAh | No: choca con la ficha de `J101` | unos $19.000 |
+
+  Sirven para los prototipos, con el conector cambiado a mano por el JST GH. Para la serie hace falta un fabricante con UN38.3, IEC 62133 y MSDS (`cotizacion/consultas.md`, sección 2). Precios y capacidades **no verificados**: son de las publicaciones.
+- **NTC en la placa:** `R101` (NCP15XH103F03RC, 10 kΩ B 3380) en la cara de abajo, en (44; 52), al costado del hueco de la celda. Si la celda trae su NTC, `R101` va sin montar.
 - **J101** va en la cara de abajo, del mismo lado que la celda, para que el cable no rodee el borde de la placa. La celda se arma con el extremo del PCM hacia la franja de abajo. Hacen falta unos 15–20 mm de cable para enchufar antes de bajar la placa.
 
 ### Contactos de la base
@@ -201,7 +215,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 ### Forma y medidas
 
 - **Exterior de 55 × 75 mm**, con esquinas de radio 7,5 mm.
-- **Cuña:** 21,1 mm de espesor en la nuca y 16,6 mm en el extremo de abajo. El techo baja siguiendo la altura de los componentes.
+- **Cuña:** 21,1 mm de espesor en la nuca y 16,6 mm en el extremo de abajo (22,1 y 17,6 mm desde el 30/11/2026). El techo baja siguiendo la altura de los componentes.
 - **Paredes de 2 mm y caras de 1,8 mm.** Pared mínima medida en el modelo: 1,8 mm.
 - **Dos tapas con unión a media madera** dentro del espesor de la pared, a una altura constante.
 - **Marcas en V** que apuntan a la nuca e indican cómo va en el bolsillo, y un rebaje redondo de 14 mm para el logo del club.
@@ -437,6 +451,7 @@ Con las franjas de `L3_GND` (ADR 0105, 22/11/2026) el tercio de arriba de L3 que
 
 - [x] ADR 0105 y `pod-f3.md`: celda 503048 y contactos por inserto (14/11/2026).
 - [x] Tabla de autonomía de `pod-v0.md` (columna de 720 mAh).
+- [x] Celda de 30 × 40 mm, hueco de 6 mm y NTC en la placa: ADR 0105, `pod-v0.md`, `pod-f3.md`, `pod-mecanica-produccion.md`, `cotizacion/consultas.md` y la carcasa (30/11/2026).
 - [x] B-907: base con el pod parado y contactos de lámina.
 - [x] ADR 0105, `pod-v0.md`, `pod-f3.md`, `pod-mecanica-produccion.md` y el backlog: antena LoRa en la placa y sin DWM3000 (15/11/2026).
 

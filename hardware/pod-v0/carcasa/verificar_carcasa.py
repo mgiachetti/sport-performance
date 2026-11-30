@@ -5,7 +5,7 @@ Uso:
     python3 generar_carcasa.py --volcar /tmp/campos.npz          (o con --fdm)
     python3 verificar_carcasa.py /tmp/campos.npz carpeta_de_salida   (con POD_FDM=1 para la variante de filamento)
 
-Revisa que las tapas no se pisen, que nada choque con los componentes (la tabla comp de abajo
+Revisa que las tapas no se pisen, que nada choque con los componentes, que la celda y la ficha de J101 no pisen lo que cuelga de la placa ni se pisen entre si (la tabla comp de abajo
 sigue la ubicacion de la placa de KiCad del 15/11/2026, con las pasivas movidas al rutear (16/11/2026),
 hardware/tools/datos/ubicacion_pod_v0.csv: cajas
 que envuelven cada parte o grupo, con su alto), el espesor minimo de pared y el desvio de la malla.
@@ -30,12 +30,12 @@ comp={
  'C301 y C302 (VREG del BMD-340)':(16.09,18.68,53.97,57.03,1.6,2.5),'C309 (VREG_LORA)':(26.34,28.25,51.25,52.25,1.6,2.2),'Ra-01SH':(31,49.4,37,54,1.6,4.8),'U.FL de prueba LoRa enchufado':(44.8,48.8,60.75,63.95,1.6,4.1),
  'antena LoRa':(35.5,41.7,67.6,69.7,1.6,2.68),
  'buzzer (sin montar)':(40.8,49.3,23.15,31.65,1.6,4.6),
- 'LED301 (sin montar desde el 28/11/2026)':(7.7,9.3,1.45,2.95,1.6,2.2),'celda (max)':(12,42,14,62,-6.2,-1.0),'Hall':(44.35,47.65,40.5,43.5,-1.1,0),
- 'J101':(8.9,16.3,63.8,68.2,-2.1,0),'ficha de J101 enchufada (estimada)':(9.3,15.9,60.0,63.8,-2.1,0),
+ 'LED301 (sin montar desde el 28/11/2026)':(7.7,9.3,1.45,2.95,1.6,2.2),'celda (max, 603040)':(12,42,14,54,-7.2,-1.0),'Hall':(44.35,47.65,40.5,43.5,-1.1,0),
+ 'J101':(8.9,16.3,63.8,68.2,-4.4,0),'ficha de J101 enchufada (JST eGH: unos 4,35 de alto)':(9.3,15.9,60.0,63.8,-4.4,0),
  'C405 (junto a la camara del barometro)':(41.1,42.1,19.1,20.1,1.6,2.15),
  'DPS368 (sin montar)':(46.96,49.04,18.71,21.29,1.6,2.33),'LED302 (el LED, bajo la ventana)':(5.2,6.8,27.75,29.25,1.6,2.15),
  'driver del buzzer (Q304, D301, R319)':(40.15,47.85,32.5,36.7,1.6,2.7),'resortes inserto':(17,33,6,8,-2.5,0),
- 'ESD de USB (abajo, TPD2E2U06 DRL)':(18.95,20.55,11.5,13.1,-0.6,0),'TVS, eFuse y divisores (abajo)':(33.6,40.7,3.8,14.8,-1.1,0),
+ 'ESD de USB (abajo, TPD2E2U06 DRL)':(18.95,20.55,11.5,13.1,-0.6,0),'TVS, eFuse y divisores (abajo; sin el pad de prueba TP601, que es plano)':(33.6,40.7,3.8,12.6,-1.1,0),
  'traductores, LDO y bias-T (abajo)':(0.4,11.9,11.0,47.3,-1.45,0),
  'botón SW301 (abajo)':(43.35,49.45,26.2,34.8,-2.6,0),'reset SW101 (abajo, sin montar)':(43.25,49.35,54.2,62.8,-2.6,0),
  'C308 y Q101 (abajo, sin montar)':(43.2,49.15,46.15,54.2,-1.8,0),'C306 y C307 (abajo)':(46.7,49.7,47.0,50.0,-1.0,0),
@@ -55,6 +55,14 @@ for n,(x0,x1,y0,y1,z0,z1) in comp.items():
     if c:
         idx=np.argwhere(m&(caso<-0.05)); lo=idx.min(0); hi=idx.max(0)
         print(f'CHOQUE {n}: {c} vox, x {xs[lo[0]]:.1f}-{xs[hi[0]]:.1f} y {ys[lo[1]]:.1f}-{ys[hi[1]]:.1f} z {zs[lo[2]]:.1f}-{zs[hi[2]]:.1f}')
+# piezas sueltas (la celda y la ficha de J101) contra todo lo que cuelga de la cara de abajo y entre si
+sueltas=[n for n in comp if n.startswith(('celda','ficha'))]
+for n1 in sueltas:
+    a=comp[n1]
+    for n2,b in comp.items():
+        if n2==n1 or b[5]>0 or (n2 in sueltas and n2<n1): continue
+        dx=min(a[1],b[1])-max(a[0],b[0]); dy=min(a[3],b[3])-max(a[2],b[2]); dz=min(a[5],b[5])-max(a[4],b[4])
+        if min(dx,dy,dz)>0.05: mal+=1; print(f'CHOQUE {n1} con {n2}: {dx:.1f} x {dy:.1f} x {dz:.1f} mm')
 print('componentes sin choque' if mal==0 else 'HAY CHOQUES')
 # espesor minimo de pared de la cascara sin agujeros
 ext,cav,_=g.envolvente()
