@@ -62,9 +62,10 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `PESD5V0F1BL,315` | (no se suelda) | 210 | ✓ OK | 62.835 | — | — | — | — | — | — |
 | `GVLB258.A` | AE201 | 105 | ✓ OK | 0 | 895 | — | — | DigiKey 16 semanas | — | GVLB208.A (20 × 20, otro footprint; DigiKey 271) o la AGVLB.25B activa por el U.FL |
 | `M620720` | AE301 | 105 | ✓ OK | — | 37.777 | — | — | Fábrica 20 semanas | — | Ninguna en el mismo footprint; rescate por el U.FL de prueba J302 con la FPC Molex 2111400100 |
-| `CL05A105KA5NQNC` | C101 y otros | 955 | ✓ OK | 2.908.400 | — | — | — | — | — | — |
+| `CL05A105KA5NQNC` | C101 y otros | 850 | ✓ OK | 2.908.400 | — | — | — | — | — | — |
 | `CL10A106KP8NNNC` | C102, C105, C201, C306 | 430 | ✓ OK | 1.019.720 | — | — | — | — | — | — |
-| `CL10A226MQ8NRNC` | C106 | 115 | ✓ OK | 3.991.780 | — | — | — | — | — | — |
+| `CL05A475MP5NRNC` | C103 | 115 | ✓ OK | 2.306.800 | — | — | — | — | — | — |
+| `CL21A226MPQNNNE` | C106 | 115 | ✓ OK | 466.150 | — | — | — | — | — | — |
 | `CL05B104KO5NNNC` | C202 y otros | 1.795 | ✓ OK | 3.026.000 | — | — | — | — | — | — |
 | `CL05C330JB5NNNC` | C203, C206 | 220 | ✓ OK | 269.900 | — | — | — | — | — | — |
 | `CL10A475KO8NNNC` | C204, C301, C303 | 325 | ✓ OK | 755.010 | — | — | — | — | — | — |
@@ -89,14 +90,16 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `0402WGF0000TCE` | R103 y otros | 2.845 | ✓ OK | 8.561.100 | — | — | — | — | — | — |
 | `0402WGF8251TCE` | R106 | 115 | ✓ OK | 23.200 | — | — | — | — | — | — |
 | `0402WGF1622TCE` | R107 | 115 | ✓ OK | 1.900 | — | — | — | — | — | — |
-| `0402WGF1003TCE` | R111 y otros | 1.375 | ✓ OK | 1.817.600 | — | — | — | — | — | — |
+| `0402WGF1003TCE` | R111 y otros | 1.270 | ✓ OK | 1.817.600 | — | — | — | — | — | — |
 | `0402WGF4701TCE` | R301, R302 | 220 | ✓ OK | 7.943.400 | — | — | — | — | — | — |
-| `0402WGF1001TCE` | R313, R314, R315 | 325 | ✓ OK | 21.584.800 | — | — | — | — | — | — |
+| `0402WGF1001TCE` | R313 | 115 | ✓ OK | 21.584.800 | — | — | — | — | — | — |
+| `0402WGF4700TCE` | R314, R315 | 220 | ✓ OK | 570.600 | — | — | — | — | — | — |
 | `0402WGF4702TCE` | R409 | 115 | ✓ OK | 4.016.500 | — | — | — | — | — | — |
 | `0402WGF220JTCE` | R501 | 115 | ✓ OK | 0 | — | 3.280.248 | — | — | `RC0402FR-0722RL` | — |
 | `0402WGF1002TCE` | R502, R503, R601 | 325 | ✓ OK | 1.442.800 | — | — | — | — | — | — |
 | `0402WGF3743TCE` | R602, R604 | 220 | ✓ OK | 13.600 | — | — | — | — | — | — |
 | `0402WGF1623TCE` | R603 | 115 | ✓ OK | 79.400 | — | — | — | — | — | — |
+| `0402WGF1053TCE` | R605 | 115 | ✓ OK | 140.900 | — | — | — | — | — | — |
 | `0402WGF3321TCE` | R606 | 115 | ✓ OK | 500 | — | — | — | — | — | Cualquier 3,32 kΩ 1 % 0402 (Yageo RC0402FR-073K32L, LCSC C137993) |
 | `TL3342F450QG` | SW301 | 105 | ✓ OK | 814 | 24.789 | — | — | — | — | — |
 | `BQ25180YBGR` | U101 | 105 | ✓ OK | 5.836 | 2.902 | — | — | — | — | — |
@@ -117,7 +120,7 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `TPS259470ARPWR` | U602 | 105 | ✓ OK | 3.818 | 0 | — | — | DigiKey: 3.000 el 01/02/2027 | — | — |
 | `CM8V-T1A-32.768KHZ-12.5PF-20PPM-TA-QC` | Y301 | 105 | ✓ OK | 8.764 | 120.722 | — | — | — | `ABS06-32.768KHZ-T` | — |
 
-Stock leído el 09/11/2026, 15/11/2026 (columnas de stock de [`partes_pod_v0.csv`](../../../hardware/tools/datos/partes_pod_v0.csv)).
+Stock leído el 09/11/2026, 15/11/2026, 29/11/2026 (columnas de stock de [`partes_pod_v0.csv`](../../../hardware/tools/datos/partes_pod_v0.csv)).
 
 <!-- fin de lo generado -->
 

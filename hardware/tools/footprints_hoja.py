@@ -258,6 +258,27 @@ def dsk0010a() -> Footprint:
 EP_PASTE_Y = (-0.545, 0.545)  # centres of the two 1.13 x 0.89 apertures (p.39, measured)
 
 
+# TI BQ25180 (YBG0008, DSBGA-8, 1.59 x 1.04 mm, 0.4 mm pitch). SLUSE99C p.52 "Package outline" (4229296/A):
+# body D 1.57-1.61 x E 1.02-1.06, balls Ø0.23-0.27. p.53 "Example board layout": 8X Ø0.23 copper, non solder
+# mask defined (preferred), mask opening at most 0.05 larger all around. p.54 "Example stencil design":
+# 8X 0.25 square apertures with R0.05 corners on a 0.1 mm stencil. Drawn rotated 90° from TI's top view
+# (rows A-D along x, column 1 at +y), as the EasyEDA footprint it replaces (pads of 0.184, paste equal to
+# the copper: area ratio 0.46). Mask 0.035 around the pad: 0.10 mm of mask web between balls.
+YBG_BALLS = {"A1": (-0.6, 0.2), "A2": (-0.6, -0.2), "B1": (-0.2, 0.2), "B2": (-0.2, -0.2),
+             "C1": (0.2, 0.2), "C2": (0.2, -0.2), "D1": (0.6, 0.2), "D2": (0.6, -0.2)}
+
+
+def ybg0008() -> Footprint:
+    pads = [Pad(ball, "circle", x, y, 0.23, 0.23, ("F.Cu", "F.Mask"), mask_margin=0.035) for ball, (x, y) in YBG_BALLS.items()]
+    pads += [aperture(x, y, 0.25, 0.25, rratio=0.2) for x, y in YBG_BALLS.values()]
+    return Footprint(
+        "Texas_YBG0008_DSBGA-8_1.6x1.04mm_P0.4mm",
+        "TI DSBGA-8 YBG0008 (BQ25180), dibujado desde la hoja SLUSE99C p.52-54 (4229296/A): cobre Ø0,23 NSMD, "
+        "pasta cuadrada de 0,25 con radio 0,05 para un stencil de 0,1 mm. Verificar",
+        "DSBGA YBG0008 BQ25180", pads, (0.8, 0.52), (0.85, 0.57), (-0.95, 0.45),
+        model="DSBGA-8_L1.6-W0.9-H0.5-R2-C4-P0.40-BL.wrl")
+
+
 # Landing pads of the contact insert's springs: our own design (B-909), see
 # docs/hardware/pod-v0-ubicacion-y-carcasa.md (section 6) and ADR 0105 (14/11/2026). Since 14/11/2026 the
 # five hard-gold pins are sealed in an insert of the bottom lid, and internal springs soldered on these pads
@@ -495,7 +516,7 @@ def m620720() -> Footprint:
                   ("text", "Sin metal en ninguna capa (TDS-ANT-0048 p.5, leído de la imagen)", fx(6.9), fy(9.0))])
 
 
-FOOTPRINTS = [bmd340, rpw0010a, dsk0010a, dock_pads, lc29h, dwm3000, adxl372, b8389, bga525n6, gvlb258, m620720]
+FOOTPRINTS = [bmd340, rpw0010a, dsk0010a, ybg0008, dock_pads, lc29h, dwm3000, adxl372, b8389, bga525n6, gvlb258, m620720]
 
 
 def main() -> int:
