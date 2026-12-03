@@ -439,7 +439,7 @@ def gvlb258() -> Footprint:
         "Taoglas_GVLB258.A_25x25mm",
         "Patch pasivo L1 + L5 Taoglas GVLB258.A, dibujado desde la hoja SPE-21-8-082-H (secciones 3, 4.2 y 4.3). "
         "Pin, pads y despejes verificados contra el DXF v1.0 de Taoglas (02/12/2026). "
-        "Pide un plano de tierra de 70 x 70 mm. Verificar",
+        "Pide un plano de tierra de 70 x 70 mm; el ajuste sobre una tierra chica se mide en el banco",
         "antena patch GNSS L1 L5 Taoglas GVLB258", pads, (12.5, 12.5), (12.75, 12.75), None,
         attr="through_hole", body_y=cy, courtyard_y=cy,
         keepouts=[("GVLB258_DESPEJE_SUP", ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu"), ("pads",), circle(1.5)),

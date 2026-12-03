@@ -154,7 +154,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 - El tornillo de la placa de abajo (`H305`, metalizado a GND, en (24; 66)): su pad queda a 0,5 mm del despeje de la antena LoRa, del lado de P1 y del final del brazo. Medir con y sin tornillo (y con uno de nylon).
 - La celda, a 5 mm del despeje de la antena LoRa desde el 30/11/2026 (antes se metía 3 mm debajo).
 - Las escuadras de plástico que sostienen el patch y el adhesivo de sus esquinas.
-- El techo de la tapa superior sobre el patch (a unos 0,4–0,8 mm de su cara de arriba) y los tres apoyos sobre el escalón de la base (desde el 02/12/2026: uno al norte, de x = 22 a 28 e y = 5 a 8,5, y dos a los costados, de y = 18 a 24, a 0,2 mm sobre el escalón).
+- El techo de la tapa superior sobre el patch (a unos 0,4–0,8 mm de su cara de arriba) y los tres apoyos sobre el escalón de la base (desde el 02/12/2026: uno al norte, de x = 22 a 28 e y = 5 a 8,5, y dos a los costados, de y = 18 a 24, a 0,4 mm nominales sobre el escalón).
 
 ## 6. Apilado, batería y contactos
 
@@ -290,7 +290,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 - [x] **Regla nueva del LNA** (15/11/2026): con los 0,5 mm de RF_50 contra pads de otras redes no se podía entrar al LNA (pads a 0,4 mm); "RF_50: pistas contra los pads del LNA" baja a 0,1 mm solo contra los pads de `U205` que no son GND (`hardware/README.md`).
 - [x] **Excepción del buzzer** (15/11/2026): sus dos pads mecánicos a 0,2 mm del borde (sección 3). A confirmar con PCBWay.
 - [ ] **Resistencia serie en SWDCLK** (22–33 Ω): sumarla al esquemático.
-- [x] **Posición del pin del patch** contra el DXF de Taoglas, y **altura del escalón** entre la base de 25 × 25 y el elemento de arriba, para sumar el apoyo de presión vertical en la tapa: resuelto el 02/12/2026 con el DXF y el STEP de Taoglas (v1.0). El footprint coincide (pin a 2,5 mm del centro, agujero de Ø1,0, pads de Ø1,2 y Ø2,2, despejes de Ø3,0 y Ø3,5). La base mide 4,0 mm de alto y el elemento de 18 × 18 está **corrido 1,5 mm hacia el pin**: el escalón queda de 5 mm al norte, 2 mm al sur y 3,5 mm a los costados. La tapa superior lleva tres apoyos con 0,2 mm de juego sobre el escalón (sección 5).
+- [x] **Posición del pin del patch** contra el DXF de Taoglas, y **altura del escalón** entre la base de 25 × 25 y el elemento de arriba, para sumar el apoyo de presión vertical en la tapa: resuelto el 02/12/2026 con el DXF y el STEP de Taoglas (v1.0). El footprint coincide (pin a 2,5 mm del centro, agujero de Ø1,0, pads de Ø1,2 y Ø2,2, despejes de Ø3,0 y Ø3,5). La base mide 4,0 mm de alto y el elemento de 18 × 18 está **corrido 1,5 mm hacia el pin**: el escalón queda de 5 mm al norte, 2 mm al sur y 3,5 mm a los costados. La tapa superior lleva tres apoyos con 0,4 mm de juego nominal sobre el escalón (sección 5).
 
 ### Prueba de ruteo (15/11/2026)
 

@@ -57,11 +57,17 @@ J_CELDA, H_GUIA = 0.4, 1.5
 PATCH_C, PATCH_HUECO = (25.0, 17.0), 26.2  # GVLB258.A de 25 x 25 +/- 0,4
 Z_GUIA_PATCH = 4.5
 # Apoyos que bajan del techo hasta el escalon de la base de 25 x 25 (4,0 mm de alto en el STEP de Taoglas,
-# 02/12/2026), con 0,2 de juego: frenan el patch contra los golpes sin tocar el elemento de 18 x 18, que esta
-# corrido 1,5 mm hacia el pin (y = 9,5 a 27,5). El escalon mide 5 mm al norte, 2 mm al sur (lado del pin,
-# muy angosto para un apoyo) y 3,5 mm a los costados: un apoyo al norte y dos a los costados, hacia el sur,
-# para que el centro de los tres quede cerca del centro del patch.
-Z_ESCALON_PATCH, J_APOYO = PCB_T + 4.0, 0.2
+# 02/12/2026): frenan el patch contra los golpes sin tocar el elemento de 18 x 18, que esta corrido 1,5 mm
+# hacia el pin (y = 9,5 a 27,5). El escalon mide 5 mm al norte, 2 mm al sur (lado del pin, muy angosto para
+# un apoyo) y 3,5 mm a los costados: un apoyo al norte y dos a los costados, corridos hacia el sur para que
+# el centro de masa del patch quede dentro del triangulo de los tres.
+# Juego de 0,4 mm NOMINAL: el STEP no trae el adhesivo de la base (detalle A de la hoja, sin espesor) y la
+# hoja no da tolerancia del alto de la base (solo 8,12 +/- 0,4 del total), asi que una cinta de 0,1-0,2 mm,
+# la tolerancia y el error de impresion se comen parte del juego. Que nunca apriete la ceramica ni cargue el
+# pin: se mide con la primera impresion y partes reales y se ajusta (o se suma una almohadilla blanda).
+# De costado, el elemento queda a 1,0 mm nominal de cada apoyo; el pin en el agujero de 1,0 limita cuanto
+# se corre el patch dentro del hueco (unos 0,4-0,6 mm), asi que no lo toca.
+Z_ESCALON_PATCH, J_APOYO = PCB_T + 4.0, 0.4
 APOYOS_PATCH = [(22.0, 28.0, 5.0, 8.5), (13.0, 15.0, 18.0, 24.0), (35.0, 37.0, 18.0, 24.0)]
 
 BARO = (45.0, 20.0)               # BMP581

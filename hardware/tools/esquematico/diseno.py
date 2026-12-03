@@ -150,7 +150,7 @@ gnss_rf = Sheet("gnss_rf", "Pod v0: gnss_rf",
         part("Antenna", "Patch L1/L5", {"1": "GNSS_ANT_PATCH"}, POD + "Taoglas_GVLB258.A_25x25mm",
              mpn="GVLB258.A", manufacturer="Taoglas",
              note="Principal (decisión del usuario, 09/11/2026): patch pasivo apilado L1 + L5 de 25 × 25 × 8,12 mm, 18 g, un pin "
-                  "a 2,5 mm del centro (a verificar contra el DXF de Taoglas). Pide 70 × 70 mm de tierra. La carcasa lo aprieta. Nunca ve DC"),
+                  "a 2,5 mm del centro (verificado contra el DXF de Taoglas, 02/12/2026). Pide 70 × 70 mm de tierra. La carcasa lo frena con tres apoyos. Nunca ve DC"),
         R0("GNSS_ANT_PATCH", "GNSS_ANT", note="Selector de antena: patch (montado). Se saca al usar la Taoglas"),
         part("Conn_Coax", "U.FL Taoglas", {"1": "GNSS_ANT_UFL", "2": "GND"}, UFL, mpn="U.FL-R-SMT-1(10)", lcsc="C88373", manufacturer="Hirose",
              note="Rescate y referencia de banco: Taoglas AGVLB.25B.07.0060A (activa) por cable de 60 mm"),

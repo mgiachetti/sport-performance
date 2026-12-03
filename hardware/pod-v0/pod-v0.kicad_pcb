@@ -6593,7 +6593,7 @@
 		(layer "F.Cu")
 		(uuid "446bfd5e-51f3-45b1-9823-9db19a3b3ed1")
 		(at 125 119.5)
-		(descr "Patch pasivo L1 + L5 Taoglas GVLB258.A, dibujado desde la hoja SPE-21-8-082-H (secciones 3, 4.2 y 4.3). Pin, pads y despejes verificados contra el DXF v1.0 de Taoglas (02/12/2026). Pide un plano de tierra de 70 x 70 mm. Verificar")
+		(descr "Patch pasivo L1 + L5 Taoglas GVLB258.A, dibujado desde la hoja SPE-21-8-082-H (secciones 3, 4.2 y 4.3). Pin, pads y despejes verificados contra el DXF v1.0 de Taoglas (02/12/2026). Pide un plano de tierra de 70 x 70 mm; el ajuste sobre una tierra chica se mide en el banco")
 		(tags "antena patch GNSS L1 L5 Taoglas GVLB258")
 		(property "Reference" "AE201"
 			(at 0 -15.875 0)
@@ -6690,7 +6690,7 @@
 				)
 			)
 		)
-		(property "Nota" "Principal (decisión del usuario, 09/11/2026): patch pasivo apilado L1 + L5 de 25 × 25 × 8,12 mm, 18 g, un pin a 2,5 mm del centro (a verificar contra el DXF de Taoglas). Pide 70 × 70 mm de tierra. La carcasa lo aprieta. Nunca ve DC"
+		(property "Nota" "Principal (decisión del usuario, 09/11/2026): patch pasivo apilado L1 + L5 de 25 × 25 × 8,12 mm, 18 g, un pin a 2,5 mm del centro (verificado contra el DXF de Taoglas, 02/12/2026). Pide 70 × 70 mm de tierra. La carcasa lo frena con tres apoyos. Nunca ve DC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

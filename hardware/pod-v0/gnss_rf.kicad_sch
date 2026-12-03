@@ -3597,7 +3597,7 @@
 		(property "LCSC" "" (at 40.64 152.4 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Fabricante" "Taoglas" (at 40.64 152.4 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Verificado" "no" (at 40.64 152.4 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Nota" "Principal (decisión del usuario, 09/11/2026): patch pasivo apilado L1 + L5 de 25 × 25 × 8,12 mm, 18 g, un pin a 2,5 mm del centro (a verificar contra el DXF de Taoglas). Pide 70 × 70 mm de tierra. La carcasa lo aprieta. Nunca ve DC" (at 40.64 152.4 0)
+		(property "Nota" "Principal (decisión del usuario, 09/11/2026): patch pasivo apilado L1 + L5 de 25 × 25 × 8,12 mm, 18 g, un pin a 2,5 mm del centro (verificado contra el DXF de Taoglas, 02/12/2026). Pide 70 × 70 mm de tierra. La carcasa lo frena con tres apoyos. Nunca ve DC" (at 40.64 152.4 0)
 			(effects (font (size 1.27 1.27)) hide)
 		)
 		(pin "1" (uuid "9e8684f5-0314-561a-82ff-6ca856953ef8"))
