@@ -148,7 +148,7 @@ Raytac revisa el esquemático y el layout de las placas que usan sus módulos (q
 
 ## 6. Taoglas: GVLB258.A en una tierra chica
 
-Desde el 09/11/2026 el patch es el **GVLB258.A**. Además del ajuste, se pide su **DXF**: la posición del pin del footprint sale hoy del dibujo de la sección 3 de la hoja.
+Desde el 09/11/2026 el patch es el **GVLB258.A**. El DXF y el STEP se bajaron de la página del producto el 02/12/2026 y el footprint coincide: la pregunta 4 ya no pide el DXF, solo el perfil de soldadura y la sujeción.
 
 > **Subject:** GVLB258.A tuning on a 50 × 70 mm ground plane (L1 + L5) and its DXF
 >
@@ -160,7 +160,7 @@ Desde el 09/11/2026 el patch es el **GVLB258.A**. Además del ajuste, se pide su
 > 1. What centre-frequency shift and efficiency loss do you expect at L1 and L5 on a 50 × 70 mm ground plane (patch centred near the top edge), and with a body 10–20 mm behind the board?
 > 2. Do you offer the GVLB258.A tuned for a smaller ground plane, or a variant with a different tuning, and at what MOQ?
 > 3. Your CSA.20 (passive antenna test, matching and fine tuning) and ISA.10 (integration review) services look like what we need: what do they cost, what do we send (2 sample boards?), and how long do they take?
-> 4. The DXF (or STEP) of the GVLB258.A footprint: we placed the pin 2.5 mm from the centre from the drawing in section 3 and would like to confirm it. Also the soldering profile for the pin, whether the patch can go through reflow, and how you recommend clamping it in an enclosure that sees 30–50 g impacts.
+> 4. We checked our footprint against your GVLB258.A v1.0 DXF and STEP, thank you. Remaining questions: the thickness of the base adhesive (detail A), the tolerance of the 4.0 mm base height, the soldering profile for the pin, whether the patch can go through reflow, and how you recommend clamping it in an enclosure that sees 30–50 g impacts. We plan three plastic stops about 0.4 mm above the 4.0 mm base shoulder, outside the 18 × 18 mm top element: is pressing on the shoulder acceptable, and does it detune the patch?
 > 5. Price and lead time at 10 / 100 / 500 units (DigiKey shows 895 in stock today).
 > 6. A short-pin version for our run of 100: the pin comes out 2.4 ± 0.4 mm below the ceramic, so through our 1.6 mm board it protrudes about 0.8 mm (up to 1.36 mm) over a battery that sits 1 mm below. Can you supply the GVLB258.A with the pin cut to about 1.6–1.8 mm (flush with the board after soldering), and at what MOQ and cost? Otherwise, is trimming the pin before mounting acceptable for you?
 >
@@ -228,7 +228,7 @@ Desde el 15/11/2026 la antena LoRa es la **M620720** en la placa (ADR 0105, "Reg
 > Our board is 6 layers, 50 × 70 mm, 1.6 mm thick (FR4, the second and fifth layers are solid ground planes). Because of the other antennas (a stacked L1/L5 GNSS patch on the opposite end, a BLE module on a long edge), the M620720 can only go on the **short (50 mm) edge**, close to a corner:
 > - Antenna on the bottom edge, rotated 180° from the drawing on page 5 (not mirrored): the feed end (pin 1) on the right, 8.4 mm from the right edge, and the pin 3 copper arm running left along the edge to P1. Copper 0.3 mm from the board edge (your demo board has 0.1 mm; our fab's minimum is 0.3 mm).
 > - Clearance with no metal on any layer: 16.0 × 10.95 mm (your 14.9 + 1.1 mm along the edge and 10.65 mm deep, plus our 0.2 mm), from x = 26.7 to 42.7 mm along the 50 mm edge. On the P1 side (left) the ground is the full plane, with a grounded M2 mounting hole (4.4 mm pad) 0.5 mm from the clearance. On the feed side (right) about 7 mm of board remain, with a corner notch for a stainless M2 enclosure screw: the ground tongue where P2 lands is 1.7 mm wide at its narrowest.
-> - The LiPo cell (aluminium pouch) sits 1 mm under the board and overlaps the inner 3 mm of the clearance; the user's body is 8–10 mm behind the board.
+> - The LiPo cell (aluminium pouch, 30 × 40 mm) sits 1 mm under the board and ends 5 mm before the clearance; the user's body is 8–10 mm behind the board.
 > - 50 Ω coplanar feed on the top layer, about 20 mm from the radio module to the feed pad (about 10 mm of it inside the clearance, as on your demo board), with your P1/P2 positions and a pi pad set at the entry of the clearance.
 >
 > Questions:
@@ -236,7 +236,7 @@ Desde el 15/11/2026 la antena LoRa es la **M620720** en la placa (ADR 0105, "Reg
 > 2. Orientation: we rotated your page 5 layout by 180° (pin 1 and the feed on the right, the pin 3 arm and P1 toward the left, board edge below the antenna), so the antenna sits on the board exactly as in your drawing, only turned. We did not mirror it. Is the radiator symmetric enough that a mirrored layout (feed on the left with the same edge) would also be valid, or must the orientation relative to the board edge be kept as drawn? Which side of the part carries the pin 1 mark?
 > 3. Could you review our layout (we can send the KiCad/Gerber files) and suggest a matching starting point (P1, P2 or a pi network) for 915–928 MHz on this board, inside the enclosure and on the body?
 > 4. The CAD footprint of the M620720 (Altium, DXF or Gerber) with the recommended copper, solder mask and paste: we drew ours from the image on page 5 of the datasheet and would like to check it (pad size, the copper arm from pin 3 to P1, the clearance shape, and the solder mask opening, which looks 2.0 mm deep against 2.1 mm of copper).
-> 5. Any guidance on nearby metal: the battery cell under part of the clearance, a grounded M2 board screw 0.5 mm from it on the P1 side, a stainless M2 enclosure screw about 3.7 mm from it on the feed side, and the effect of the body.
+> 5. Any guidance on nearby metal: the battery cell 5 mm from the clearance, a grounded M2 board screw 0.5 mm from it on the P1 side, a stainless M2 enclosure screw about 3.7 mm from it on the feed side, and the effect of the body.
 > 6. Availability of evaluation boards or samples, and price and lead time at 100 / 500 pcs (DigiKey shows 37,777 in stock and a 20-week factory lead time today).
 >
 > Best regards,

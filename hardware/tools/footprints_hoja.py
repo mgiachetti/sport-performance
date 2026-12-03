@@ -415,8 +415,11 @@ def bga525n6() -> Footprint:
 # chamfered corner at the top right, pin 2.5 +/- 0.3 mm from the centre towards the bottom of the front
 # view, Ø0.8 +/- 0.1), 4.2 "Antenna Footprint" (p.9: plated hole Ø1.0, top pad Ø1.2, bottom pad Ø2.2) and
 # 4.3 "Copper Clearance" (p.10: Ø3.0 without copper on the top and every other layer, Ø3.5 on the
-# bottom). The pin position comes from the drawing of section 3, not from Taoglas' DXF/STEP (their
-# download page answered 403): to check against the DXF. Origin at the pin. The clearances are keep-outs
+# bottom). Checked on 02/12/2026 against Taoglas' "GVLB258.A v1.0" DXF (pin 2.5 mm from the centre, hole
+# Ø1.0, pads Ø1.2 / Ø2.2, cutouts Ø3.0 / Ø3.5, 25 x 25 outline with R3.8 corners) and their STEP (pin Ø0.8
+# 2.4 mm long, 4.0 mm base, 18 x 18 top element 4.12 mm high and shifted 1.5 mm from the centre towards
+# the pin, so the shoulder is 5.0 mm wide away from the pin, 2.0 mm on the pin side and 3.5 mm on the
+# sides). The vendor files are not committed (unknown license). Origin at the pin. The clearances are keep-outs
 # for pours, tracks and vias (the pin's own pad stays allowed). The feed leaves on B.Cu from the Ø2.2 pad
 # (the ceramic covers the top and its ground), so the bottom one has to let that one track through: KiCad
 # keep-outs cannot filter by net, so on B.Cu only tracks are allowed and the RF_50 rules keep other nets
@@ -435,15 +438,15 @@ def gvlb258() -> Footprint:
     return Footprint(
         "Taoglas_GVLB258.A_25x25mm",
         "Patch pasivo L1 + L5 Taoglas GVLB258.A, dibujado desde la hoja SPE-21-8-082-H (secciones 3, 4.2 y 4.3). "
-        "Posición del pin desde el dibujo de la sección 3: a verificar contra el DXF de Taoglas. "
-        "Pide un plano de tierra de 70 x 70 mm. Verificar",
+        "Pin, pads y despejes verificados contra el DXF v1.0 de Taoglas (02/12/2026). "
+        "Pide un plano de tierra de 70 x 70 mm; el ajuste sobre una tierra chica se mide en el banco",
         "antena patch GNSS L1 L5 Taoglas GVLB258", pads, (12.5, 12.5), (12.75, 12.75), None,
         attr="through_hole", body_y=cy, courtyard_y=cy,
         keepouts=[("GVLB258_DESPEJE_SUP", ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu"), ("pads",), circle(1.5)),
                   ("GVLB258_DESPEJE_INF", ("B.Cu",), ("pads", "tracks"), circle(1.75))],
-        fab_texts=[("Elemento superior 18 x 18", 0, cy - 7.5, 0.6)],
+        fab_texts=[("Elemento 18 x 18, 1,5 hacia el pin", 0, cy - 7.5, 0.6)],
         comments=[("text", "Esquina chaflanada arriba a la derecha (sección 3)", 0, cy - 10.5),
-                  ("text", "Pin a 2,5 mm del centro: verificar contra el DXF", 0, 1.5),
+                  ("text", "Pin a 2,5 mm del centro (DXF de Taoglas v1.0)", 0, 1.5),
                   ("text", "Plano de tierra recomendado 70 x 70 mm", 0, cy + 9),
                   ("text", "Alimentación por B.Cu desde el pad de 2,2 mm; nunca DC", 0, cy + 10)])
 
