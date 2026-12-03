@@ -56,6 +56,13 @@ J_CELDA, H_GUIA = 0.4, 1.5
 
 PATCH_C, PATCH_HUECO = (25.0, 17.0), 26.2  # GVLB258.A de 25 x 25 +/- 0,4
 Z_GUIA_PATCH = 4.5
+# Apoyos que bajan del techo hasta el escalon de la base de 25 x 25 (4,0 mm de alto en el STEP de Taoglas,
+# 02/12/2026), con 0,2 de juego: frenan el patch contra los golpes sin tocar el elemento de 18 x 18, que esta
+# corrido 1,5 mm hacia el pin (y = 9,5 a 27,5). El escalon mide 5 mm al norte, 2 mm al sur (lado del pin,
+# muy angosto para un apoyo) y 3,5 mm a los costados: un apoyo al norte y dos a los costados, hacia el sur,
+# para que el centro de los tres quede cerca del centro del patch.
+Z_ESCALON_PATCH, J_APOYO = PCB_T + 4.0, 0.2
+APOYOS_PATCH = [(22.0, 28.0, 5.0, 8.5), (13.0, 15.0, 18.0, 24.0), (35.0, 37.0, 18.0, 24.0)]
 
 BARO = (45.0, 20.0)               # BMP581
 Z_VENT, R_VENT = 7.2, 0.75
@@ -197,6 +204,7 @@ def construir():
         for sy in (1, -1):
             sup = U(sup, escuadra(PATCH_C[0] - sx * h, PATCH_C[1] - sy * h, sx, sy, 6.0, 1.2,
                                   Z_GUIA_PATCH, Z_TECHO + 0.5))
+    sup = U(sup, *[caja(x0, x1, y0, y1, Z_ESCALON_PATCH + J_APOYO, Z_TECHO + 0.5) for x0, x1, y0, y1 in APOYOS_PATCH])
     bx, by = BARO
     zc = Z_UNION + J_VERT
     camara = U(caja(bx - 2.5, CX1 + 0.5, by - 2.5, by + 2.5, zc, Z_TECHO + 0.5),

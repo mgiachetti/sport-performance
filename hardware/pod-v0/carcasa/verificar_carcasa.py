@@ -22,7 +22,7 @@ d=np.load(sys.argv[1]); inf,sup,xs,ys,zs=d['inf'],d['sup'],d['xs'],d['ys'],d['zs
 P=g.PASO; out=sys.argv[2]
 print('solape entre tapas (voxeles):', int(((inf<-0.02)&(sup<-0.02)).sum()))
 comp={
- 'patch (max)':(12.5,37.5,4.5,29.5,1.6,10.12),'LC29H':(0.8,16.8,33.65,45.85,1.6,4.3),
+ 'base del patch (25 x 25 +/- 0,4, 4,0 de alto)':(12.3,37.7,4.3,29.7,1.6,5.6),'elemento de 18 x 18 del patch (corrido 1,5 hacia el pin; max)':(15.8,34.2,9.3,27.7,5.6,10.12),'LC29H':(0.8,16.8,33.65,45.85,1.6,4.3),
  'cadena RF':(17.1,28.4,32.1,49.9,1.6,2.6),'U.FL Taoglas enchufado':(17.4,21.0,33.4,37.4,1.6,4.1),
  'BMD-340':(0,15,50,60.2,1.6,3.5),'IMU':(27.25,29.75,35.0,38.0,1.6,2.5),
  'BMP581':(44,46,19,21,1.6,2.4),'NAND':(19,27,52.5,58.5,1.6,2.4),'buck (U103, L101 al este, C105, C106 en 0805 de 1,35 mm)':(18.25,24.0,58.88,65.25,1.6,2.95),

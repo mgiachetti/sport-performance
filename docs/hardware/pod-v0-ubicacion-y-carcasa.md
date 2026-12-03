@@ -125,7 +125,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 |---|---|---|
 | GNSS (patch) | Arriba, centrado, con tierra continua debajo | Es la mejor ubicación posible, pero **no cumple del todo**: la hoja pide 70 × 70 mm de tierra y la placa tiene 50 × 70. L5 se valida en el banco |
 | BLE (BMD-340) | Al ras del borde, con 4,4 × 15 mm sin cobre en ninguna capa | Cumple. La celda queda a 7,6 mm |
-| LoRa (M620720, desde el 15/11/2026) | En el extremo opuesto al patch, a 40 mm o más; al borde de la placa con 14,9 + 1,1 × 10,65 mm sin metal en ninguna capa (hoja, p.5) | Cumple la distancia al patch (unos 53 mm entre centros) y el despeje. **No es la placa de la hoja**: AVX la mide en el borde largo de 40 × 100 mm y acá va en el borde corto de 50 × 70, con la celda debajo de 3 mm del despeje y el cuerpo atrás: ver abajo |
+| LoRa (M620720, desde el 15/11/2026) | En el extremo opuesto al patch, a 40 mm o más; al borde de la placa con 14,9 + 1,1 × 10,65 mm sin metal en ninguna capa (hoja, p.5) | Cumple la distancia al patch (unos 53 mm entre centros) y el despeje. **No es la placa de la hoja**: AVX la mide en el borde largo de 40 × 100 mm y acá va en el borde corto de 50 × 70, con la celda a 5 mm del despeje (desde el 30/11/2026) y el cuerpo atrás: ver abajo |
 
 - **El DWM3000 salió de la v0 el 15/11/2026** (ADR 0105): necesitaba la antena afuera de la placa y una carcasa propia. El banco de UWB (B-911) usa un Qorvo DWM3000EVB cableado a puntos de prueba (sección 3).
 - **Por qué salió la FPC (estudio del 14/11/2026, queda como registro).** La FPC de LoRa, tal como estaba, iba a quedar muy desafinada. Pegada en la pared interna de abajo queda a unos 0,5 mm del borde de la placa (y de su tierra) a lo largo de sus 38 mm, a unos 3 mm de los tornillos de cierre de acero y a unos 6 mm del de la placa (`H305`). La especificación de aplicación de Molex (AS-2111400100, secciones 5 y 6) pide **5 mm o más** entre la antena y un plano de tierra, paralelo o perpendicular (la eficiencia baja cuanto más cerca está), el **cable a 5 mm o más del borde de la FPC** y nunca sobre metal. Sus números (más de 55 % y 60 % de eficiencia, 0,3 y 1,0 dBi) son sobre un bloque de PC/ABS de 1,5 mm, casi en espacio libre, y la misma hoja avisa que en el equipo se pierden 1 a 2 dB y que la resonancia se corre y se corrige con adaptación.
@@ -152,9 +152,9 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 - Los tornillos de la placa de arriba, a unos 5–7 mm del patch.
 - Los tornillos de cierre de abajo: quedan a unos 4 mm de la antena BLE, y el de la derecha a unos 3,7 mm del despeje de la antena LoRa (la muesca, a 2 mm), del lado de la alimentación y de P2. **Medir el S11 y el RSSI con tornillos de acero y de nylon**; si desafinan, se cambian por M2 de nylon sin tocar la carcasa.
 - El tornillo de la placa de abajo (`H305`, metalizado a GND, en (24; 66)): su pad queda a 0,5 mm del despeje de la antena LoRa, del lado de P1 y del final del brazo. Medir con y sin tornillo (y con uno de nylon).
-- La celda debajo de los 3 mm de adentro del despeje de la antena LoRa.
+- La celda, a 5 mm del despeje de la antena LoRa desde el 30/11/2026 (antes se metía 3 mm debajo).
 - Las escuadras de plástico que sostienen el patch y el adhesivo de sus esquinas.
-- El techo de la tapa superior sobre el patch (a unos 0,4–0,8 mm de su cara de arriba) y el apoyo de presión contra el borde de la base.
+- El techo de la tapa superior sobre el patch (a unos 0,4–0,8 mm de su cara de arriba) y los tres apoyos sobre el escalón de la base (desde el 02/12/2026: uno al norte, de x = 22 a 28 e y = 5 a 8,5, y dos a los costados, de y = 18 a 24, a 0,2 mm sobre el escalón).
 
 ## 6. Apilado, batería y contactos
 
@@ -290,7 +290,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 - [x] **Regla nueva del LNA** (15/11/2026): con los 0,5 mm de RF_50 contra pads de otras redes no se podía entrar al LNA (pads a 0,4 mm); "RF_50: pistas contra los pads del LNA" baja a 0,1 mm solo contra los pads de `U205` que no son GND (`hardware/README.md`).
 - [x] **Excepción del buzzer** (15/11/2026): sus dos pads mecánicos a 0,2 mm del borde (sección 3). A confirmar con PCBWay.
 - [ ] **Resistencia serie en SWDCLK** (22–33 Ω): sumarla al esquemático.
-- [ ] **Posición del pin del patch** contra el DXF de Taoglas, y **altura del escalón** entre la base de 25 × 25 y el elemento de arriba, para sumar el apoyo de presión vertical en la tapa.
+- [x] **Posición del pin del patch** contra el DXF de Taoglas, y **altura del escalón** entre la base de 25 × 25 y el elemento de arriba, para sumar el apoyo de presión vertical en la tapa: resuelto el 02/12/2026 con el DXF y el STEP de Taoglas (v1.0). El footprint coincide (pin a 2,5 mm del centro, agujero de Ø1,0, pads de Ø1,2 y Ø2,2, despejes de Ø3,0 y Ø3,5). La base mide 4,0 mm de alto y el elemento de 18 × 18 está **corrido 1,5 mm hacia el pin**: el escalón queda de 5 mm al norte, 2 mm al sur y 3,5 mm a los costados. La tapa superior lleva tres apoyos con 0,2 mm de juego sobre el escalón (sección 5).
 
 ### Prueba de ruteo (15/11/2026)
 

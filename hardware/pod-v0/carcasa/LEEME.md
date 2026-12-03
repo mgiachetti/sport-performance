@@ -89,7 +89,7 @@ Los campos se calculan en el sistema de la placa, que es de mano izquierda (el d
 - No está impresa ni probada.
 - Las posiciones salen de la propuesta del 14/11/2026, con los cambios de la antena LoRa del 15/11/2026 (`docs/hardware/pod-v0-ubicacion-y-carcasa.md`), no del KiCad.
 - Los herrajes son medidas genéricas: hay que ajustarlas a las partes reales.
-- Falta la altura del escalón del patch (DXF de Taoglas) para sumar el apoyo de presión vertical.
+- Los tres apoyos del patch (desde el 02/12/2026, con el STEP de Taoglas: base de 4,0 mm y elemento de 18 × 18 corrido 1,5 mm hacia el pin) bajan del techo hasta 0,2 mm sobre el escalón de la base. Si el juego no alcanza para frenar el patch, se suma una almohadilla de espuma o elastómero de 0,5 mm en cada uno; se prueba con la primera impresión y con el NanoVNA.
 - Los juegos de la variante de filamento son un punto de partida: se ajustan con la primera impresión.
 - Cuánta luz llega a la ventana depende del material transparente; hay que probarlo con el LED real.
 - Los tornillos de las esquinas de abajo quedan cerca de la antena BLE y de la antena LoRa (el de la derecha, a unos 3,7 mm del despeje, del lado de la alimentación): hay que medir con tornillos de acero y de nylon.

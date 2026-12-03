@@ -6593,7 +6593,7 @@
 		(layer "F.Cu")
 		(uuid "446bfd5e-51f3-45b1-9823-9db19a3b3ed1")
 		(at 125 119.5)
-		(descr "Patch pasivo L1 + L5 Taoglas GVLB258.A, dibujado desde la hoja SPE-21-8-082-H (secciones 3, 4.2 y 4.3). Posición del pin desde el dibujo de la sección 3: a verificar contra el DXF de Taoglas. Pide un plano de tierra de 70 x 70 mm. Verificar")
+		(descr "Patch pasivo L1 + L5 Taoglas GVLB258.A, dibujado desde la hoja SPE-21-8-082-H (secciones 3, 4.2 y 4.3). Pin, pads y despejes verificados contra el DXF v1.0 de Taoglas (02/12/2026). Pide un plano de tierra de 70 x 70 mm. Verificar")
 		(tags "antena patch GNSS L1 L5 Taoglas GVLB258")
 		(property "Reference" "AE201"
 			(at 0 -15.875 0)
@@ -6740,7 +6740,7 @@
 				)
 			)
 		)
-		(fp_text user "Pin a 2,5 mm del centro: verificar contra el DXF"
+		(fp_text user "Pin a 2,5 mm del centro (DXF de Taoglas v1.0)"
 			(at 0 1.5 0)
 			(layer "Cmts.User")
 			(uuid "878b65ea-0749-4524-b8d9-61e6d06372ae")
@@ -6773,7 +6773,7 @@
 				)
 			)
 		)
-		(fp_text user "Elemento superior 18 x 18"
+		(fp_text user "Elemento 18 x 18, 1,5 hacia el pin"
 			(at 0 -10 0)
 			(layer "F.Fab")
 			(uuid "620eb35f-3f42-4549-ae54-fc8570a8fe70")
