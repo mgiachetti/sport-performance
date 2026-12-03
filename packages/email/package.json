@@ -23,15 +23,15 @@
   },
   "dependencies": {
     "@react-email/components": "1.0.12",
-    "@react-email/render": "2.2.0",
+    "@react-email/render": "2.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "resend": "6.37.0"
+    "resend": "6.40.0"
   },
   "devDependencies": {
     "@sport-performance/config": "workspace:*",
     "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "eslint": "10.14.0",
     "typescript": "6.0.3",
