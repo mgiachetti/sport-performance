@@ -2035,7 +2035,7 @@
 		(property "LCSC" "C2682616" (at 317.5 35.56 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Fabricante" "Analog Devices" (at 317.5 35.56 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Verificado" "no" (at 317.5 35.56 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Nota" "VDD y CELL en la celda; I2C 0x36 (no verificada)" (at 317.5 35.56 0)
+		(property "Nota" "VDD y CELL en la celda; I2C 0x36 (19-6171 rev. 7, verificada el 04/12/2026)" (at 317.5 35.56 0)
 			(effects (font (size 1.27 1.27)) hide)
 		)
 		(pin "1" (uuid "7ccd4f29-079c-5660-982a-940a9757ccf2"))
