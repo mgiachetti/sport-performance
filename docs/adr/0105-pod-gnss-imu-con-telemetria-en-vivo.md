@@ -419,3 +419,11 @@ Ninguno justificaba volver a rutear una placa terminada.
 `D601` pasa de la SMF12A unidireccional a la **SMF12CA bidireccional** (Littelfuse, mismo SOD-123FL y mismos pads; LCSC C1851360). Con VBUS invertido en los pads, la unidireccional conducía en directa y se llevaba la corriente de la base. La bidireccional no conduce hasta los 13,3 V de ruptura, y detrás el TPS259470A bloquea hasta −15 V en la entrada (SLVSFC9C, sección 7.3.1). Cuesta unos US$ 0,05 más por placa.
 
 La protección de la celda invertida (un PMOS AO3401A en serie con BAT) queda afuera de este cambio: alrededor de J101 no hay lugar sin volver a rutear señales de las capas externas e internas.
+
+### 2026-12-04: PMOS contra la celda invertida
+
+Se agrega el **AO3401A** (`Q102`) en serie con la celda: drenador al pad 1 de `J101`, fuente a BAT y gate a GND. Si la ficha de la celda viene cruzada, el BQ25180, el MAX17048 y el LDO de V_BCKP (−0,3 V de máximo) ya no se queman. Cuesta unos US$ 0,06 por placa y unos 30 mV a 350 mA.
+
+Alrededor de `J101` no había lugar sin mover señales. El PMOS va en la cara de abajo, sobre la bajada de BAT hacia el medidor. El pad 1 del conector ahora sale solo por el borde hasta el drenador, y la fuente alimenta la vía del cargador y la rama del medidor.
+
+Para hacerle lugar se movieron el fiducial `FID306` y una vía de HALL_INT, y se sacó una de las dos vías de GND de `R106` y `R107`. El DRC con paridad da 0/0/0 y la carcasa no choca. Esto reemplaza la nota de la entrada anterior, que lo dejaba afuera.

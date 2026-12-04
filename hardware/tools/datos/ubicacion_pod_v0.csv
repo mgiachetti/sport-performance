@@ -12,6 +12,7 @@ C110,9.55,43.6,90,B,no,
 J101,12.6,66.0,0,B,no,
 L101,22.9,62.0,270,F,no,"movida al rutear (15/11/2026): inductor del buck-boost al lado de LX1/LX2 (hoja del TPS63900, layout)"
 Q101,47.4,52.2,90,B,no,
+Q102,18.96,67.5,0,B,no,"PMOS de la celda invertida (04/12/2026): drenador a la rama del conector (por el borde), fuente a la vía del cargador y a la subida de BAT al medidor"
 R101,44.0,52.0,0,B,no,
 R102,44.0,53.1,0,B,no,
 R103,17.85,60.6,0,B,no,
@@ -133,7 +134,7 @@ FID302,48.7,35.4,0,F,no,
 FID303,42.0,3.0,0,F,no,
 FID304,8.0,3.0,0,B,no,"fiducial de abajo (29/11/2026, revisión): la cara de abajo lleva 77 piezas"
 FID305,45.5,14.5,0,B,no,fiducial de abajo
-FID306,20.5,67.5,0,B,no,fiducial de abajo
+FID306,22.0,62.25,0,B,no,"fiducial de abajo; movido el 04/12/2026 para dejarle lugar al PMOS Q102"
 H301,2.45,21.7,0,F,no,agujero de herramienta
 H302,6.0,64.6,0,F,no,agujero de herramienta
 H303,6,8,0,F,sí,

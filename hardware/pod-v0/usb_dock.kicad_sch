@@ -733,7 +733,7 @@
 		(property "LCSC" "C1851360" (at 71.12 50.8 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Fabricante" "Littelfuse" (at 71.12 50.8 0) (effects (font (size 1.27 1.27)) hide))
 		(property "Verificado" "no" (at 71.12 50.8 0) (effects (font (size 1.27 1.27)) hide))
-		(property "Nota" "TVS bidireccional de 12 V de stand-off (13,3 V de ruptura mínima, engrape de 19,9 V a 10,1 A, 200 W): con VBUS invertido no conduce y el eFuse bloquea hasta −15 V (SLVSFC9C 7.3.1). Antes SMF12A unidireccional, que conducía en directa con la polaridad invertida (04/12/2026)" (at 71.12 50.8 0)
+		(property "Nota" "TVS bidireccional de 12 V de stand-off (13,3 V de ruptura mínima, engrape de 19,9 V a 10,1 A, 200 W con 10/1000 µs): con VBUS invertido no conduce y el eFuse bloquea hasta −15 V (SLVSFC9C 7.3.1). Antes SMF12A unidireccional, que conducía en directa con la polaridad invertida (04/12/2026)" (at 71.12 50.8 0)
 			(effects (font (size 1.27 1.27)) hide)
 		)
 		(pin "1" (uuid "ffda3d9f-b724-53c7-a00a-5bce4bf0fa56"))
