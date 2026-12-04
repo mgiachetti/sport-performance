@@ -452,26 +452,29 @@ def gvlb258() -> Footprint:
 
 
 # KYOCERA AVX M620720 (ISM 868/915 MHz ceramic chip antenna, 6.00 x 2.00 x 1.08 mm, pins 1 Feed, 2 Dummy,
-# 3 Ground). Data sheet TDS-ANT-0048 rev. 4: p.2 "Antenna Dimensions" and p.5 "Board Layout" (demo board of
-# 40 x 100 mm, antenna on the long edge). The p.5 drawing is an image only: every number below was read from
-# a render of it, NOT from KYOCERA AVX's CAD footprint (to check against their Altium/DXF if they send it,
-# cotizacion/consultas.md, consulta 9). Drawing frame, as printed: board edge at the top, x along the edge from
-# the feed end of the antenna (pin 1 on the left), y down from the antenna's outer edge. Pads 2.1 mm deep
-# (y 0 to 2.1): pin 1 x -0.1 to 1.0, pin 2 2.45 to 3.55, pin 3 5.0 to 6.1; the copper arm of pin 3 (copper
-# only, under the mask) runs along the edge (y 0 to 0.7) to x 14.4, where the tuning capacitor P1 (0402, pads
-# 13.9-14.4 and 14.9-15.4) goes to the ground beyond the cut-out. The 50 ohm feed leaves pin 1 inward along the
-# feed end, with the shunt P2 (0402, pads -1.6 to -1.1 and -0.6 to -0.1, y 2.4 to 3.2) to the ground tongue.
-# No metal on any layer from x -1.1 to 14.9 and from the edge to y 10.65 (AVX removes the top metal to 8.1
-# next to the feed; here it is the full rectangle). AVX puts the antenna 0.1 mm from the board edge; here
-# 0.3 mm (PCBWay's copper-to-edge minimum, pod-v0.kicad_dru), so the keep-out is 10.95 mm deep. The mask view
-# of p.5 seems to open the pads about 2.0 mm deep against 2.1 of copper: here the opening follows the copper
-# (to check with the CAD).
+# 3 Ground). Data sheet TDS-ANT-0048 rev. 4 (p.2 "Antenna Dimensions", p.5 "Board Layout", an image only) and,
+# since 04/12/2026, AVX's DXF of the demo board M620720-01 (M620720-01_Layout_D-01.dxf, public download on
+# kyocera-avx.com; not committed, its license is unknown). Every number below matches that DXF within 0.1 mm.
+# Drawing frame: board edge at the top, x along the edge from the feed end of the antenna (pin 1 on the left),
+# y down from the antenna's outer edge. In the DXF the body spans y 0 to 2.0; copper of pins 1 and 3 from -0.1 to
+# 2.1 and of pin 2 from 0 to 2.0; here the three pads are 2.1 deep (y 0 to 2.1: pins 1 and 3 are 0.1 mm shorter on the edge side, pin 2 0.1 mm longer inward): pin 1
+# x -0.1 to 1.0, pin 2 2.45 to 3.55, pin 3 5.0 to 6.1. The copper arm of pin 3 (copper only, under the mask) runs
+# along the edge to x 14.4, 0.8 wide as in the DXF (there y -0.1 to 0.7; here 0 to 0.8, so the copper keeps
+# 0.3 mm to the board edge), where the tuning capacitor P1 (0402, pads 13.9-14.4 and 14.9-15.4, y -0.1 to 0.7)
+# goes to the ground beyond the cut-out. The 50 ohm feed leaves pin 1 straight inward, about 1 mm from the ground
+# on its feed-end side (DXF: a 1.1 mm line, x -0.1 to 1.0, with the ground at x -1.1), with the shunt P2 (0402,
+# pads -1.6 to -1.1 and -0.6 to -0.1, y 2.4 to 3.2) on its outer side to that ground. No metal on any layer from
+# x -1.1 to 14.9 and from the edge to y 10.65 (the DXF's bottom metal; its top metal steps in to x -0.6 below
+# y 8.2 next to the feed; here it is the full rectangle). AVX puts the copper 0.2 mm from the board edge (0.3 to
+# the body); here 0.3 mm (PCBWay's copper-to-edge minimum, pod-v0.kicad_dru), so the keep-out is 10.95 mm deep.
+# The DXF opens the mask of pins 1 and 3 at 1.0 x 2.0 (inside the copper, over the body) and of pin 2 at
+# 1.1 x 2.0; here the opening follows the copper.
 # Footprint frame = the drawing, NOT mirrored: origin at the centre of the body, board edge on the -y side
 # (y = -1.35) and pin 1 (feed) on the -x end at rotation 0. On the pod's bottom edge it goes rotated 180 deg
 # (pin 1 on the right, the arm and P1 to the left). The courtyard covers the body and the three pads only, so
 # the 0402 courtyards of P1 (C314) and P2 (C313) at their drawing places do not overlap it; the arm is
 # copper of pad 3 outside the courtyard. P1, P2 and the feed are drawn on Cmts.User.
-M620720_EDGE = 0.3  # copper of the antenna to the board edge (AVX: 0.1)
+M620720_EDGE = 0.3  # copper of the antenna to the board edge (AVX's DXF: 0.2)
 
 
 def m620720() -> Footprint:
@@ -483,32 +486,32 @@ def m620720() -> Footprint:
 
     pads = [Pad("1", "rect", fx(0.45), 0, 1.1, 2.1), Pad("2", "rect", 0, 0, 1.1, 2.1), Pad("3", "rect", fx(5.55), 0, 1.1, 2.1)]
     # The arm of pin 3: copper only, under the solder mask as in AVX's drawing (no paste); P1's own pad opens it.
-    ax, ay = fx(6.1) + 0.2, fy(0.35)
-    arm = [(fx(6.0) - ax, fy(0.0) - ay), (fx(14.4) - ax, fy(0.0) - ay), (fx(14.4) - ax, fy(0.7) - ay),
-           (fx(6.0) - ax, fy(0.7) - ay)]
-    pads.append(Pad("3", "custom", ax, ay, 0.4, 0.7, ("F.Cu",), poly=arm))
+    ax, ay = fx(6.1) + 0.2, fy(0.4)
+    arm = [(fx(6.0) - ax, fy(0.0) - ay), (fx(14.4) - ax, fy(0.0) - ay), (fx(14.4) - ax, fy(0.8) - ay),
+           (fx(6.0) - ax, fy(0.8) - ay)]
+    pads.append(Pad("3", "custom", ax, ay, 0.4, 0.8, ("F.Cu",), poly=arm))
     edge = fy(-M620720_EDGE)
     keepout = [(fx(-1.1), edge), (fx(14.9), edge), (fx(14.9), fy(10.65)), (fx(-1.1), fy(10.65))]
     crt_top, crt_bottom = fy(-0.25), fy(2.3)  # pads + 0.25 toward the edge; 2.3 stays clear of P2 (from 2.33)
     return Footprint(
         "KyoceraAVX_M620720_6.0x2.0mm",
-        "Antena chip ISM 868/915 MHz KYOCERA AVX M620720, dibujada desde la imagen de la hoja TDS-ANT-0048 rev. 4 "
-        "(p.2 y p.5), en la misma orientación que el dibujo (borde de la placa arriba, pin 1 a la izquierda; en el "
-        "borde de abajo del pod va girada 180°): pads, brazo del pin 3 hasta P1 y despeje de 16,0 x 10,95 mm en "
-        "todas las capas (solo la alimentación de 50 ohm y los pads de P1 y P2 entran). Cobre a 0,3 mm del borde "
-        "(AVX: 0,1). Verificar contra el footprint CAD de AVX",
+        "Antena chip ISM 868/915 MHz KYOCERA AVX M620720, verificada contra el DXF de la placa de evaluación de AVX "
+        "(M620720-01_Layout_D-01, 04/12/2026; hoja TDS-ANT-0048 rev. 4), en la misma orientación que el dibujo (borde de "
+        "la placa arriba, pin 1 a la izquierda; en el borde de abajo del pod va girada 180°): pads, brazo del pin 3 "
+        "de 0,8 mm hasta P1 y despeje de 16,0 x 10,95 mm en todas las capas (solo la alimentación de 50 ohm y los pads "
+        "de P1 y P2 entran). Cobre a 0,3 mm del borde (AVX: 0,2)",
         "antena chip LoRa 868 915 MHz KYOCERA AVX M620720", pads, (3.0, 1.0), (3.35, (crt_bottom - crt_top) / 2),
         (fx(-0.5), 0), courtyard_y=(crt_top + crt_bottom) / 2, ref_at=(0, fy(3.9)),
         keepouts=[("M620720_DESPEJE", ("*.Cu",), ("tracks", "pads"), keepout)],
         comments=[("line", fx(-1.1), edge, fx(14.9), edge),
                   ("text", "Borde de la placa (0,3 mm del cobre)", fx(6.9), edge - 0.6),
-                  ("line", fx(13.9), fy(0.0), fx(15.4), fy(0.0)), ("line", fx(13.9), fy(0.7), fx(15.4), fy(0.7)),
+                  ("line", fx(13.9), fy(0.0), fx(15.4), fy(0.0)), ("line", fx(13.9), fy(0.8), fx(15.4), fy(0.8)),
                   ("text", "P1 (C314) a GND", fx(14.65), fy(1.4)),
                   ("line", fx(-1.6), fy(2.4), fx(-0.1), fy(2.4)), ("line", fx(-1.6), fy(3.2), fx(-0.1), fy(3.2)),
                   ("text", "P2 (C313)", fx(-0.85), fy(3.9)),
                   ("line", fx(0.45), fy(2.1), fx(0.45), fy(10.65)),
                   ("text", "Alimentación de 50 ohm (L1)", fx(4.5), fy(6.0)),
-                  ("text", "Sin metal en ninguna capa (TDS-ANT-0048 p.5, leído de la imagen)", fx(6.9), fy(9.0))])
+                  ("text", "Sin metal en ninguna capa (DXF de AVX, placa M620720-01)", fx(6.9), fy(9.0))])
 
 
 FOOTPRINTS = [bmd340, rpw0010a, dsk0010a, ybg0008, cpg03, lc29h, dwm3000, adxl372, b8389, bga525n6, gvlb258, m620720]

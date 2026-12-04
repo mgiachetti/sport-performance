@@ -171,7 +171,7 @@ Antes de pedir, se manda **el diseño (no solo los Gerbers)** para una revisión
 | BMD-340 | Resuelto (09/11/2026): DigiKey 10.055, FCC 2AA9B10, IC 12208A-10, CE | Pedir la revisión -10 |
 | XL-1615RGBC-RF | Parte poco conocida, hoja sin verificar | Alternativa conocida |
 | DW3110 / DWM3000 | Sin stock | Fuera de la v0 desde el 15/11/2026; el banco de UWB (B-911) usa un DWM3000EVB |
-| Antena chip M620720 | Una sola fuente (DigiKey 37.777, fábrica 20 semanas, 15/11/2026); footprint dibujado desde la imagen de la hoja | Comprar 150 al aprobar la v0; CAD y revisión de AVX (consulta 9); rescate por el U.FL de prueba con la Molex |
+| Antena chip M620720 | Una sola fuente (DigiKey 37.777, fábrica 20 semanas, 15/11/2026); footprint verificado contra el DXF de AVX (04/12/2026) | Comprar 150 al aprobar la v0; revisión de la ubicación por AVX (consulta 9); rescate por el U.FL de prueba con la Molex |
 | W25N02 vs W25N04 | Resuelto (09/11/2026): la v0 monta la W25N02KV de 2 Gbit (unas 8 sesiones de 3 h, 7,81 a 100) | La W25N04KV de 4 Gbit (14,59 a 100) en el mismo lugar si hace falta más capacidad |
 | Partes de alimentación | Todavía candidatas | Elegir y cotizar |
 

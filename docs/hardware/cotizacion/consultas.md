@@ -217,9 +217,9 @@ Plan de stock en [`costos.md`](costos.md) y auditoría parte por parte en [`stoc
 
 ## 9. KYOCERA AVX: antena chip M620720 en el borde corto
 
-Desde el 15/11/2026 la antena LoRa es la **M620720** en la placa (ADR 0105, "Registro de decisiones"). La hoja muestra la antena en el **borde largo** de una placa de 40 × 100 mm; la nuestra va en el **borde corto** de una de 50 × 70, y el footprint se dibujó desde la imagen de la p.5 (no hay CAD en la hoja). Adjuntos: el dibujo de la zona (captura de KiCad con la zona `LORA_ANTENA`, el Ra-01SH, la alimentación y la celda debajo) y el apilado de 6 capas.
+Desde el 15/11/2026 la antena LoRa es la **M620720** en la placa (ADR 0105, "Registro de decisiones"). La hoja muestra la antena en el **borde largo** de una placa de 40 × 100 mm; la nuestra va en el **borde corto** de una de 50 × 70, y el footprint está verificado contra el DXF de la placa de evaluación que AVX publica (04/12/2026), así que ya no se pide el CAD. Adjuntos: el dibujo de la zona (captura de KiCad con la zona `LORA_ANTENA`, el Ra-01SH, la alimentación y la celda debajo) y el apilado de 6 capas.
 
-> **Subject:** M620720 layout review on a 50 × 70 mm 6-layer board (short edge), CAD footprint and matching
+> **Subject:** M620720 layout review on a 50 × 70 mm 6-layer board (short edge) and matching
 >
 > Hello KYOCERA AVX antenna team,
 >
@@ -229,15 +229,14 @@ Desde el 15/11/2026 la antena LoRa es la **M620720** en la placa (ADR 0105, "Reg
 > - Antenna on the bottom edge, rotated 180° from the drawing on page 5 (not mirrored): the feed end (pin 1) on the right, 8.4 mm from the right edge, and the pin 3 copper arm running left along the edge to P1. Copper 0.3 mm from the board edge (your demo board has 0.1 mm; our fab's minimum is 0.3 mm).
 > - Clearance with no metal on any layer: 16.0 × 10.95 mm (your 14.9 + 1.1 mm along the edge and 10.65 mm deep, plus our 0.2 mm), from x = 26.7 to 42.7 mm along the 50 mm edge. On the P1 side (left) the ground is the full plane, with a grounded M2 mounting hole (4.4 mm pad) 0.5 mm from the clearance. On the feed side (right) about 7 mm of board remain, with a corner notch for a stainless M2 enclosure screw: the ground tongue where P2 lands is 1.7 mm wide at its narrowest.
 > - The LiPo cell (aluminium pouch, 30 × 40 mm) sits 1 mm under the board and ends 5 mm before the clearance; the user's body is 8–10 mm behind the board.
-> - 50 Ω coplanar feed on the top layer, about 20 mm from the radio module to the feed pad (about 10 mm of it inside the clearance, as on your demo board), with your P1/P2 positions and a pi pad set at the entry of the clearance.
+> - 50 Ω coplanar feed on the top layer from the radio module to the clearance, then, inside the clearance, a 1.1 mm line aligned with pin 1 and 1.0 mm from the ground edge, as in the DXF of your M620720-01 evaluation board (about 9 mm long), with your P1/P2 positions and a pi pad set at the entry of the clearance. Our footprint matches that DXF within 0.1 mm.
 >
 > Questions:
 > 1. Is this placement on the short edge acceptable, and what efficiency and frequency shift should we expect compared with your 40 × 100 mm demo board? Would you recommend a different position along the edge?
 > 2. Orientation: we rotated your page 5 layout by 180° (pin 1 and the feed on the right, the pin 3 arm and P1 toward the left, board edge below the antenna), so the antenna sits on the board exactly as in your drawing, only turned. We did not mirror it. Is the radiator symmetric enough that a mirrored layout (feed on the left with the same edge) would also be valid, or must the orientation relative to the board edge be kept as drawn? Which side of the part carries the pin 1 mark?
 > 3. Could you review our layout (we can send the KiCad/Gerber files) and suggest a matching starting point (P1, P2 or a pi network) for 915–928 MHz on this board, inside the enclosure and on the body?
-> 4. The CAD footprint of the M620720 (Altium, DXF or Gerber) with the recommended copper, solder mask and paste: we drew ours from the image on page 5 of the datasheet and would like to check it (pad size, the copper arm from pin 3 to P1, the clearance shape, and the solder mask opening, which looks 2.0 mm deep against 2.1 mm of copper).
-> 5. Any guidance on nearby metal: the battery cell 5 mm from the clearance, a grounded M2 board screw 0.5 mm from it on the P1 side, a stainless M2 enclosure screw about 3.7 mm from it on the feed side, and the effect of the body.
-> 6. Availability of evaluation boards or samples, and price and lead time at 100 / 500 pcs (DigiKey shows 37,777 in stock and a 20-week factory lead time today).
+> 4. Any guidance on nearby metal: the battery cell 5 mm from the clearance, a grounded M2 board screw 0.5 mm from it on the P1 side, a stainless M2 enclosure screw about 3.7 mm from it on the feed side, and the effect of the body.
+> 5. Availability of evaluation boards or samples, and price and lead time at 100 / 500 pcs (DigiKey shows 37,777 in stock and a 20-week factory lead time today).
 >
 > Best regards,
 > [Name] · [Company] · Buenos Aires, Argentina

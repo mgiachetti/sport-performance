@@ -66,6 +66,14 @@
 	(layer "F.Cu")
 	(condition "A.NetClass == 'RF_50'")
 	(constraint track_width (min 0.31mm) (opt 0.33mm) (max 0.35mm)))
+# Excepción (04/12/2026): dentro del despeje de la antena LoRa no hay plano debajo, así que la línea no es una CPWG
+# de 50 ohm. Ahí la alimentación copia la placa de evaluación de AVX (DXF M620720-01_Layout_D-01): 1,1 mm de ancho,
+# alineada con el pin 1 y a 1,0 mm del GND del borde del despeje. Va después de la regla de 50 ohm, así la reemplaza
+# solo para LORA_FEED dentro de LORA_ANTENA.
+(rule "LORA_FEED: dentro del despeje, como la placa de AVX"
+	(layer "F.Cu")
+	(condition "A.NetName == '/mcu_radio/LORA_FEED' && A.intersectsArea('LORA_ANTENA')")
+	(constraint track_width (min 0.31mm) (max 1.1mm)))
 # La alimentación del patch (única RF en L6, la cara de abajo) es la misma CPWG espejada: L6 se refiere al plano
 # de GND de L5 por el prepreg de 0,2 mm, igual que L1 a L2, así que 0,33 mm con 0,20 mm a GND dan los mismos 51–52 ohm.
 (rule "RF_50: ancho de 50 ohm en L6 (alimentación del patch)"
