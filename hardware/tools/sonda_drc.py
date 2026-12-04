@@ -11,7 +11,7 @@ parts and its routing), its project and its rules:
   gap, other nets at the required distance, the USB pair at its geometry with 7.5 mm uncoupled and
   3.5 mm of skew, a signal on L3 crossing under the USB pair at y 33-55, a 1.5 mm inner 1 A rail,
   a GND via and the patch inside the GNSS zone, the patch feed on L6 with its RF via, a bottom-side
-  part under it, the LoRa feed on L1 inside LORA_ANTENA with the real chip antenna footprint, rotated 180
+  part under it, the LoRa feed on L1 inside LORA_ANTENA (1.1 mm wide, as on AVX's demo board) with the real chip antenna footprint, rotated 180
   degrees as on the pod, and its two 0402 capacitors at their data-sheet places, so that their courtyards are
   checked too; the spring legs of the USB pair 2.8 mm apart and the LNA's input and output 0.25 mm apart, as on
   the pod). Its report must have no
@@ -87,6 +87,7 @@ BAD = {
         ("/gnss_rf/GNSS_RF_A", "In3.Cu", 108, 148, 118, 148, 0.33),  # RF on L4
         ("/mcu_radio/LED_R", "F.Cu", 131, 161.5, 135, 161.5, 0.2),  # not RF, inside LORA_ANTENA on L1
         ("/mcu_radio/LORA_FEED", "In2.Cu", 131, 164, 135, 164, 0.33),  # the feed, but on L3 inside LORA_ANTENA
+        ("/mcu_radio/LORA_FEED", "F.Cu", 131, 166, 135, 166, 1.3),  # the feed inside LORA_ANTENA, wider than AVX's 1.1 mm
         ("/gnss_rf/GNSS_RF_B", "F.Cu", 128, 160.5, 131, 160.5, 0.33),  # RF on L1, but not LoRa's
         ("/mcu_radio/LED_R", "F.Cu", 110, 110, 120, 110, 0.2),  # inside GNSS_ANTENA on L1
         ("/mcu_radio/LED_R", "F.Cu", 101, 155, 104, 155, 0.2),  # inside BLE_ANTENA
@@ -210,7 +211,11 @@ OK = {
         ("/gnss_rf/GNSS_RF_A", "F.Cu", 144.6, 148, 144.6, 152, 0.33),  # 0.11 mm from the LNA's control pad
         ("/gnss_rf/GNSS_ANT_PATCH", "B.Cu", 125, 119.5, 125, 131, 0.33),  # patch feed on L6 (the one exception)
         ("/gnss_rf/GNSS_ANT_PATCH", "F.Cu", 125, 131, 125, 134, 0.33),  # and back on L1 after its via
-        ("/mcu_radio/LORA_FEED", "F.Cu", 141.15, 157.9, 141.15, 167.6, 0.33),  # LoRa feed on L1 into pin 1
+        # LoRa feed on L1 into pin 1, as on the pod: 50 ohm CPWG up to the clearance, then 1.1 mm wide inside it
+        # (AVX's demo board) with a stub to P2's pad
+        ("/mcu_radio/LORA_FEED", "F.Cu", 141.15, 157.9, 141.15, 159.6, 0.33),
+        ("/mcu_radio/LORA_FEED", "F.Cu", 141.15, 159.6, 141.15, 168.1, 1.1),
+        ("/mcu_radio/LORA_FEED", "F.Cu", 141.15, 166.9, 141.97, 166.9, 0.33),
         # the spring legs of the pair 2.8 mm apart, as on the pod (gap 2.55 mm, within the 3 mm of DOCK_D_*), with
         # their own skew group (in KiCad the skew is measured against the longest net that takes the rule)
         ("/usb_dock/DOCK_D_P", "B.Cu", 143.5, 137, 143.5, 144, 0.25),

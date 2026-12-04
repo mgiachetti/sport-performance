@@ -381,3 +381,12 @@ Con el DXF y el STEP del GVLB258.A (v1.0, bajados de la página de Taoglas; no s
 ### 2026-12-03: SWDCLK sin resistencia serie
 
 La lista de ubicación pedía una resistencia de 22–33 Ω en SWDCLK del lado del BMD-340. No se suma. Nordic indica que el nRF52840 no necesita resistencias externas en SWD (pull-up interno en SWDIO, pull-down interno en SWDCLK). Además, una resistencia en el extremo receptor casi no amortigua el flanco, porque lo genera el programador del otro lado del cable; la pista mide 70 mm sobre planos de tierra. Si el banco muestra doble flanco en el reloj, se resuelve sin tocar la placa con una resistencia de 22–47 Ω en el adaptador del Tag-Connect, del lado del programador (bajar la velocidad no lo arregla). Si fallan las lecturas de SWDIO, se baja la velocidad de SWD. El cobre no cambia.
+
+### 2026-12-04: antena LoRa contra el DXF de AVX
+
+AVX publica el DXF y los Gerbers de su placa de evaluación M620720-01. El footprint de la M620720, dibujado el 15/11/2026 desde la imagen de la hoja, coincide a 0,05 mm o menos en pads, P1, P2 y despeje. Cambian dos cosas del cobre:
+
+1. **Brazo del pin 3 de 0,8 mm** (era de 0,7), ensanchado hacia adentro para que el cobre siga a 0,3 mm del borde.
+2. **Alimentación dentro del despeje como la de AVX**: 1,1 mm de ancho, alineada con el pin 1 y a 1,0 mm del GND del borde del despeje, con el pad de P2 al costado. Antes era la CPWG de 0,33 mm a 0,2 mm de ese GND, leída mal de la imagen. Fuera del despeje sigue la CPWG de 50 Ω; una regla del DRC deja el ancho de 1,1 mm solo dentro de `LORA_ANTENA`.
+
+Los valores de P1, P2 y el pi siguen saliendo del S11 medido en nuestra placa. La consulta 9 a AVX ya no pide el CAD: queda la revisión de la ubicación en el borde corto. Los archivos de AVX no se commitean (licencia no clara).

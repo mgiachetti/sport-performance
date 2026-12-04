@@ -330,11 +330,14 @@ def lora_rf(r: Router) -> dict:
     r.track("LORA_RF", "F", RF, [(46.8, 57.75), "R326.1"])
     lengths["LORA_ANT_CHIP"] = r.track("LORA_ANT_CHIP", "F", RF, ["R326.2", "R328.1"])
     r.track("LORA_ANT_CHIP", "F", RF, [(43.8, 57.75), "C312.1"])
-    # Feed into the clearance of the chip antenna as on AVX's demo board (TDS-ANT-0048 rev. 4, p.5): along the edge
-    # of the clearance, coplanar with the top-layer GND outside it (0.20 mm, the GND tongue of P2 at x > 42.7) and
-    # with nothing under it, through P2's pad (C313.1) to pin 1 of AE301.
-    lengths["LORA_FEED"] = r.track("LORA_FEED", "F", RF, ["R328.2", (41.79, 58.5), (42.335, 59.045), (42.335, 66.1), (41.97, 66.75),
-                                                        (41.3, 67.75)])
+    # Feed into the clearance of the chip antenna as on AVX's demo board (DXF M620720-01_Layout_D-01, 04/12/2026):
+    # the CPWG up to the clearance, then a 1.1 mm line aligned with pin 1 of AE301 (x 40.6 to 41.7), 1.0 mm from the
+    # GND at the clearance edge (x 42.7) and with nothing under it, with a short stub to P2's pad (C313.1) on its
+    # outer side ("LORA_FEED: dentro del despeje" in pod-v0.kicad_dru). Until 04/12/2026 it was the 0.33 mm CPWG
+    # 0.20 mm from that GND, read wrongly from the data sheet's image.
+    lengths["LORA_FEED"] = r.track("LORA_FEED", "F", RF, ["R328.2", (41.79, 58.5), (41.15, 59.14), (41.15, 59.6)])
+    lengths["LORA_FEED"] += r.track("LORA_FEED", "F", 1.1, [(41.15, 59.6), (41.15, 68.1)])
+    r.track("LORA_FEED", "F", RF, [(41.15, 66.9), "C313.1"])
     r.track("LORA_UFL", "F", RF, ["R327.2", "J302.1"])
     return lengths
 
