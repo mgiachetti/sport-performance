@@ -20,9 +20,9 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 
 | Placas | Partes por placa | Total de partes |
 |---|---|---|
-| 5 | **80,94** | 404,71 |
-| 10 | **70,89** | 708,86 |
-| 100 | **58,11** | 5.811,35 |
+| 5 | **81,52** | 407,59 |
+| 10 | **71,21** | 712,06 |
+| 100 | **58,19** | 5.818,56 |
 
 **Lo que más pesa** (a 100 placas, por placa):
 
@@ -34,7 +34,7 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 | GVLB258.A | 1 | 7,05 | digikey |
 | Ra-01SH | 1 | 2,99 | lcsc |
 | LSM6DSV32XTR | 1 | 2,90 | lcsc |
-| Las otras 57 filas | — | 15,52 | — |
+| Las otras 57 filas | — | 15,59 | — |
 
 **Lo que no se suelda** ([`bom-pod-v0-extras.csv`](bom-pod-v0-extras.csv)), total del pedido:
 

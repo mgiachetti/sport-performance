@@ -78,7 +78,7 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `GJM1555C1H3R1WB01D` | C314 | 115 | ✓ OK | — | 4.251 | — | — | — | — | — |
 | `CL10A105KA8NNNC` | C602 | 115 | ✓ OK | 3.645.800 | — | — | — | — | — | — |
 | `PGB1010402KR` | D203 | 115 | ✓ OK | 78.320 | 362.611 | — | — | — | — | — |
-| `SMF12A` | D601 | 105 | ✓ OK | 7.960 | 51.230 | — | — | — | — | — |
+| `SMF12CA` | D601 | 115 | ✓ OK | 14.280 | — | — | — | — | — | — |
 | `PESD5V0S1BL,315` | D602 | 115 | ✓ OK | 73.480 | 18.868 | — | — | — | — | — |
 | `B39162B8389P810` | FL201, FL202 | 210 | ✓ OK | 218 | 7.710 | 218 | — | DigiKey 8 semanas | — | Ninguna en el mismo footprint con L1 + L5 (las B39162 de 1109 y 1411 en stock son solo L1) |
 | `SM03B-GHS-TB(LF)(SN)` | J101 | 105 | ✓ OK | 25.545 | 0 | — | — | — | — | — |
