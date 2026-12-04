@@ -84,7 +84,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 | Botón de banco (`SW301`) | (46,4; 30,5), girado 90° | Fuera de la celda, a la derecha; con la tapa inferior afuera |
 | Reset manual del BQ25180 (`SW101`, `Q101`, `R102`, sin montar) y NTC de la celda (`R101`, montado desde el 30/11/2026) | `SW101` en (46,3; 58,5), `Q101` en (47,4; 52,2) | A la derecha, fuera de la celda y de `LORA_ANTENA` |
 | 47 µF del LoRa (`C308`, montado desde la auditoría del 04/12/2026) | (44,4; 48,5) | Al lado de `C306` y `C307` |
-| PMOS de la celda invertida (`Q102`, abajo, 04/12/2026) | (19,05; 67,5), girado 270° | Entre la rama de BAT que viene de `J101` por el borde y la subida al medidor; la fuente toma la vía de BAT del cargador |
+| PMOS de la celda invertida (`Q102`, abajo, 04/12/2026) | (19,05; 67,5), girado 270° | Entre la rama de BAT que viene de `J101` por el borde y la subida al medidor; la fuente toma la vía nueva de BAT del cargador, en (20,45; 67,75) |
 | TVS de VBUS (`D601`, SMF12CA bidireccional desde el 04/12/2026) | (36,5; 5) | Lo primero después del resorte de VBUS, a la derecha del bloque |
 | eFuse TPS259470A (`U602`) y su divisor de OVLO y capacitor de dV/dt | (38; 10), sus pasivos de x = 35,5 a 40,5 e y = 7 a 13 | Entre el TVS y el riel que baja al BQ25180; fuera del poste del tornillo `H304` (radio 3 alrededor de (44; 8)) |
 | Punto de prueba de VBUS (`TP601`) | (37,5; 13,75) | |
