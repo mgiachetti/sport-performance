@@ -416,22 +416,24 @@ def charger_and_buck(r: Router) -> None:
     r.track("GND", "F", 0.3, [(16.6, 64.95), "C103.2"])
     # BAT from the cell (J101.1, bottom) to the charger: L4 east of the connector and a via next to C103.
     r.track("BAT", "F", PWR, [(17.3, 65.48), (17.3, 66.4)])
-    r.via("BAT", (17.3, 66.4), VIA_PWR)
-    # Since 04/12/2026 (PMOS against a reversed cell, Q102 on L6 at (18.96, 67.5)) J101.1 is CELL_BAT and reaches
-    # only the drain of Q102, along the bottom edge (the trace below); the source of Q102 takes the BAT via of the
-    # charger and the sense run to the MAX17048. The old L6 run from the via to J101.1 (y 66.5) is gone. Done by
-    # hand on the routed board, not by this tool.
-    r.track("BAT", "B", PWR, [(17.3, 66.4), "Q102.2"])
+    # (the via that was here, (17.3, 66.4), left on 04/12/2026: see below)
+    # Since 04/12/2026 (PMOS against a reversed cell, Q102 on L6 at (19.05, 67.5), rotated 270: drain south, source
+    # east, gate west) J101.1 is CELL_BAT and reaches only the drain of Q102, along the bottom edge (the trace
+    # below). The charger takes BAT from a new via east of the source: L1 from the old via point (17.3, 66.4), whose
+    # via is gone (it would sit next to the gate pad), to (20.45, 67.75). The old L6 run from that via to J101.1 (y 66.5)
+    # is gone. Done by hand on the routed board, not by this tool.
+    r.track("BAT", "F", PWR, [(17.3, 66.4), (17.9, 67.0), (20.2, 67.0), (20.45, 67.75)])
+    r.via("BAT", (20.45, 67.75), (0.5, 0.2))
+    r.track("BAT", "B", PWR, [(20.45, 67.75), "Q102.2"])
     # Cell sense of the MAX17048 (U102 pins 2 and 3): its own trace, carrying no charge current, from the source of
-    # Q102 since 04/12/2026 (before, Kelvin from the pad of J101; now the MAX17048 also reads the drop of Q102, at
-    # most about 30 mV at 350 mA). L4 up east of the buck-boost's resistors, one hop on L1 over the VBUS run (y 58.5)
-    # east of the NAND, L4 again to a via east of U102, and L1 to the pins (from below, where C309 used to be).
-    # C104 (its 1 uF) on L4 under U102. It turns east at y 61.2, not 60.4, to leave room for the SYS via of R103
-    # (pads_encerrados).
-    r.track("/power/CELL_BAT", "B", 0.25, [(11.35, 68.6), (11.35, 69.55), (18.65, 69.55), (19.0, 69.2), (19.4, 69.2),
-                                           (19.4, 68.0), "Q102.3"])
-    r.track("BAT", "B", 0.25, [(19.0, 66.5), (19.0, 61.2), (19.7, 60.5), (20.3, 59.9), (25.5, 59.9)])
-    r.track("BAT", "B", PWR, [(19.0, 66.5), "Q102.2"])
+    # Q102 since 04/12/2026 (before, Kelvin from the pad of J101; now the MAX17048 also reads the drop of Q102 and
+    # of the edge trace, about 37 mV at 350 mA). L4 up east of the buck-boost's resistors, one hop on L1 over the
+    # VBUS run (y 58.5) east of the NAND, L4 again to a via east of U102, and L1 to the pins (from below, where
+    # C309 used to be). C104 (its 1 uF) on L4 under U102. It turns east at y 61.2, not 60.4, to leave room for the
+    # SYS via of R103 (pads_encerrados).
+    r.track("/power/CELL_BAT", "B", 0.25, [(11.35, 68.6), (11.35, 69.55), (18.65, 69.55), (19.0, 69.2), "Q102.3"])
+    r.track("BAT", "B", 0.25, [(19.0, 66.2), (19.0, 61.2), (19.7, 60.5), (20.3, 59.9), (25.5, 59.9)])
+    r.track("BAT", "B", PWR, [(19.0, 66.2), "Q102.2"])
     r.via("BAT", (25.5, 59.9))
     r.track("BAT", "F", 0.25, [(25.5, 59.9), (25.5, 57.75)])
     r.via("BAT", (25.5, 57.75))
