@@ -41,6 +41,7 @@ comp={
  'botón SW301 (abajo)':(43.35,49.45,26.2,34.8,-2.6,0),'reset SW101 (abajo, sin montar)':(43.25,49.35,54.2,62.8,-2.6,0),
  'C308 (montado, 1,8 mm máx.) y Q101 (sin montar), abajo':(43.2,49.15,46.15,54.2,-1.8,0),'C306 y C307 (abajo)':(46.7,49.7,47.0,50.0,-1.0,0),
  'grilla de 0402 (abajo, paradas)':(17.39,26.42,49.22,55.38,-0.4,0),'R501 (abajo)':(9.42,11.38,46.94,47.97,-0.4,0),
+ 'Q102, PMOS de la celda invertida (abajo, SOT-23)':(17.55,20.55,65.55,69.45,-1.25,0),
  'cabeza tornillo 1':(4.1,7.9,6.1,9.9,1.6,3.2),'cabeza tornillo 2':(42.1,45.9,6.1,9.9,1.6,3.2),'cabeza tornillo 3':(22.1,25.9,64.1,67.9,1.6,3.2)}
 X,Y,Z=np.meshgrid(xs,ys,zs,indexing='ij',sparse=True)
 caso=np.minimum(inf,sup); mal=0

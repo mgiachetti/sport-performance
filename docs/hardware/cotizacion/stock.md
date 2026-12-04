@@ -88,6 +88,7 @@ La genera `hardware/tools/bom_pcbway.py` desde las columnas de stock de [`partes
 | `LQW15AN5N1C00D` | L202, L203, L205, L206 | 430 | ✓ OK | 8.280 | 60.810 | — | — | DigiKey 25 semanas | — | — |
 | `LQW15AN11NG00D` | L204 | 115 | ✓ OK | 40.680 | 0 | — | — | — | — | — |
 | `XL-1615RGBC-RF` | LED302 | 105 | ✓ OK | 693.500 | — | — | — | — | — | — |
+| `AO3401A` | Q102 | 105 | ✓ OK | 1.243.430 | — | — | — | — | — | — |
 | `AO3400A` | Q201, Q301, Q302, Q303 | 420 | ✓ OK | 460.780 | 169.465 | — | — | — | — | — |
 | `NCP15XH103F03RC` | R101 | 115 | ✓ OK | 281.050 | — | — | — | — | — | — |
 | `0402WGF0000TCE` | R103 y otros | 2.845 | ✓ OK | 8.561.100 | — | — | — | — | — | — |

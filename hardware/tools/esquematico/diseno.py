@@ -20,12 +20,13 @@ M2_HOLE = "MountingHole:MountingHole_2.2mm_M2_Pad_Via"  # board screws: plated, 
 power = Sheet("power", "Pod v0: power",
               "Alimentación: BQ25180, MAX17048, buck-boost VREG 3,4 V, LDO 3,2 V del GNSS, LDO de V_BCKP", 100, [
     Group("Batería", [
-        part("Conn_Bateria", "LiPo 30 × 40 mm (603040)", {"1": "BAT", "2": "GND", "3": "BAT_NTC", "MP": "GND"},
+        part("Conn_Bateria", "LiPo 30 × 40 mm (603040)", {"1": "CELL_BAT", "2": "GND", "3": "BAT_NTC", "MP": "GND"},
              "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal", mpn="SM03B-GHS-TB(LF)(SN)", lcsc="C514175",
              manufacturer="JST",
              note="JST GH de 3 vías con traba (BAT, GND, NTC). La celda trae GHR-03V-S con SSHL-002T-P0.2; polaridad por escrito del proveedor"),
-        FLAG("BAT"), TP("BAT"), TP("GND"),
-    ], ["Celda con PCM y NTC de 10 kΩ; nunca un JST de hobby sin revisar la polaridad"]),
+        FLAG("BAT"), FLAG("CELL_BAT"), TP("BAT"), TP("GND"),
+    ], ["Celda con PCM y NTC de 10 kΩ; nunca un JST de hobby sin revisar la polaridad. El PMOS de la celda invertida "
+        "(grupo del final de la hoja) protege el cargador, el medidor y el LDO de V_BCKP si la ficha viene cruzada"]),
     Group("Cargador BQ25180", [
         part("BQ25180YBGR", "BQ25180", {"A2": "VBUS", "C2": "BAT", "B2": "SYS", "D2": "GND", "D1": "BAT_NTC",
                                         "A1": "CHG_INT", "B1": "I2C_SCL", "C1": "I2C_SDA"},
@@ -100,6 +101,13 @@ power = Sheet("power", "Pod v0: power",
         FLAG("V_BCKP"), TP("V_BCKP"),
         FLAG("GND"),
     ]),
+    Group("Protección contra la celda invertida", [
+        part("Q_PMOS_GSD", "AO3401A", {"1": "GND", "2": "BAT", "3": "CELL_BAT"}, SOT23,
+             mpn="AO3401A", lcsc="C15127", manufacturer="Alpha & Omega Semiconductor",
+             note="Protección contra la celda invertida (04/12/2026): drenador al conector, fuente a BAT, gate a GND. Con la "
+                  "polaridad correcta conduce en los dos sentidos (carga y descarga): Vgs = −VBAT, RDS(on) ≤ 85 mΩ a −2,5 V "
+                  "(hoja de AOS), unos 30 mV a 350 mA. Invertida, Vgs ≥ 0 y el diodo del cuerpo en inversa: no pasa corriente"),
+    ], ["Al final de la hoja para que su referencia sea nueva (Q102) y no renumere las demás"]),
 ])
 
 # ---------------------------------------------------------------------------
@@ -470,7 +478,7 @@ usb_dock = Sheet("usb_dock", "Pod v0: usb_dock", "Pads de la base (VBUS, D+, D�
           for label, net in (("D+", "DOCK_D_P"), ("D-", "DOCK_D_N"), ("GND", "GND"), ("DETECT", "DOCK_DET"), ("VBUS", "VBUS_PAD"))],
         R("10k", "DOCK_DET", "GND", note="DETECT a GND: la base habilita VBUS solo con un pod asentado (valor a definir)"),
         ESD("SMF12CA", "VBUS_PAD", SOD123F, mpn="SMF12CA", lcsc="C1851360", manufacturer="Littelfuse",
-            note="TVS bidireccional de 12 V de stand-off (13,3 V de ruptura mínima, engrape de 19,9 V a 10,1 A, 200 W): con VBUS "
+            note="TVS bidireccional de 12 V de stand-off (13,3 V de ruptura mínima, engrape de 19,9 V a 10,1 A, 200 W con 10/1000 µs): con VBUS "
                  "invertido no conduce y el eFuse bloquea hasta −15 V (SLVSFC9C 7.3.1). Antes SMF12A unidireccional, que conducía en "
                  "directa con la polaridad invertida (04/12/2026)"),
         ESD("PESD5V0S1BL", "DOCK_DET", mpn="PESD5V0S1BL,315", lcsc="C84374", manufacturer="Nexperia",
