@@ -68,7 +68,7 @@ El relevamiento de partes, precios, regulación y RAMSAC, con sus fuentes, está
   - **Patch cerámico pasivo apilado L1 + L5 soldado en la placa, con la cadena de SAW y LNA de la placa montada** (decisión del usuario, 08/11/2026). Candidatos: **Taoglas GVLB208.A** (20 × 20 × 8,8 mm) y una opción de 25 × 25 × 8 mm como la **Quectel YFGC000WWAM** (medidas, banda y footprint **no verificados**). Los dos piden un plano de tierra grande (70 × 70 mm el GVLB208): el ajuste sobre la tierra de la placa se mide en el arranque.
   - **No es plano**: un patch de una capa de unos 4 mm pierde alrededor de 6 dB en L5, así que un pod de ≤ 15 mm con L5 no se puede. El espesor objetivo pasa a **unos 19–21 mm** (`pod-mecanica-produccion.md`). **Solo L1** (un patch plano de una banda) **se descartó**: el usuario mantiene L1 + L5.
   - **Cadena por defecto**: patch → ESD → bloqueo de DC → SAW L1 + L5 → LNA BGA525N6 (modo estándar, unos 17 dB) → SAW → atenuador en 0 Ω → red pi → RF_IN. Ganancia total típica de unos 13 dB en L1 y 16 dB en L5, debajo de los < 17 dB que acepta el LC29H; en alta ganancia del LNA, L5 llega a unos 17 dB y va un atenuador de 2–3 dB. El SAW va **antes del LNA** porque el pod transmite LoRa a centímetros del receptor.
-  - La **Taoglas AGVLB.25B** (patch activo de 25 × 25 mm en una carcasa de 35 × 35 × 12 mm, 18 g, LNA de unos 29 dB) queda como **referencia de banco y rescate** por el U.FL que ya está en la placa, con su bias-T, el LNA de la placa puenteado y un **atenuador** de 6–10 dB. La DC de su bias-T queda del lado del U.FL, detrás de un capacitor: nunca llega al patch ni al SAW (`pod-v0.md`).
+  - La **Taoglas AGVLB.25B** (patch activo de 25 × 25 mm en una carcasa de 35 × 35 × 12 mm, 18 g, LNA de unos 29 dB) queda como **referencia de banco y rescate** por el U.FL que ya está en la placa, con su bias-T, el LNA de la placa puenteado y un **atenuador** de 6–10 dB (unos 12,5 dB desde el 04/12/2026, ver el registro). La DC de su bias-T queda del lado del U.FL, detrás de un capacitor: nunca llega al patch ni al SAW (`pod-v0.md`).
   - **Separación física** entre la antena GNSS (arriba, mirando al cielo) y la antena de LoRa (FPC de 45 × 10 mm en la carcasa, del lado opuesto; desde el 15/11/2026 es una antena chip en la placa, ver "Registro de decisiones"). El riesgo de convivencia es el ruido de banda ancha del PA del LoRa dentro de las bandas del GNSS: lo cubren la separación y un pasabajos sin montar del lado del LoRa; los SAW del lado del GNSS sacan lo que está fuera de banda.
   - **Costo y peso**: patch + 2 SAW + LNA + adaptación cuestan unos €8–10 menos que la Taoglas y pesan unos 5–8 g menos (estimaciones, `pod-f3.md`).
 - **IMU:**
@@ -390,3 +390,26 @@ AVX publica el DXF y los Gerbers de su placa de evaluación M620720-01. El footp
 2. **Alimentación dentro del despeje como la de AVX**: 1,1 mm de ancho, alineada con el pin 1 y a 1,0 mm del GND del borde del despeje, con el pad de P2 al costado. Antes era la CPWG de 0,33 mm a 0,2 mm de ese GND, leída mal de la imagen. Fuera del despeje sigue la CPWG de 50 Ω; una regla del DRC deja el ancho de 1,1 mm solo dentro de `LORA_ANTENA`.
 
 Los valores de P1, P2 y el pi siguen saliendo del S11 medido en nuestra placa. La consulta 9 a AVX ya no pide el CAD: queda la revisión de la ubicación en el borde corto. Los archivos de AVX no se commitean (licencia no clara).
+
+### 2026-12-04: auditoría del esquemático antes de fabricar
+
+Se revisaron, pin por pin, el esquemático y la red de pads de la placa contra las hojas vigentes de cada parte. Se hizo por subsistema y con una segunda opinión independiente de cada uno. No apareció ningún error que obligue a rehacer la placa: pines, footprints sin espejar, rieles y resistencias de configuración coinciden con las hojas (detalle en [`pod-v0.md`](../hardware/pod-v0.md), "Auditoría del esquemático antes de fabricar").
+
+Lo que se decidió con la auditoría, sin tocar el cobre:
+1. Cambios de valor:
+   - `/INT` del BQ25180 con 10 kΩ.
+   - 47 µF montado en VCC_LORA.
+   - Atenuador de rescate de la Taoglas de unos 12,5 dB, 82/100/82 Ω (antes 6 dB).
+2. La base entrega 4,75–4,85 V con arranque suave y reintento. El OVLO del eFuse solo vuelve a habilitar abajo de unos 4,97 V, y con una fuente de 5 V un pico al enchufar deja el pod sin cargar. Ningún divisor lo arregla sin pasar los 5,8 V del VBUS del nRF.
+3. Notas de armado para PCBWay:
+   - orientación de la M620720 (marca y pin 1, consulta 9 a AVX);
+   - rotación del LED RGB;
+   - polaridad de D601.
+4. Obligaciones nuevas del firmware: watchdog de I2C y pulsación larga del BQ25180, pass-through prohibido, arranque completo del GNSS en cada reset, RXEN y DIO2 del Ra-01SH, pines del LoRa desconectados antes de cortar su riel, I2C de la IMU apagado y erratas 195 y 198 del SPIM3.
+
+Se descartaron:
+- **Control de V_BCKP desde el nRF** con un FET nuevo: el reset por hardware del BQ25180 ya corta V_BCKP.
+- **Mover el Hall fuera del pin NFC:** la fuga es de 10 µA como máximo y se mide en el banco.
+- **Rehacer el footprint del cristal** con el patrón de Micro Crystal: el genérico suelda, y se revisa en el primer armado.
+
+Ninguno justificaba volver a rutear una placa terminada.

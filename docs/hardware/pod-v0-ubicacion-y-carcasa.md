@@ -83,7 +83,7 @@ Posiciones en mm. Donde hay un solo punto, es el centro. **La tabla completa, pa
 | Pull-ups, configuración del buck-boost y del NMOS de reset, divisores | 0402 debajo de la celda: grilla debajo de la NAND y del MAX17048 (desde el ruteo, 16 resistencias paradas en 6 columnas a 1,6 mm y 3 filas a 2,1 mm, x de 17,9 a 25,9, y de 50,2 a 54,4: a 1,1 × 2 mm los pads de adentro no tenían salida), configuración del TPS63900 en x = 17,85, y de 60,6 a 65; del BMP581 a la derecha (x de 42 a 48,6, y de 21,8 a 22,9) | Solo partes de 0,8 mm o menos debajo de la celda |
 | Botón de banco (`SW301`) | (46,4; 30,5), girado 90° | Fuera de la celda, a la derecha; con la tapa inferior afuera |
 | Reset manual del BQ25180 (`SW101`, `Q101`, `R102`, sin montar) y NTC de la celda (`R101`, montado desde el 30/11/2026) | `SW101` en (46,3; 58,5), `Q101` en (47,4; 52,2) | A la derecha, fuera de la celda y de `LORA_ANTENA` |
-| 47 µF de reserva del LoRa (`C308`, sin montar) | (44,4; 48,5) | Al lado de `C306` y `C307` |
+| 47 µF del LoRa (`C308`, montado desde la auditoría del 04/12/2026) | (44,4; 48,5) | Al lado de `C306` y `C307` |
 | TVS de VBUS (`D601`, SMF12A) | (36,5; 5) | Lo primero después del resorte de VBUS, a la derecha del bloque |
 | eFuse TPS259470A (`U602`) y su divisor de OVLO y capacitor de dV/dt | (38; 10), sus pasivos de x = 35,5 a 40,5 e y = 7 a 13 | Entre el TVS y el riel que baja al BQ25180; fuera del poste del tornillo `H304` (radio 3 alrededor de (44; 8)) |
 | Punto de prueba de VBUS (`TP601`) | (37,5; 13,75) | |

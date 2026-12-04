@@ -120,7 +120,7 @@ C304,9.4,61.65,90,F,no,
 C305,13.6,61.65,90,F,no,
 C306,48.9,48.5,90,B,no,10u bajo el pad 3
 C307,47.3,48.5,90,B,no,100n bajo el pad 3
-C308,44.4,48.5,90,B,no,"47u, sin montar"
+C308,44.4,48.5,90,B,no,"47u, montado desde el 04/12/2026"
 C309,27.3,51.75,180,F,no,movida al rutear (15/11/2026): capacitor de VREG_LORA al lado del pin 1 de U303: dejaba encerrados los pines BAT del MAX17048
 C310,47.31,54.75,0,F,no,
 C311,47.31,57.75,0,F,no,

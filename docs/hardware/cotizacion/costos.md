@@ -20,9 +20,9 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 
 | Placas | Partes por placa | Total de partes |
 |---|---|---|
-| 5 | **80,44** | 402,21 |
-| 10 | **70,55** | 705,53 |
-| 100 | **57,98** | 5.797,90 |
+| 5 | **80,94** | 404,71 |
+| 10 | **70,89** | 708,86 |
+| 100 | **58,11** | 5.811,35 |
 
 **Lo que más pesa** (a 100 placas, por placa):
 
@@ -34,7 +34,7 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 | GVLB258.A | 1 | 7,05 | digikey |
 | Ra-01SH | 1 | 2,99 | lcsc |
 | LSM6DSV32XTR | 1 | 2,90 | lcsc |
-| Las otras 56 filas | — | 15,39 | — |
+| Las otras 57 filas | — | 15,52 | — |
 
 **Lo que no se suelda** ([`bom-pod-v0-extras.csv`](bom-pod-v0-extras.csv)), total del pedido:
 
@@ -45,9 +45,10 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 | U.FL-R-SMT-1(10) | Kit de banco: J302, puerto de prueba de LoRa sin montar, a mano en las placas de medición | 1,16 | 1,16 | 9,24 |
 | LQW15AN10NG00D | Kit de banco: L de entrada del LNA en alta ganancia | 0,48 | 0,96 | 7,90 |
 | LQW15AN12NG00D | Kit de banco: L de entrada del LNA en bajo consumo | 0,89 | 0,89 | 7,28 |
-| 0402WGF374JTCE | Kit de banco: serie del atenuador de 6 dB con la Taoglas | 0,14 | 0,14 | 0,28 |
+| 0402WGF1000TCE | Kit de banco: serie del atenuador de unos 12,5 dB con la Taoglas (en lugar del 0 Ω) | 0,11 | 0,11 | 0,22 |
+| 0402WGF820JTCE | Kit de banco: los dos paralelos del atenuador de unos 12,5 dB con la Taoglas | 0,12 | 0,12 | 0,48 |
 | PESD5V0F1BL,315 | Kit de banco: ESD de silicio de 0,4 pF para el nodo del U.FL | 0,86 | 1,72 | 11,70 |
-| **Total** | | **70,93** | **139,67** | **1.153,27** |
+| **Total** | | **71,02** | **139,76** | **1.153,69** |
 
 <!-- fin de lo generado -->
 

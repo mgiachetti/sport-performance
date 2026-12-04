@@ -68,7 +68,8 @@ EXTRAS = [
     ("U.FL-R-SMT-1(10)", 0.4, "Kit de banco: J302, puerto de prueba de LoRa sin montar, a mano en las placas de medición"),
     ("LQW15AN10NG00D", 2, "Kit de banco: L de entrada del LNA en alta ganancia"),
     ("LQW15AN12NG00D", 2, "Kit de banco: L de entrada del LNA en bajo consumo"),
-    ("0402WGF374JTCE", 2, "Kit de banco: serie del atenuador de 6 dB con la Taoglas"),
+    ("0402WGF1000TCE", 2, "Kit de banco: serie del atenuador de unos 12,5 dB con la Taoglas (en lugar del 0 Ω)"),
+    ("0402WGF820JTCE", 4, "Kit de banco: los dos paralelos del atenuador de unos 12,5 dB con la Taoglas"),
     ("PESD5V0F1BL,315", 2, "Kit de banco: ESD de silicio de 0,4 pF para el nodo del U.FL"),
 ]
 
