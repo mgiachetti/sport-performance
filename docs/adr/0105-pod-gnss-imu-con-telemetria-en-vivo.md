@@ -413,3 +413,9 @@ Se descartaron:
 - **Rehacer el footprint del cristal** con el patrón de Micro Crystal: el genérico suelda, y se revisa en el primer armado.
 
 Ninguno justificaba volver a rutear una placa terminada.
+
+### 2026-12-04: TVS bidireccional en VBUS
+
+`D601` pasa de la SMF12A unidireccional a la **SMF12CA bidireccional** (Littelfuse, mismo SOD-123FL y mismos pads; LCSC C1851360). Con VBUS invertido en los pads, la unidireccional conducía en directa y se llevaba la corriente de la base. La bidireccional no conduce hasta los 13,3 V de ruptura, y detrás el TPS259470A bloquea hasta −15 V en la entrada (SLVSFC9C, sección 7.3.1). Cuesta unos US$ 0,05 más por placa.
+
+La protección de la celda invertida (un PMOS AO3401A en serie con BAT) queda afuera de este cambio: alrededor de J101 no hay lugar sin volver a rutear señales de las capas externas e internas.

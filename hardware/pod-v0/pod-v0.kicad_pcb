@@ -37100,7 +37100,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "SMF12A"
+		(property "Value" "SMF12CA"
 			(at 0 -2.1 180)
 			(layer "B.Fab")
 			(uuid "ce2dc1c1-ab5e-42de-b465-385bcabdec0a")
@@ -37126,7 +37126,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TVS unidireccional (A izquierda, K derecha)"
+		(property "Description" "Protección ESD/TVS bidireccional de una línea"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -37140,7 +37140,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SMF12A"
+		(property "MPN" "SMF12CA"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -37153,7 +37153,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C207255"
+		(property "LCSC" "C1851360"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -37192,7 +37192,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Nota" "TVS de 12–13 V de stand-off (clase SMF12A o SMAJ12A, engrape de unos 20 V con 8/20 µs); aguas abajo protege el OVLO"
+		(property "Nota" "TVS bidireccional de 12 V de stand-off (13,3 V de ruptura mínima, engrape de 19,9 V a 10,1 A, 200 W): con VBUS invertido no conduce y el eFuse bloquea hasta −15 V (SLVSFC9C 7.3.1). Antes SMF12A unidireccional, que conducía en directa con la polaridad invertida (04/12/2026)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)

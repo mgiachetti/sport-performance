@@ -469,8 +469,10 @@ usb_dock = Sheet("usb_dock", "Pod v0: usb_dock", "Pads de la base (VBUS, D+, D�
                      "paso (pod-v0-ubicacion-y-carcasa.md, sección 6). Elegido el 29/11/2026"))
           for label, net in (("D+", "DOCK_D_P"), ("D-", "DOCK_D_N"), ("GND", "GND"), ("DETECT", "DOCK_DET"), ("VBUS", "VBUS_PAD"))],
         R("10k", "DOCK_DET", "GND", note="DETECT a GND: la base habilita VBUS solo con un pod asentado (valor a definir)"),
-        D("SMF12A", "GND", "VBUS_PAD", SOD123F, symbol="D_TVS", mpn="SMF12A", lcsc="C207255", manufacturer="Littelfuse",
-          note="TVS de 12–13 V de stand-off (clase SMF12A o SMAJ12A, engrape de unos 20 V con 8/20 µs); aguas abajo protege el OVLO"),
+        ESD("SMF12CA", "VBUS_PAD", SOD123F, mpn="SMF12CA", lcsc="C1851360", manufacturer="Littelfuse",
+            note="TVS bidireccional de 12 V de stand-off (13,3 V de ruptura mínima, engrape de 19,9 V a 10,1 A, 200 W): con VBUS "
+                 "invertido no conduce y el eFuse bloquea hasta −15 V (SLVSFC9C 7.3.1). Antes SMF12A unidireccional, que conducía en "
+                 "directa con la polaridad invertida (04/12/2026)"),
         ESD("PESD5V0S1BL", "DOCK_DET", mpn="PESD5V0S1BL,315", lcsc="C84374", manufacturer="Nexperia",
             note="ESD bidireccional de 5 V de DETECT (SOD-882)"),
         part("TPD2E2U06", "TPD2E2U06", {"3": "DOCK_D_P", "5": "DOCK_D_N", "4": "GND", "1": NC, "2": NC},
@@ -480,7 +482,7 @@ usb_dock = Sheet("usb_dock", "Pod v0: usb_dock", "Pads de la base (VBUS, D+, D�
                   "así no queda nada entre las dos líneas que necesite salida. NC 1 y 2 sin conectar. VBUS la protegen el TVS y el switch de entrada"),
         FLAG("VBUS_PAD"),
     ], ["Objetivo IEC 61000-4-2: ±8 kV por contacto y ±15 kV por aire en los pads. El ESD de D+/D− (TPD2E2U06) da ±25 kV "
-        "por contacto y ±30 kV por aire (SLLSEG9C); los de VBUS (SMF12A) y DETECT (PESD5V0S1BL), a confirmar con su hoja. "
+        "por contacto y ±30 kV por aire (SLLSEG9C); los de VBUS (SMF12CA) y DETECT (PESD5V0S1BL), a confirmar con su hoja. "
         "Lo verifica la precompatibilidad de ESD (prueba 8 de pod-v0.md)"]),
     Group("Switch de entrada de VBUS (TPS259470A)", [
         part("TPS259470", "TPS259470A", {"5": "VBUS_PAD", "1": "VIN_EN", "2": "VIN_OVLO", "8": "GND", "6": "VBUS",
