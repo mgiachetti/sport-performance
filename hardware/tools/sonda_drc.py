@@ -88,6 +88,7 @@ BAD = {
         ("/mcu_radio/LED_R", "F.Cu", 131, 161.5, 135, 161.5, 0.2),  # not RF, inside LORA_ANTENA on L1
         ("/mcu_radio/LORA_FEED", "In2.Cu", 131, 164, 135, 164, 0.33),  # the feed, but on L3 inside LORA_ANTENA
         ("/mcu_radio/LORA_FEED", "F.Cu", 131, 166, 135, 166, 1.3),  # the feed inside LORA_ANTENA, wider than AVX's 1.1 mm
+        ("/mcu_radio/LORA_FEED", "F.Cu", 128, 137, 138, 137, 1.1),  # AVX's 1.1 mm, but outside LORA_ANTENA: 50 ohm rule
         ("/gnss_rf/GNSS_RF_B", "F.Cu", 128, 160.5, 131, 160.5, 0.33),  # RF on L1, but not LoRa's
         ("/mcu_radio/LED_R", "F.Cu", 110, 110, 120, 110, 0.2),  # inside GNSS_ANTENA on L1
         ("/mcu_radio/LED_R", "F.Cu", 101, 155, 104, 155, 0.2),  # inside BLE_ANTENA
@@ -159,6 +160,12 @@ EXPECTED = [
     "GNSS_SENSITIVE: escape del BMD-340",
     "U101: bolas de 0,4 mm",
 ]
+# The wide LoRa feed (AVX's 1.1 mm) is allowed only inside LORA_ANTENA: its own rule at the 1.3 mm track inside, and the
+# 50 ohm width rule at the 1.1 mm track outside, each with the limit it quotes.
+LORA_FEED_WIDTH = {"LORA_FEED: dentro del despeje, más de 1,1 mm": ("LORA_FEED: dentro del despeje, como la placa de AVX",
+                                                                   "max width 1.1000 mm", "@(131.0000 mm, 166.0000 mm)"),
+                   "LORA_FEED: 1,1 mm fuera del despeje": ("RF_50: ancho de 50 ohm en L1", "max width 0.3500 mm",
+                                                         "@(128.0000 mm, 137.0000 mm)")}
 # The GNSS_ANT_PATCH exception covers L6 and its via only: the inner-layer rule must still flag it.
 PATCH_INNER = ("RF_50: solo en L1 (internas)", "GNSS_ANT_PATCH")
 # The native keep-out of BLE_ANTENA is reported without its name ("Local override"): look for
@@ -417,6 +424,8 @@ def verify(report: Path) -> int:
     found["RF_50: 0,20 mm a un plano de GND que toca el courtyard del LNA"] = any(
         all(t in b for t in PLANE_GAP) for b in blocks)
     found["GNSS_ANT_PATCH sigue prohibida en capas internas"] = any(all(t in b for t in PATCH_INNER) for b in blocks)
+    for what, terms in LORA_FEED_WIDTH.items():
+        found[what] = any(all(t in b for t in terms) for b in blocks)
     for name, ok in found.items():
         print(("ok    " if ok else "FALTA ") + name)
     missing = [name for name, ok in found.items() if not ok]

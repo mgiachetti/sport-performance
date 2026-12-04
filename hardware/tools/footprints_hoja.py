@@ -454,10 +454,10 @@ def gvlb258() -> Footprint:
 # KYOCERA AVX M620720 (ISM 868/915 MHz ceramic chip antenna, 6.00 x 2.00 x 1.08 mm, pins 1 Feed, 2 Dummy,
 # 3 Ground). Data sheet TDS-ANT-0048 rev. 4 (p.2 "Antenna Dimensions", p.5 "Board Layout", an image only) and,
 # since 04/12/2026, AVX's DXF of the demo board M620720-01 (M620720-01_Layout_D-01.dxf, public download on
-# kyocera-avx.com; not committed, its license is unknown). Every number below matches that DXF within 0.05 mm.
+# kyocera-avx.com; not committed, its license is unknown). Every number below matches that DXF within 0.1 mm.
 # Drawing frame: board edge at the top, x along the edge from the feed end of the antenna (pin 1 on the left),
 # y down from the antenna's outer edge. In the DXF the body spans y 0 to 2.0; copper of pins 1 and 3 from -0.1 to
-# 2.1 and of pin 2 from 0 to 2.0; here the three pads are 2.1 deep (y 0 to 2.1, 0.05 off at each end): pin 1
+# 2.1 and of pin 2 from 0 to 2.0; here the three pads are 2.1 deep (y 0 to 2.1: pins 1 and 3 are 0.1 mm shorter on the edge side, pin 2 0.1 mm longer inward): pin 1
 # x -0.1 to 1.0, pin 2 2.45 to 3.55, pin 3 5.0 to 6.1. The copper arm of pin 3 (copper only, under the mask) runs
 # along the edge to x 14.4, 0.8 wide as in the DXF (there y -0.1 to 0.7; here 0 to 0.8, so the copper keeps
 # 0.3 mm to the board edge), where the tuning capacitor P1 (0402, pads 13.9-14.4 and 14.9-15.4, y -0.1 to 0.7)
