@@ -21056,7 +21056,7 @@
 				)
 			)
 		)
-		(property "Nota" "C = 2·CL − Cpin − Cpcb = 25 − 4 − 1 ≈ 20 pF (Cpin de la tabla 11 del BMD-340); con 18 pF corre unos +12 a +19 ppm, lo corrige el PPS; se ajusta midiendo la frecuencia"
+		(property "Nota" "C = 2·CL − Cpin − Cpcb = 25 − 4 − 1 ≈ 20 pF (Cpin de la tabla 11 del BMD-340); con 18 pF, CL ≈ 11–11,5 pF y adelanta unos +12 a +19 ppm (C1 = 4,7 fF y C0 = 1,2 pF de la hoja del CM8V: unos 12,5 ppm/pF), lo corrige el PPS; se ajusta midiendo la frecuencia"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22901,7 +22901,7 @@
 				)
 			)
 		)
-		(property "Nota" "Igual que el de XL1: 20 pF nominales, 18 pF corre unos ppm rápido; se ajusta midiendo la frecuencia"
+		(property "Nota" "Igual que el de XL1: 20 pF nominales, con 18 pF adelanta unos ppm; se ajusta midiendo la frecuencia"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)

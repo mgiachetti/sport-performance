@@ -136,7 +136,7 @@ En orden, desde la antena hasta el módulo. **Lo montado por defecto es el camin
 7. **LNA BGA525N6, montado** (tablas 11 y 12 de su hoja): **1 nF** de bloqueo de DC a la entrada (C1; AI no admite DC), **L serie de entrada** en 0402 de la serie Murata LQW15 (**11 nH en modo estándar**, 12 nH en bajo consumo, 10 nH en alta ganancia), **68 pF** de desacople en VCC pegado al pin 2, y 0 Ω de salida (AO trae su bloqueo de DC adentro). VCC desde VCC_GNSS (3,2 V, dentro de su máximo de operación de 3,3 V). Puente de 0 Ω sin montar para la Taoglas (dos LNA en cascada saturan el módulo).
 8. **Modo del LNA por 0 Ω** (tabla 10 de su hoja): **estándar (CTRL1 alto, CTRL2 bajo) por defecto**: 17 dB en L1 y 17,8 dB en L5, 2,3 mA. Bajo consumo (CTRL1 y CTRL2 altos): 14,5–15 dB en L1 y 15,5 dB en L5, 1,5 mA, con la L de 12 nH. Alta ganancia (CTRL1 bajo, CTRL2 alto): 18,5 dB en L1 y **19 dB en L5**, 3,4 mA, con la L de 10 nH: con la pérdida típica de los SAW en L5 (unos 2 dB entre los dos) llega a unos **17 dB**, el límite de Quectel, así que **en alta ganancia se monta el atenuador pi de 2–3 dB**. Cada CTRL tiene un 0 Ω a VCC_GNSS y otro a GND: **nunca los dos de un mismo CTRL**. Con el GNSS apagado (EN del LDO), el LNA queda sin VCC.
 9. **SAW L1 + L5** con sus dos L de 5,1 nH a tierra y 0 Ω de puente sin montar.
-10. **Atenuador pi resistivo** (3 × 0402): con el patch, **0 Ω en serie y los dos a tierra sin montar**; con la Taoglas, **unos 12,5 dB** (82 / 100 / 82 Ω, en el BOM sin montar y en el kit de banco desde la auditoría del 04/12/2026: en L5 hacen falta 12–13 dB con la ganancia de la Taoglas, hoja SPE-23-8-223-C), para dejar la ganancia total bajo los **17 dB** que acepta el LC29H (la Taoglas da 28,3–30,3 dB; menos unos 4 dB de los SAW y el cable siguen siendo unos 25 dB). El valor final sale del C/N0 y del AGC en el banco.
+10. **Atenuador pi resistivo** (3 × 0402): con el patch, **0 Ω en serie y los dos a tierra sin montar**; con la Taoglas, **unos 12,5 dB** (82 / 100 / 82 Ω, en el BOM sin montar y en el kit de banco desde la auditoría del 04/12/2026: en L5 hacen falta 12–13 dB con la ganancia de la Taoglas, hoja SPE-23-8-223-C), para dejar la ganancia total bajo los **17 dB** que acepta el LC29H (la Taoglas da 28,3 dB en L1 y 30,3 dB en L5; con los dos SAW quedan unos 26–27 dB en L1 y unos 28 dB en L5 al RF_IN sin atenuar, así que L5 pide 11,3 dB o más). El valor final sale del C/N0 y del AGC en el banco.
 11. **Red pi de ajuste** (paralelos sin montar, 0 Ω serie) y **RF_IN** del LC29H (pin 11).
 
 **Ganancia con el patch** (valores típicos de las hojas; los del SAW, verificados en la hoja v2.1 el 04/12/2026): en modo estándar, L1 = 17 − 2 × 1,8 ≈ **13,4 dB** y L5 = 17,8 − 2 × 1,0 ≈ **15,8 dB** al RF_IN, debajo de los < 17 dB de Quectel; con la pérdida máxima de los SAW, unos 12 y 14,6 dB. En alta ganancia, L5 llega a unos 17 dB con la pérdida típica: va con el atenuador de 2–3 dB, y se mira el AGC. El SAW antes del LNA suma su pérdida a la figura de ruido (unos 1–2,5 dB, un costo de C/N0 a cambio de no saturar el LNA con el LoRa a centímetros).
@@ -548,7 +548,7 @@ Las columnas de 480 y 800 mAh son la de 600 mAh escalada: **no verificadas**, co
     - **Metal junto a la antena LoRa**: S11 y RSSI con y sin el tornillo de `H305` y con el tornillo de cierre de abajo a la derecha de acero y de nylon; con la celda puesta y sin ella.
 20. **Antena: patch pasivo contra Taoglas activa**, en las placas v0, al aire libre, en el mismo lugar y a la misma hora (misma constelación), con el pod en la misma posición:
     - Con el patch (por defecto): C/N0 promedio y por satélite **de L1 y de L5 por separado**, cantidad de satélites en cada banda, AGC y tiempo al primer fix, con el LNA en modo estándar; repetir en bajo consumo y alta ganancia (cambiando la L de entrada).
-    - Con la Taoglas por el U.FL (sacando el 0 Ω del patch, montando el capacitor selector y el bias-T, puenteando el LNA y montando el atenuador): elegir el atenuador (6–13 dB) con el C/N0 y el AGC, y medir lo mismo.
+    - Con la Taoglas por el U.FL (sacando el 0 Ω del patch, montando el capacitor selector y el bias-T, puenteando el LNA y montando el atenuador): confirmar el atenuador (unos 12,5 dB, 82/100/82 Ω) con el C/N0 y el AGC, y medir lo mismo.
     - Comparar las dos en cada banda: si el patch pierde mucho más en L5 que en L1, es la tierra chica (ajuste del patch o una placa más grande). Repetir una placa con el pod puesto en el chaleco.
 21. **Chaleco y Hall**: con el pod en el bolsillo y un imán de prueba, la **distancia de detección** a través de la carcasa y la tela (con margen para que el pod se mueva en el bolsillo); que los **imanes de la base y del conector** no lo disparen; que el imán del bolsillo de otro jugador pegado (en un scrum o un line) no cambie el estado de un pod que no es el suyo; y que en la base mande VBUS aunque haya un imán cerca. Con eso se elige el tamaño y la fuerza del imán.
 22. **Consumo por estado**, con un medidor de corriente de rango de µA en la batería y los 0 Ω de cada riel:
@@ -577,10 +577,10 @@ Revisión pin por pin del esquemático y de la placa contra las hojas vigentes d
 
 **Cambios hechos:**
 - `/INT` del BQ25180 con 10 kΩ, antes 100 kΩ: la tabla 6-1 de SLUSE99C da 1–20 kΩ.
-- **47 µF montado en VCC_LORA.** El escalón de TX de unos 140 mA baja VREG entre 60 y 90 mV durante unos 20 µs. Con eso el LDO de 3,2 V del GNSS queda cerca de su caída, y Ai-Thinker pide un capacitor de carga con fuente conmutada. Nunca va el TPS7A2033 (3,3 V) en lugar del de 3,2 V.
+- **47 µF montado en VCC_LORA.** El escalón de TX de unos 140 mA bajaría VREG entre 60 y 90 mV durante unos 20 µs (**estimado**, escalando la figura 8-26 de SLVSET3D; se mide en el banco con el ripple de VCC_LORA y VCC_GNSS). Con eso el LDO de 3,2 V del GNSS queda cerca de su caída, y Ai-Thinker pide un capacitor de carga con fuente conmutada. Nunca va el TPS7A2033 (3,3 V) en lugar del de 3,2 V.
 - **Atenuador de rescate de la Taoglas de unos 12,5 dB** (82/100/82 Ω), antes 6 dB.
 - **Notas corregidas:**
-  - Las cargas del cristal: 20 pF nominales, 18 pF corre entre +12 y +19 ppm y lo corrige el PPS.
+  - Las cargas del cristal: 20 pF nominales, con 18 pF adelanta unos +12 a +19 ppm (C1 = 4,7 fF y C0 = 1,2 pF de la hoja del CM8V), y lo corrige el PPS.
   - El SAW y el MAX17048, ya verificados.
 
 **Antes de pedir la placa:**
@@ -590,7 +590,7 @@ Revisión pin por pin del esquemático y de la placa contra las hojas vigentes d
   - Nadie corrige uno solo de los dos.
 - **D601 (SMF12A) es unidireccional:** cátodo en VBUS_PAD. El símbolo es el bidireccional, así que se revisa la rotación en el archivo de posiciones.
 
-**Base (requisito nuevo):** el OVLO del eFuse corta arriba de 5,31–5,67 V y solo vuelve a habilitar cuando el pad baja de 4,97 V (4,83–5,17). Con el eFuse cortado el pad queda sin carga. Por eso, un pico al enchufar y una fuente de 5,0–5,25 V dejan el pod en la base sin cargar hasta que se lo vuelve a apoyar. La base:
+**Base (requisito nuevo):** el OVLO del eFuse corta arriba de 5,31–5,67 V y solo vuelve a habilitar cuando el pad baja de 4,97 V (4,83–5,17 V con el umbral de bajada de 1,09 V de la hoja del TPS25947 y resistencias del 1 %). Con el eFuse cortado el pad queda sin carga. Por eso, un pico al enchufar y una fuente de 5,0–5,25 V dejan el pod en la base sin cargar hasta que se lo vuelve a apoyar. La base:
 - entrega 4,75–4,85 V en los pads;
 - sube VBUS con arranque suave después de ver DETECT;
 - si DETECT está y no circula corriente, corta y vuelve a subir VBUS.
