@@ -55,7 +55,7 @@ Las tablas de abajo las escribe `bom_pcbway.py` en este archivo (entre los marca
 Notas a las tablas:
 
 - **NAND**: la del diseño es la **W25N02KVZEIR** (2 Gbit, unas 8 sesiones de 3 h; `pod-f3.md`), a 7,81 a 100. Contra la W25N04KVZEIR (4 Gbit, 14,59 a 100) ahorra **6,78** por placa a 100, 5,29 a 10 y 19,48 a 5 (LCSC vende la de 4 Gbit de a 10 y la de 2 Gbit de a 1). La W25N04KVZEIR queda como alternativa en el mismo lugar para una variante de más capacidad (mismos pines y comandos según las hojas de Winbond). La GigaDevice **GD5F4GQ6UEYIGR** (4 Gbit, WSON-8 de 8 × 6) sería la segunda fuente de esa variante, pero hoy **no ahorra**: sin stock en LCSC (14,46 a 100 sin stock) ni en DigiKey (solo el carrete de 3.000 a 20,33, sin pedido pendiente). Sus pines y su juego de comandos (ECC, lectura continua, registros de estado) difieren en detalle de la W25N: si se suma, el driver del firmware tiene que soportar las dos (**no verificado**).
-- **Variantes** (a 100 placas, por placa): LC29H(EA) en lugar de la AA, **+12,41** (24,66 en LCSC contra 12,25). En el pedido de 5 (3 AA, 2 EA) las partes suben unos **+6,3 por placa** promedio: 2 × (31,78 − 16,04) / 5, con los precios a 1 unidad. El UWB DWM3000 salió de la v0 el 15/11/2026 (ADR 0105): el banco de UWB usa un DWM3000EVB, fuera de este pedido.
+- **Variantes** (a 100 placas, por placa): LC29H(EA) en lugar de la AA, **+12,41** (24,66 en LCSC contra 12,25). Si se toma la opción de 2 EA en el pedido de 5 (la base es con las 5 AA), las partes suben unos **+6,3 por placa** promedio: 2 × (31,78 − 16,04) / 5, con los precios a 1 unidad. El UWB DWM3000 salió de la v0 el 15/11/2026 (ADR 0105): el banco de UWB usa un DWM3000EVB, fuera de este pedido.
 - **Antena LoRa**: desde el 15/11/2026 la **KYOCERA AVX M620720** en la placa (`AE301`, DigiKey 37.777, 1,33 a 100; fábrica 20 semanas) con sus dos capacitores Murata GJM de alto Q (`C313`, `C314`): unos **+1,30 por placa a 100** en las partes soldadas. La **Molex 2111400100** (que había reemplazado a la Ebyte TX915-FPC-4510) pasa al kit de banco para el A/B por el U.FL de prueba: sale de cada pod (1,96 a 100 que no se compran).
 - **Contra el 09/11/2026**: **74,05 / 65,13 / 53,98** antes, 76,08 / 66,75 / 55,28 con la antena chip y sus capacitores soldados (+2,03 / +1,62 / +1,30), y **77,01 / 67,27 / 55,61** desde el cambio del ESD de USB del mismo día (USBLC6-2SC6 → TPD2E2U06DRLR, a precio de DigiKey: +0,93 / +0,52 / +0,33; sale la tapa blindada, que iba sin montar).
 - **Contra el diseño anterior** (MDBT50Q, E22, LSM6DSV320X, GVLB208.A, TPS22916C y TX915): **84,08 / 73,44 / 61,30** por placa a 5 / 10 / 100 antes, **74,05 / 65,13 / 53,98** ahora (−10,03 / −8,31 / −7,32).
@@ -115,7 +115,7 @@ Con las tarifas publicadas de JLCPCB (Standard PCBA, la única que arma 0,4 mm; 
 | Concepto | 5 placas | 10 | 100 | Fuente |
 |---|---|---|---|---|
 | Courier de China (placas armadas, sin batería) | 40–80 | 50–90 | 120–250 | **Estimación**; se cotiza con el pedido |
-| Partes que mandamos nosotros (patch desde DigiKey a PCBWay) | 30–60 | 30–60 | 60–120 | **Estimación** |
+| Partes de DigiKey que compra PCBWay (turnkey completo desde el 04/12/2026; antes, el patch mandado por nosotros) | 30–60 | 30–60 | 60–120 | **Estimación** |
 | Impuestos y despachante en Argentina | **A definir** | **A definir** | **A definir** | Consulta 4 de [`consultas.md`](consultas.md). Para el cálculo de abajo, **supuesto de trabajo** de 50 % sobre el valor en origen más los honorarios, **no verificado** |
 
 ## 5. Costo por pod
@@ -127,7 +127,7 @@ Placa armada en origen, sin batería, carcasa ni importación (variante base AA;
 | Partes (tabla generada de la sección 1) | 74,05 | 65,13 | 53,98 |
 | Placa desnuda de 6 capas sin POFV (se piden 10 para armar 5; precio en línea de PCBWay, sección 2) | 46,85 | 23,43 | 3,18 |
 | Armado | 30–70 | 20–35 | 12–20 |
-| Envío desde China y consignados | 14–28 | 8–15 | 2–4 |
+| Envío desde China | 14–28 | 8–15 | 2–4 |
 | **Placa armada en Buenos Aires, sin impuestos** | **unos 165–219** | **unos 117–139** | **unos 71–81** |
 | Batería certificada, carcasa MJF con junta y etiqueta (de `pod-f3.md`, **no verificado**) | 12–18 | 12–18 | 11–16 |
 | **Pod completo, sin impuestos** | **unos 177–237** | **unos 129–157** | **unos 82–97** |
