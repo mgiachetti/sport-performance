@@ -46,6 +46,10 @@ jobs:
       - name: Footprint generator up to date
         run: python3 hardware/tools/footprints_hoja.py --check
 
+      # Silkscreen crest of the club (hardware/tools/serigrafia_logo.py, from assets/clubs/orc/escudo.svg).
+      - name: Logo generator up to date
+        run: python3 hardware/tools/serigrafia_logo.py --check
+
       # BOMs and part cost of the quote package (docs/hardware/cotizacion), from the netlist and
       # hardware/tools/datos/partes_pod_v0.csv: fail if a part has no data or a file is stale.
       - name: Quote BOMs up to date

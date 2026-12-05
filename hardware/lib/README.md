@@ -84,6 +84,10 @@ Para las partes sin un modelo público que se pueda commitear, `../tools/modelos
 
 La celda no está soldada ni en el esquemático: va en la placa con el footprint `Celda_603040_3D` (`footprints_hoja.py`), solo para el visor 3D y el STEP. No tiene pads, cobre, serigrafía ni courtyard (solo el contorno en Fab) y lleva `board_only`, `exclude_from_pos_files`, `exclude_from_bom` y `allow_missing_courtyard`: no cambia el DRC con `--schematic-parity` ni ninguna salida de fabricación (Gerbers, taladros, pick and place, IPC-D-356 y BOM iguales a byte, salvo las fechas, el 05/12/2026). `J301` (Tag-Connect TC2030-NL) es solo un footprint, sin nada montado, y queda sin modelo. Las partes de las librerías oficiales de KiCad usan `${KICAD10_3DMODEL_DIR}`, que la imagen de Docker del CI no trae: en un render desde ahí no aparecen.
 
+## Escudo del club en la serigrafía (`../tools/serigrafia_logo.py`)
+
+`Logo_ORC_escudo` es el escudo de Olivos Rugby Club en serigrafía, de 6,28 × 7 mm, generado desde `assets/clubs/orc/escudo.svg` (biblioteca estándar de Python; el CI corre `--check`). Como la serigrafía es de un color, lo blanco y lo naranja del escudo van con tinta y lo negro sin tinta; la R va al 90 % de su tamaño para que la banda a su lado tenga 0,18 mm (a tamaño real quedaba en 0,12, debajo del mínimo de 0,15 de PCBWay). El script rasteriza el SVG a 0,01 mm, falla si hay tinta o huecos de menos de 0,15 mm (fuera de las puntas de los ángulos agudos), traza los contornos y une cada agujero a su contorno con un corte de ancho cero. Solo tiene polígonos en `F.SilkS` (en la placa va abajo, como `LOGO1`, con la referencia oculta en Fab), sin pads, cobre ni courtyard, y lleva `board_only`, `exclude_from_pos_files`, `exclude_from_bom` y `allow_missing_courtyard`: no entra en el DRC con `--schematic-parity`, la BOM ni el pick and place, y de los Gerbers cambia solo la serigrafía de abajo.
+
 ## Símbolos que agrega el generador
 
 Además de las 10 partes de easyeda2kicad, `pod.kicad_sym` tiene los símbolos que escribe `../tools/esquematico/simbolos.py` (llevan el campo `Generador`):
