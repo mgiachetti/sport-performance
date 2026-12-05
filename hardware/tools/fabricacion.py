@@ -180,17 +180,18 @@ assembly notes: docs/hardware/cotizacion/pedido-pcbway.md.
 Board
 - 6 layers, FR4, 1.6 mm finished (stack-up in the board: {board['board_thickness']:g} mm); {board['width']:g} x {board['height']:g} mm, outline in Edge_Cuts.
 - Layer order: F_Cu (L1), In1_Cu_GND (L2), In2_Cu_SIG (L3), In3_Cu_SIG (L4), In4_Cu_GND (L5), B_Cu (L6).
-- Min track / space: {board['min_track_width']:g} / {board['min_track_clearance']:g} mm.
+- Min track: {board['min_track_width']:g} mm. Min space: 0.11 mm between the RF tracks and the 0.4 mm-pitch LNA
+  pads (U205), 0.15 mm elsewhere; the design rules allow 0.1 mm.
 - {facts['vias']} through vias (0.5/0.2 and 0.6/0.3 mm), tented on both sides. None is in a pad: no resin
   filling and no via-in-pad process (POFV) needed.
 - ENIG. Controlled impedance: 50 ohm CPWG on L1 (ref. L2) and L6 (ref. L5), 90 ohm differential pair (USB).
 - Drill: Excellon in mm, PTH and NPTH in separate files. Electrical test netlist: pod-v0.d356.
 
 Assembly (double-sided)
-- {sides['top']} parts on top, {sides['bottom']} on the bottom ({sum(sides.values())} in total), same BOM for every board.
+- {sides['top']} parts on top, {sides['bottom']} on the bottom ({sum(sides.values())} in total), same BOM for every board. Full turnkey: we do not supply any part.
 - Pick and place: armado/pod-v0-pick-and-place.csv (KiCad 10 CSV, mm, origin at the lower-left corner of the
-  board as in the Gerbers; bottom side seen from the top, X not mirrored; DNP places left out). FID301-FID303
-  are fiducials, not parts.
+  board as in the Gerbers; bottom side seen from the top, X not mirrored; DNP places left out). FID301-FID306
+  are fiducials (three per side), not parts.
 - BOM: armado/bom-pod-v0.csv; places not to mount: armado/bom-pod-v0-sin-montar.csv.
 - AE201 (patch antenna, through-hole pin) is hand-soldered from the bottom AFTER reflow.
 """
