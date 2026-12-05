@@ -1,7 +1,8 @@
 """Footprints of hardware/lib/pod.pretty drawn from the land pattern of the manufacturer's datasheet.
 
 For parts whose LCSC/EasyEDA footprint does not match the datasheet (or has none) and that the official
-KiCad libraries do not have, plus the dock pads (our own design). Each footprint cites the document,
+KiCad libraries do not have, plus the dock pads (our own design) and a visual-only footprint for the LiPo cell
+(Celda_603040_3D: no pads, only its 3D model). Each footprint cites the document,
 page and figure its numbers come from, and stays "Verificado: no" until someone compares it in KiCad or
 against the manufacturer's own footprint. The LC29H is built from the numeric pad table extracted from
 Quectel's official footprint (hardware/tools/datos/, written by altium_pads.py).
@@ -50,7 +51,7 @@ class Footprint:
     tags: str
     pads: list
     body: tuple  # (half width, half height) of the package, for F.Fab
-    courtyard: tuple  # (half width, half height)
+    courtyard: tuple | None  # (half width, half height); None: no courtyard (visual-only footprint)
     pin1: tuple | None  # silk dot (x, y), or None when ``silk`` draws the pin 1 mark
     attr: str = "smd"
     model: str = ""
@@ -63,6 +64,7 @@ class Footprint:
     courtyard_x: float = 0  # centre of the courtyard along x, when not at the origin
     ref_at: tuple | None = None  # (x, y) of the reference on F.SilkS, when not above the courtyard
     silk: list = field(default_factory=list)  # F.SilkS lines: (x0, y0, x1, y1, width)
+    ref_hidden: bool = False  # reference hidden on F.Fab instead of F.SilkS (visual-only footprint)
 
 
 def n(v: float) -> str:
@@ -78,14 +80,19 @@ def render(fp: Footprint) -> str:
     out = [f'(footprint "{fp.name}"', "\t(version 20240108)", '\t(generator "pcbnew")', '\t(generator_version "8.0")',
            '\t(layer "F.Cu")', f'\t(descr "{fp.descr}")', f'\t(tags "{fp.tags}")']
     bw, bh = fp.body
-    cw, ch = fp.courtyard
+    cw, ch = fp.courtyard if fp.courtyard else fp.body
     rx, ry = fp.ref_at if fp.ref_at else (0, fp.courtyard_y - ch - 0.6)
-    out.append(f'\t(property "Reference" "REF**" (at {n(rx)} {n(ry)} 0) (layer "F.SilkS") {font(0.8)})')
+    if fp.ref_hidden:
+        out.append(f'\t(property "Reference" "REF**" (at {n(rx)} {n(ry)} 0) (layer "F.Fab") (hide yes) {font(0.8)})')
+    else:
+        out.append(f'\t(property "Reference" "REF**" (at {n(rx)} {n(ry)} 0) (layer "F.SilkS") {font(0.8)})')
     out.append(f'\t(property "Value" "{fp.name}" (at 0 {n(fp.courtyard_y + ch + 0.6)} 0) (layer "F.Fab") {font(0.4)})')
     out.append(f'\t(property "Description" "{HEADER}" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) {font(1)})')
     out.append(f"\t(attr {fp.attr})")
-    for layer, (hw, hh), cx, cy, width in (("F.Fab", (bw, bh), 0, fp.body_y, 0.1),
-                                           ("F.CrtYd", (cw, ch), fp.courtyard_x, fp.courtyard_y, 0.05)):
+    outlines = [("F.Fab", (bw, bh), 0, fp.body_y, 0.1)]
+    if fp.courtyard:
+        outlines.append(("F.CrtYd", (cw, ch), fp.courtyard_x, fp.courtyard_y, 0.05))
+    for layer, (hw, hh), cx, cy, width in outlines:
         out.append(f'\t(fp_rect (start {n(cx - hw)} {n(cy - hh)}) (end {n(cx + hw)} {n(cy + hh)}) '
                    f'(stroke (width {n(width)}) (type solid)) (fill none) (layer "{layer}"))')
     if fp.pin1:
@@ -195,7 +202,7 @@ def bmd340() -> Footprint:
         "68 pads de 0,5 x 0,5 mm, keep-out de la antena PCB en todas las capas de cobre. Módulo al borde de la placa, "
         "antena hacia afuera (sección 6.1). Verificar",
         "u-blox BMD-340 nRF52840 BLE module", pads, (7.5, 5.1), (7.75, 5.35), (-3.45, 4.95),
-        keepouts=[("BMD340_ANTENA", ("*.Cu",), (), keepout)],
+        keepouts=[("BMD340_ANTENA", ("*.Cu",), (), keepout)], model="u-blox_BMD-340_15.0x10.2mm.step",
         comments=[("line", -7.5, -7.5, -7.5, 7.5), ("text", "Borde de la placa: antena hacia afuera", -5.3, -8.1),
                   ("text", "RF KEEPOUT (UBX-19033353 fig. 12)", -5.3, 0)])
 
@@ -297,7 +304,7 @@ def cpg03() -> Footprint:
         "brida de 2,00, cuerpo de 1,50, altura libre 3,30 y de trabajo 2,50. Trae una tapa de pick and place que se "
         "saca después del reflujo. Verificar",
         "pogo pin CPG-03-SMT-TR Same Sky resorte contacto base", [Pad("1", "circle", 0, 0, 2.1, 2.1)],
-        (1.0, 1.0), (1.25, 1.25), None,
+        (1.0, 1.0), (1.25, 1.25), None, model="SameSky_CPG-03-SMT-TR.step",
         comments=[("circle", 0, 0, 0.75), ("text", "Cuerpo Ø1,5; émbolo Ø1,0", 0, 1.8)])
 
 
@@ -441,7 +448,7 @@ def gvlb258() -> Footprint:
         "Pin, pads y despejes verificados contra el DXF v1.0 de Taoglas (02/12/2026). "
         "Pide un plano de tierra de 70 x 70 mm; el ajuste sobre una tierra chica se mide en el banco",
         "antena patch GNSS L1 L5 Taoglas GVLB258", pads, (12.5, 12.5), (12.75, 12.75), None,
-        attr="through_hole", body_y=cy, courtyard_y=cy,
+        attr="through_hole", body_y=cy, courtyard_y=cy, model="Taoglas_GVLB258.A_25x25mm.step",
         keepouts=[("GVLB258_DESPEJE_SUP", ("F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu"), ("pads",), circle(1.5)),
                   ("GVLB258_DESPEJE_INF", ("B.Cu",), ("pads", "tracks"), circle(1.75))],
         fab_texts=[("Elemento 18 x 18, 1,5 hacia el pin", 0, cy - 7.5, 0.6)],
@@ -502,6 +509,7 @@ def m620720() -> Footprint:
         "de P1 y P2 entran). Cobre a 0,3 mm del borde (AVX: 0,2)",
         "antena chip LoRa 868 915 MHz KYOCERA AVX M620720", pads, (3.0, 1.0), (3.35, (crt_bottom - crt_top) / 2),
         (fx(-0.5), 0), courtyard_y=(crt_top + crt_bottom) / 2, ref_at=(0, fy(3.9)),
+        model="KyoceraAVX_M620720_6.0x2.0mm.step",
         keepouts=[("M620720_DESPEJE", ("*.Cu",), ("tracks", "pads"), keepout)],
         comments=[("line", fx(-1.1), edge, fx(14.9), edge),
                   ("text", "Borde de la placa (0,3 mm del cobre)", fx(6.9), edge - 0.6),
@@ -514,7 +522,24 @@ def m620720() -> Footprint:
                   ("text", "Sin metal en ninguna capa (DXF de AVX, placa M620720-01)", fx(6.9), fy(9.0))])
 
 
-FOOTPRINTS = [bmd340, rpw0010a, dsk0010a, ybg0008, cpg03, lc29h, dwm3000, adxl372, b8389, bga525n6, gvlb258, m620720]
+# LiPo cell 603040 (30 x 40 x 6 mm pouch), visual only: the cell is not soldered to the board (its cable goes to
+# J101) and is not in the schematic. It sits 1.0 mm under the bottom face at board x 12-42, y 14-54
+# (docs/hardware/pod-v0-ubicacion-y-carcasa.md; CELDA in carcasa/generar_carcasa.py), so on the board this
+# footprint (BT1) goes on the bottom side at (27; 34), locked. No pads, no copper, silkscreen or courtyard: only
+# the body outline on F.Fab and the 3D model (hardware/tools/modelos_3d.py). Not in the schematic (board_only),
+# the BOM or the pick and place, so it changes no fabrication output and no DRC parity.
+def celda603040() -> Footprint:
+    return Footprint(
+        "Celda_603040_3D",
+        "Celda LiPo 603040 (30 x 40 x 6 mm) solo para la vista 3D y el STEP de la placa: va a 1,0 mm de la cara de "
+        "abajo, fuera de la placa. Sin pads ni cobre, serigrafía o courtyard; fuera del esquemático, la BOM y el pick "
+        "and place",
+        "celda LiPo 603040 bateria 3D", [], (15.0, 20.0), None, None,
+        attr="board_only exclude_from_pos_files exclude_from_bom allow_missing_courtyard",
+        model="Celda_603040_3D.step", ref_hidden=True, ref_at=(0, 0))
+
+
+FOOTPRINTS = [bmd340, rpw0010a, dsk0010a, ybg0008, cpg03, lc29h, dwm3000, adxl372, b8389, bga525n6, gvlb258, m620720, celda603040]
 
 
 def main() -> int:

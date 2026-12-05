@@ -5729,6 +5729,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/u-blox_BMD-340_15.0x10.2mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -6883,6 +6894,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/Taoglas_GVLB258.A_25x25mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -21506,6 +21528,17 @@
 			)
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/KyoceraAVX_M620720_6.0x2.0mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT"
 		(layer "F.Cu")
@@ -30185,6 +30218,17 @@
 			(uuid "e239c88c-b0b3-4190-b3ba-1696f039ce42")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/SameSky_CPG-03-SMT-TR.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -34933,6 +34977,17 @@
 			(uuid "46599495-5a24-41fb-abe2-3b192fc49b81")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/SameSky_CPG-03-SMT-TR.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -44417,6 +44472,102 @@
 			)
 		)
 	)
+	(footprint "pod:Celda_603040_3D"
+		(locked yes)
+		(layer "B.Cu")
+		(uuid "72f012e4-1f81-4fef-b27f-f398359f24b5")
+		(at 127 134 180)
+		(descr "Celda LiPo 603040 (30 x 40 x 6 mm) solo para la vista 3D y el STEP de la placa: va a 1,0 mm de la cara de abajo, fuera de la placa. Sin pads ni cobre, serigrafía o courtyard; fuera del esquemático, la BOM y el pick and place")
+		(tags "celda LiPo 603040 bateria 3D")
+		(property "Reference" "BT1"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "92fbe3da-2175-4ebb-8658-c0a6561b8bb1")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "LiPo 603040"
+			(at 0 -20.6 0)
+			(layer "B.Fab")
+			(uuid "a46172d3-e503-4211-9a5a-1c7f94c4dc04")
+			(effects
+				(font
+					(size 0.4 0.4)
+					(thickness 0.06)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b31a27bf-e236-4014-8488-2bb4166b757e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Generado por hardware/tools/footprints_hoja.py: no editar a mano"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7900e165-7508-4e76-a8e1-0fa5fa79382d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom allow_missing_courtyard)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -15 20)
+			(end 15 -20)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "5b862a5a-07ca-4d9f-a227-24821181bb6f")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(uuid "b61e099f-c61d-43a8-bf4f-4d5adc5a3e15")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.075)
+				)
+				(justify mirror)
+			)
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/Celda_603040_3D.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "73ea0927-907f-4996-8dd9-f4eb7f37e705")
@@ -46653,6 +46804,17 @@
 			(uuid "9ea6fda5-6dc9-4a97-bc07-5531434d5dc0")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/SameSky_CPG-03-SMT-TR.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
@@ -48026,6 +48188,17 @@
 			(uuid "9d20080d-69cf-4681-aed2-b097069c3668")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/SameSky_CPG-03-SMT-TR.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
@@ -61731,6 +61904,17 @@
 			(uuid "23bd6eff-fadf-4109-bbe8-37b1ba281e22")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pod.3dshapes/SameSky_CPG-03-SMT-TR.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
