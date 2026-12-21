@@ -27,8 +27,8 @@
     "fixtures:update": "POD_PROTOCOL_UPDATE_FIXTURES=1 vitest run src/fixtures.test.ts src/log/fixtures.test.ts && prettier --write fixtures"
   },
   "dependencies": {
-    "@noble/ciphers": "2.4.0",
-    "@noble/hashes": "2.4.0"
+    "@noble/ciphers": "2.5.0",
+    "@noble/hashes": "2.5.0"
   },
   "devDependencies": {
     "@sport-performance/config": "workspace:*",
